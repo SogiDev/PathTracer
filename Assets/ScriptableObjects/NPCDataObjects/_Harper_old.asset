@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78b8fd1b8e8973f449ab5f64849da1d7, type: 3}
+  m_Name: _Harper_old
+  m_EditorClassIdentifier: Assembly-CSharp::NPCData
+  npcName: Harper Gyro
+  age: 32
+  role: Pilot
+  identity: 1
+  isIDCollected: 0
+  face: {fileID: 0}
+  background: 'Former combat pilot. After being discharged for unknown reasons,
+
+    Harper
+    now begrudgingly works for the company to make sure she
+
+    actually has a living
+    wage'
+  isMimic: 0
+  dialogueText: Hey its me, I need to get into the Cockpit or are you gonna waste
+    my time?
+  questions:
+  - question: Where do you live?"
+    answer: New Rise City. It's a bit of a shithole but its been my home forever
+      so im used to it
+    answerMinic: New Rise City, Its a wonderful place im happy to live there
+    assignedNPC: 0
+    cooldown: 3
+  - question: Do you have any family
+    answer: No. I don't even know my parents name's they left me when i was a Child,
+      Bastards
+    answerMinic: 'I don''t want to talk about them, they died when i was fairly Young '
+    assignedNPC: 0
+    cooldown: 3
+  - question: Do you have any pets?
+    answer: Yeah. A cat named Oscar. He may be a little shit at times but he's been
+      by my side ever since the military, I wouldn't change anything
+    answerMinic: Oscar, my cat, he is a bit more of a handful then I thought if im
+      honest but i guess i need to take care of him
+    assignedNPC: 0
+    cooldown: 3
+  - question: How many tours in the military did you do?
+    answer: Two tours, and yet here i am, flying for this company, thank you USF
+      for fucking me over
+    answerMinic: Two Tours, it was one of my Proudest moments being able to serve
+      the USF
+    assignedNPC: 0
+    cooldown: 3
+  - question: What is your role at the company
+    answer: Really?....Fine, I'm a pilot and a damn good one
+    answerMinic: A pilot, altough its rather stressful, I think its fufilling
+    assignedNPC: 0
+    cooldown: 3
+  - question: How long have you been working at the company for
+    answer: For 3 years, unforutantly, at least the company knows how to pay well
+      enough for me to stick around
+    answerMinic: About 3 years now, the company has definlty treated me well, so
+      i think its an honour
+    assignedNPC: 0
+    cooldown: 3
+  - question: 'Are you skilled in mechanics '
+    answer: uh yeah?, its kinda an important skill to have being a USF combat pilot
+    answerMinic: I am, altough it was mostly to keep myself busy
+    assignedNPC: 0
+    cooldown: 3
+  notes: Harper Notes

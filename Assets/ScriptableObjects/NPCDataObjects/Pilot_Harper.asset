@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78b8fd1b8e8973f449ab5f64849da1d7, type: 3}
+  m_Name: Pilot_Harper
+  m_EditorClassIdentifier: Assembly-CSharp::NPCData
+  npcName: Harper Gyro
+  age: 44
+  role: Engineer
+  identity: 1
+  isIDCollected: 0
+  face: {fileID: 0}
+  background: 'Former combat pilot. After being discharged for unknown reasons,
+
+    Harper
+    now begrudgingly works for the company to make sure she
+
+    actually has a living
+    wage'
+  isMimic: 0
+  dialogueText: '"Oh great, the new Captain, what do you want, I don''t have long"'
+  questions:
+  - question: '"I need your employee ID number"'
+    answer: '"Why?, gonna impersonate me, want my bank number as well?"'
+    answerMinic: '"Why? You must be an inpersonator, take my bank number as well."'
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"Need to make sure our Employee Documents are up to date before we
+      make it planet side" '
+    answer: '"Fine whatever, you stuck up, take it"'
+    answerMinic: Fine, I'll suck it up, just take it"
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"Yes that is my masterplan, to impersonate you of all people"'
+    answer: '"Ha, good luck, don''t have much to my name anyway"'
+    answerMinic: Ha! Nice Try. I'm unknown in this world.
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"I just wanted to get to know the crew a bit, whats with the attidue?"'
+    answer: '"I don''t know maybe because someone in front of me wants to dig into
+      my personal life?" '
+    answerMinic: '"I don''t know, maybe I should tell you my personal life."'
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"I think its important we get to know each other is all, you don''t
+      have to tell me eveything"'
+    answer: '"Aww, you want us all to hold hands and skip along, Fine whatever ask
+      your fucking questions"'
+    answerMinic: '"Fine, I''ll answer your questions, we can even hold hands."'
+    assignedNPC: 0
+    cooldown: 3
+  - question: '" Want to know what to put incase you all die horribal deaths"'
+    answer: '"Ha, you''re not much of a stuck up then I thought you where, sure fire
+      away."'
+    answerMinic: '"Ha, you''re a stuck up. Go ahead with the questions."'
+    assignedNPC: 0
+    cooldown: 3
+  - question: How long have you been working for the company?
+    answer: '"I''ve been here unfortunately for 3 years now, they pay good money,
+      which is the only reason im her. Honestly I don''t know if the military was
+      better at least I have Oscur now."'
+    answerMinic: '"Unfortunately, I''ve been in the militarty for 4 years now. They
+      pay good money after all." '
+    assignedNPC: 0
+    cooldown: 3
+  - question: What was your homelife like?
+    answer: '"moved around a lot within New Rise City, never really left until I
+      joined the Military, now i mostly live by myself and Oscur, least i know he
+      will stick around, unlike my Parents'
+    answerMinic: 'Link to Who''s Oscur?, they your boyfreind  and Whatt happend with
+      your parents? '
+    assignedNPC: 0
+    cooldown: 3
+  - question: Have you always wanted to be a pilot (Question 2)
+    answer: '"I guess, I used to look up at the ships that passed by when i was younger,
+      some times I''d get a better view, depending on the House I was at, but mechanics
+      has always intrested me'
+    answerMinic: 'Link to what do you mean depending on the house? and Did you get
+      to practice mechanics much? '
+    assignedNPC: 0
+    cooldown: 3
+  - question: You where in the military? (Question 4)
+    answer: Yeah, served two tours as a combat pilot, and the thanks i get is being
+      forced to fly for this company, least me and Oscur, become homless
+    answerMinic: 'Link to Who''s Oscur?, they your boyfreind   '
+    assignedNPC: 0
+    cooldown: 3
+  - question: Who's Oscur?, they your boyfreind (Question 5)
+    answer: Fuck no, Oscur is my Cat, i got him after I left the military, 4 years
+      now, Honestly, been the best part of my life, better then my parents ever could
+    answerMinic: 'Link to What happend with your parents?  and You where in the military? '
+    assignedNPC: 0
+    cooldown: 3
+  - question: What happend with your parents? (Question 6)
+    answer: Oh, I don't know....Seriously, they left me when i was a kid, Moved through
+      diffrent familes, my last 'family' was assholes, so i don't have parents, I
+      live by myself and oscur
+    answerMinic: 'Link to Who''s Oscur?, they your boyfreind   '
+    assignedNPC: 0
+    cooldown: 3
+  - question: what do you mean depending on the house?  (Question 7)
+    answer: '"moved around a lot within New Rise City, never really left until I
+      joined the Military, now i mostly live by myself and Oscur, least i know he
+      will stick around, unlike my Parents'
+    answerMinic: Link to Who's Oscur?, they your boyfreind, You where in the military?
+      and Whatt happend with your parents?
+    assignedNPC: 0
+    cooldown: 3
+  - question: Did you get to practice mechanics much? (Question 8)
+    answer: Yeah, when i was a pilot for the military I got to repair my own craft,
+      its a pretty important skill, I actualy got very good at mechanics
+    answerMinic: 'Link to You where in the military? '
+    assignedNPC: 0
+    cooldown: 3
+  notes: Harper Notes

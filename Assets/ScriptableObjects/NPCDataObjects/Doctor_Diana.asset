@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78b8fd1b8e8973f449ab5f64849da1d7, type: 3}
+  m_Name: Doctor_Diana
+  m_EditorClassIdentifier: Assembly-CSharp::NPCData
+  npcName: Dr Diana Kim
+  age: 38
+  role: Medic
+  identity: 3
+  isIDCollected: 0
+  face: {fileID: 0}
+  background: A new hire to the company due to payment benefits, in order to help
+    out her younger brother's debt, she has a rather blunt personality and an enjoyer
+    of good coffee
+  isMimic: 0
+  dialogueText: '"Hello, Do you need something from me Captain?"'
+  questions:
+  - question: '"I just need you Employee ID" (ID 1)'
+    answer: '"Hmm, may I ask why you need my ID?"'
+    answerMinic: N/A
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"Want to add yours to me collection" (ID 2b) '
+    answer: '"....., you collect IDs?" '
+    answerMinic: N/A
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"The Higher ups want us to make sure our profiles are all up to date
+      before we arrive at earth"  (ID 2B)'
+    answer: '"ah, I see, well then, i see no issues with that (Hands ID)" (Gives
+      ID)'
+    answerMinic: N/A
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"....I, I meant it as a joke" (ID 3b)'
+    answer: '"Ok.....do you still need my ID?"'
+    answerMinic: N/A
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"Yes, I need to update our profiles" (ID 4B)'
+    answer: '"Oh, you should have just said that from the start (Hands ID)'
+    answerMinic: N/A
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"I''d Like to get to know you a little bit more" (Info 1)'
+    answer: '"well, I suppose I have time to answer some questions"'
+    answerMinic: 'Link to Your parinoid? and What happened with your wife  '
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"How long have you been working for the Company?" (Questrion 1)'
+    answer: '"only for a year, my family needed the extra money, so I decided to
+      join the company, in order to help them while i was transfering jobs '
+    answerMinic: 'Link to You seem rather close with your family and Whats going
+      on with your family? '
+    assignedNPC: 0
+    cooldown: 3
+  - question: Whats your homelife like (Question 2)
+    answer: '"I have no complaints, i had to move back to Burnside city about 2 years
+      ago because of my younger brother, but i grew up there with my family, so its
+      famialr to me, I especially love the local coffee shops there '
+    answerMinic: 'Link to Whats going on with your family? and I''ve seen you make
+      your own coffee from time to time? '
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"Why did you want to become a doctor" (Question 3)'
+    answer: '"it was because of my father, i looked up to him, he taught me a lot
+      about becoming a doctor actually, especially in regards to relying on good
+      coffee'
+    answerMinic: 'Link to I''ve seen you make your own coffee from time to time?
+      and You seem rather close with your family '
+    assignedNPC: 0
+    cooldown: 3
+  - question: '"What are you reading?" (Question 5)'
+    answer: '"Oh its a book on taking care of a bonsai tree, Its a gift from my Family,
+      its a nice past time to have especially when the coffee keeps me from sleeping'
+    answerMinic: 'Link to I''ve seen you make your own coffee from time to time?,
+      You have your own  Bonsai Tree? and You seem rather close with your family '
+    assignedNPC: 0
+    cooldown: 3
+  - question: You seem rather close with your family (Question 6)
+    answer: '"We are, they helped me a lot to get into the medical field especially
+      my father, my mother taught me all she knows about gardening, so when my parents
+      asked me to go back to Burnside City I couldn''t say no'
+    answerMinic: Link to Whats going on with your family?
+    assignedNPC: 0
+    cooldown: 3
+  - question: Whats going on with your family? (Question 7)
+    answer: '"It seems my Younger Brother James, has gain a lot of debt, this job
+      is to help pay of the debt, my parents even had to get jobs as well, thankfully,
+      I brought along some coffee from my home town to help with woring through the
+      night '
+    answerMinic: Link to I've seen you make your own coffee from time to time?
+    assignedNPC: 0
+    cooldown: 3
+  - question: I've seen you make your own coffee from time to time? (Question 8)
+    answer: '"Yes, not only does it help remind me of my home and Family, but its
+      a lot more better then the rubish we have in that coffe machine'
+    answerMinic: 'Link to You seem rather close with your family and Whats wrong
+      with the Coffee we have on the ship? '
+    assignedNPC: 0
+    cooldown: 3
+  - question: You have your own  Bonsai Tree? (Question 9)
+    answer: '"Yes, Burnside, is actually known for the Bonsai trees they grow along
+      with its cofee,  it helps me keep mainting my love for iit while being farily
+      small, its a really nice gift from my family'
+    answerMinic: 'Link to "Whats your homelife like?" and You seem rather close with
+      your family '
+    assignedNPC: 0
+    cooldown: 3
+  - question: Whats wrong with the Coffee we have on the ship?  (Question 10)
+    answer: '"its an insult to coffee is what it is, its got no flavour other then
+      just bitterness, even when i put milk and sugar, its so strong it could killl
+      my bonsai tree from just being near it'
+    answerMinic: link to You have your own  Bonsai Tree?
+    assignedNPC: 0
+    cooldown: 3
+  notes: Diana Notes

@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78b8fd1b8e8973f449ab5f64849da1d7, type: 3}
+  m_Name: _Diana_old
+  m_EditorClassIdentifier: Assembly-CSharp::NPCData
+  npcName: Dr Diana Kim
+  age: 38
+  role: Medic
+  identity: 3
+  isIDCollected: 0
+  face: {fileID: 0}
+  background: A new hire to the company due to payment benefits, in order to help
+    out her younger brother's debt, she has a rather blunt personality and an enjoyer
+    of good coffee
+  isMimic: 0
+  dialogueText: You requested my assitences with something captain, Can you let me
+    in?
+  questions:
+  - question: Where do you live?"
+    answer: 'Burnside City, I moved back to help my family out, its familar to me
+      and a really nice place to live '
+    answerMinic: 'Burnside city, its a bit of a shithole, but my family begged me
+      to help them, so i live there becasue they won''t leave me alone '
+    assignedNPC: 0
+    cooldown: 3
+  - question: Do you have any family
+    answer: Yes, im still close with my parents and younger brother james, I got
+      this job so i could help my brother out of a bind
+    answerMinic: 'Yes, but they are rather annoying, getting into trouble and having
+      me help them when they need it. '
+    assignedNPC: 0
+    cooldown: 3
+  - question: Do you like the ships coffee?
+    answer: No, its an insult to coffee, its way to bitter for my liking, Its why
+      i bring my own with me just so I don't have to drink it
+    answerMinic: I prefer other coffee, but I will drink it since there isn't an
+      alternative
+    assignedNPC: 0
+    cooldown: 3
+  - question: what hobby do you like
+    answer: I like to garden, I even have a plant that my family gave me to maintain
+      just so Im able to continue my love for it
+    answerMinic: I don't really like it, But I do gardening mostly to keep my mother
+      off my back
+    assignedNPC: 0
+    cooldown: 3
+  - question: What is your role at the company
+    answer: 'I am a medic, altough my duties also include researcing any alien life
+      forms if I get the chance '
+    answerMinic: Im a medic, I make sure none of you die or get yourselves killed
+      when you do something dumb
+    assignedNPC: 0
+    cooldown: 3
+  - question: How long have you been working at the company for
+    answer: Only for a year, Once i get enough to help my brother and his debt, I
+      will pursue other opotunites in my field
+    answerMinic: 'about a year now, the pay is good, so once I get enough I will
+      proberly move out of my home country so my family dosn''t bother me '
+    assignedNPC: 0
+    cooldown: 3
+  - question: What is your brothers Name
+    answer: James, He means the world to me, and it upsets me he is in the position
+      he is in now, its why Im doing this job, so I can make sure he's ok
+    answerMinic: James, He gets into to much trouble and im always the one who has
+      had to get him out of it, he gets on my nerves
+    assignedNPC: 0
+    cooldown: 3
+  notes: Diana Notes
