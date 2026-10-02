@@ -35,23 +35,7 @@ namespace DS
             Debug.DrawRay(rayOrigin, rayDirection * interactionDistance, Color.red);
             if (Physics.Raycast(rayOrigin, rayDirection, out RaycastHit hit, interactionDistance, interactionLayer))
             {
-                var npc = hit.collider;
-
-                // Check For Interactable Object
-                if (hit.collider.TryGetComponent<NPCBrain>(out var brain) )
-                {
-                    PlayerUI.Instance.dialogueUI.currentNPC = brain;
-                    
-                    if (PlayerInputManager.Instance.interactInput)
-                    {
-                        // ShowDialogue owns freezing/releasing the NPC.
-                        PlayerUI.Instance.dialogueUI.ShowDialogue(brain);
-                    }
-                    else
-                    {
-                        //PlayerUI.Instance.dialogueUI.HideDialogue();
-                    }
-                }
+                // Check For Interactable Component
             }
         }
     }

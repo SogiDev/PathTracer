@@ -202,7 +202,6 @@ namespace DS
 
             if (pauseInput)
             {
-                PlayerUI.Instance.EnableSettingsUI();
                 pauseInput = false;
             }
         }
@@ -211,7 +210,6 @@ namespace DS
         {
             if (notepadInput)
             {
-                PlayerUI.Instance.EnableNotepadUI();
                 notepadInput = false;
             }
         }

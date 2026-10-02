@@ -18,9 +18,9 @@ namespace DS
             }
 
             // 1. Initialize sliders with current values (optional but recommended)
-            if (masterSlider != null) { masterSlider.value = WorldManager.Instance.MasterVolume; }
-            if (musicSlider != null) { musicSlider.value = WorldManager.Instance.MusicVolume; }
-            if (sfxSlider != null) { sfxSlider.value = WorldManager.Instance.SFXVolume; }
+            if (masterSlider != null) { masterSlider.value = AudioManager.Instance.MasterVolume; }
+            if (musicSlider != null) { musicSlider.value = AudioManager.Instance.MusicVolume; }
+            if (sfxSlider != null) { sfxSlider.value = AudioManager.Instance.SFXVolume; }
 
             // 2. Add listeners that only fire when the slider value changes
             if (masterSlider != null) { masterSlider.onValueChanged.AddListener(UpdateMasterVolume); }
@@ -38,7 +38,7 @@ namespace DS
         {
             if (WorldManager.Instance == null) { return; }
 
-            float master = WorldManager.Instance.MasterVolume;
+            float master = AudioManager.Instance.MasterVolume;
 
             foreach (var audio in FindObjectsByType<AudioSource>())
             {
@@ -61,19 +61,19 @@ namespace DS
 
         private void UpdateMasterVolume(float value)
         {
-            if (WorldManager.Instance == null) { return; }
-            WorldManager.Instance.MasterVolume = value;
+            if (AudioManager.Instance == null) { return; }
+            AudioManager.Instance.MasterVolume = value;
             ApplyVolumeToLooseSources();
         }
 
         private void UpdateMusicVolume(float value)
         {
-            if (WorldManager.Instance != null) { WorldManager.Instance.MusicVolume = value; }
+            if (AudioManager.Instance != null) { AudioManager.Instance.MusicVolume = value; }
         }
 
         private void UpdateSFXVolume(float value)
         {
-            if (WorldManager.Instance != null) { WorldManager.Instance.SFXVolume = value; }
+            if (AudioManager.Instance != null) { AudioManager.Instance.SFXVolume = value; }
         }
 
         private void OnDestroy()

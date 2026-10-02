@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 using UnityEngine.SceneManagement;
 
 namespace DS
@@ -17,8 +16,6 @@ namespace DS
 
         [SerializeField] internal GameObject audioPanel;
         [SerializeField] internal SettingsUI settingsUI;
-        [SerializeField] internal DialogueUI dialogueUI;
-        [SerializeField] internal NotepadUI notepadUI;
 
         [Header("Loading")]
         [SerializeField] internal Slider loadingBar;
@@ -42,8 +39,6 @@ namespace DS
         {
             loadingScreen.SetActive(false);
             settingsUI.gameObject.SetActive(false);
-            notepadUI.gameObject.SetActive(false);
-            dialogueUI.gameObject.SetActive(true);
             winScreen.SetActive(false);
             loseScreen.SetActive(false);
             SceneManager.activeSceneChanged += OnSceneChanged;
@@ -61,30 +56,12 @@ namespace DS
         {
              if (loadingScreen != null) { loadingScreen.SetActive(false); }
              if (settingsUI != null) { settingsUI.gameObject.SetActive(false); }
-             if (notepadUI != null) { notepadUI.gameObject.SetActive(false); }
-             if (dialogueUI != null && dialogueUI.questioningUI != null) { dialogueUI.questioningUI.gameObject.SetActive(false); }
-             if (dialogueUI != null && dialogueUI.decisionUI != null) { dialogueUI.decisionUI.gameObject.SetActive(false); }
              if (inputManager == null) { inputManager = PlayerInputManager.Instance;  }
              if (winScreen != null) { winScreen.SetActive(false); }
             if (loseScreen != null) { loseScreen.SetActive(false); }
         }
 
         #region Panels
-
-        public void EnableSettingsUI()
-        {
-            settingsUI.gameObject.SetActive(!settingsUI.gameObject.activeSelf);
-        }
-
-        public void EnableNotepadUI()
-        {
-            //notepadUI.gameObject.SetActive(!notepadUI.gameObject.activeSelf);
-            notepadUI.gameObject.SetActive(true);
-        }
-        public void EnableDialogueUI()
-        {
-            dialogueUI.gameObject.SetActive(!notepadUI.gameObject.activeSelf);
-        }
 
 
         #endregion

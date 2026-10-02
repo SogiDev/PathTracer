@@ -1,3 +1,4 @@
+using TMPro.EditorUtilities;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -32,20 +33,15 @@ namespace DS
         [SerializeField] private AudioClip[] sprintFootstepClips;
         [SerializeField] private float stepDistance = 2f;
 
-        public void Awake()
+        protected override void Awake()
         {
-            if (Instance == null)
-            {
-                Instance = this;
-            }
-            else
-            {
-                Destroy(gameObject);
-            }
+            base.Awake();
+
+            interactionSystem = GetComponent<InteractionSystem>();
         }
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
-        public override void Start()
+        protected override void Start()
         {
             if (PlayerInputManager.Instance != null)
             {
@@ -66,12 +62,6 @@ namespace DS
 
 
             base.Start();
-            locomotionManager = GetComponent<PlayerLocomotionManager>();
-            animationManager = GetComponent<PlayerAnimationManager>();
-            combatManager = GetComponent<PlayerCombatManager>();
-            characterController = GetComponent<CharacterController>();
-            interactionSystem = GetComponent<InteractionSystem>();
-            animator = GetComponent<Animator>();
             inputManager = PlayerInputManager.Instance;
 
             if (footstepAudioSource == null)
@@ -96,7 +86,7 @@ namespace DS
         [SerializeField] private float sprintStepDistance = 1.4f;
 
         // Update is called once per frame
-        public override void Update()
+        protected override void Update()
         {
             base.Update();
             //animator.SetBool("IsCrouching", isCrouching);
@@ -151,7 +141,7 @@ namespace DS
             footstepAudioSource.PlayOneShot(clip, footstepVolume);
         }
 
-        public override void LateUpdate()
+        protected override void LateUpdate()
         {
             base.LateUpdate();
             camera.HandleAllCameraActions();

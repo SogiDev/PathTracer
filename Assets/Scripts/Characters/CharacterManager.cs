@@ -6,6 +6,7 @@ namespace DS
     [RequireComponent(typeof(CharacterLocomotionManager))]
     [RequireComponent(typeof(CharacterAnimationManager))]
     [RequireComponent(typeof(CharacterCombatManager))]
+    [RequireComponent(typeof(CharacterSoundManager))]
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(Animator))]
     public class CharacterManager : MonoBehaviour
@@ -14,6 +15,7 @@ namespace DS
         internal CharacterLocomotionManager locomotionManager;
         internal CharacterAnimationManager animationManager;
         internal CharacterCombatManager combatManager;
+        internal CharacterSoundManager soundManager;
 
         internal CharacterController characterController;
         internal Animator animator;
@@ -25,22 +27,28 @@ namespace DS
         public bool canMove = true, canRotate = true;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
-        public virtual void Start()
+
+        protected virtual void Awake()
         {
             locomotionManager = GetComponent<CharacterLocomotionManager>();
             animationManager = GetComponent<CharacterAnimationManager>();
             combatManager = GetComponent<CharacterCombatManager>();
+            soundManager = GetComponent<CharacterSoundManager>();
             characterController = GetComponent<CharacterController>();
             animator = GetComponent<Animator>();
         }
+        protected virtual void Start()
+        {
+            
+        }
 
         // Update is called once per frame
-        public virtual void Update()
+        protected virtual void Update()
         {
 
         }
 
-        public virtual void LateUpdate()
+        protected virtual void LateUpdate()
         {
 
         }
