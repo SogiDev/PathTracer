@@ -144,8 +144,6 @@ namespace DS
             HandleCameraInput();
             HandlePauseInput();
             HandleJumpInput();
-
-            //HandleNotepadInput();
             HandleInteractInput();
 
             if (player == null)
@@ -175,11 +173,6 @@ namespace DS
             verticalInput = movementInput.y;
             horizontalInput = movementInput.x;
             moveAmount = Mathf.Clamp01(Mathf.Abs(horizontalInput) + Mathf.Abs(verticalInput));
-
-            if (player != null)
-            {
-                player.isSprinting = sprintInput && moveAmount > 0.5f;
-            }
         }
 
         private void HandleCameraInput()
@@ -193,7 +186,7 @@ namespace DS
             if (jumpInput)
             {
                 jumpInput = false;
-                player.locomotionManager.AttemptToPerformJump();
+                player.locomotionManager.PerformJump();
             }
         }
 
@@ -203,14 +196,6 @@ namespace DS
             if (pauseInput)
             {
                 pauseInput = false;
-            }
-        }
-
-        private void HandleNotepadInput()
-        {
-            if (notepadInput)
-            {
-                notepadInput = false;
             }
         }
 

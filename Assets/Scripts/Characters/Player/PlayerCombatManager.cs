@@ -1,16 +1,19 @@
 using UnityEngine;
 
-public class PlayerCombatManager : CharacterCombatManager
+namespace DS
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class PlayerCombatManager : CharacterCombatManager
     {
-        
-    }
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        protected override void Start()
+        {
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        }
+
+        // Update is called once per frame
+        protected override void Update()
+        {
+
+        }
     }
 }

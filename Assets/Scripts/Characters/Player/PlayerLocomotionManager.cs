@@ -18,11 +18,6 @@ namespace DS
         public float sprintStaminaCost = 1;
         [HideInInspector] public float verticalMovement, horizontalMovement, moveAmount;
 
-        [Header("Jump Speeds")]
-        [SerializeField] private float jumpHeight = 3f;
-        [SerializeField] private float jumpForwardSpeed = 5;
-        [SerializeField] private float fallForwardSpeed = 5;
-        private Vector3 jumpDirection;
 
         [Header("Crouch")]
         private Vector3 defaultCenter; // Center is Half Height
@@ -88,13 +83,12 @@ namespace DS
         {
             base.Update();
 
-
             GetMovementInput();
             HandleInteract();
 
             if (player.canMove) { GroundMovement(); }
             if (player.canRotate) { HandleRotation(); }
-            HandleJump();
+
             HandleFreeFallMovement();
         }
 
@@ -114,7 +108,7 @@ namespace DS
             // Handle Hiding Spot
             
 
-            if (player.isCrouching)
+            if (movementState == MovementState.Crouching)
             {
 
                 // Controller Adjustments
@@ -155,24 +149,13 @@ namespace DS
             moveDirection.y = 0;
 
             // Speed Calculation
-            var speed = 0f;
-            
-            if (player.isSprinting)
-            {
-                speed = sprintSpeed;
-            }
-            else if (inputManager.moveAmount > 0.5f)
-            {
-                speed = runSpeed;
-            }
-            else if (player.isCrouching)
-            {
-                speed = crouchSpeed;
-            }
-            else
-            {
-                speed = walkSpeed;
-            }
+            var speed = 
+                movementState == MovementState.Sprinting ? sprintSpeed
+                : moveAmount > 0.5f ? runSpeed
+                : movementState == MovementState.Crouching ? crouchSpeed
+                : walkSpeed;
+
+            speed = Mathf.Lerp(playerVelocity.magnitude, speed * moveAmount, Time.deltaTime * speedChangeRate);
 
 
             playerVelocity = speed * Time.deltaTime * moveDirection;
@@ -198,76 +181,6 @@ namespace DS
             var playerRotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
 
             transform.rotation = playerRotation;
-        }
-
-        internal void HandleSprinting()
-        {
-            
-            if (player.isPerformingAction)
-            {
-                player.isSprinting = false;
-            }
-        }
-
-        internal void HandleJump()
-        {
-            player.characterController.Move(jumpForwardSpeed * Time.deltaTime * jumpDirection);
-        }
-
-        private void HandleFreeFallMovement()
-        {
-            if (!player.isGrounded)
-            {
-                var freeFallDirection = PlayerCamera.Instance.transform.forward * PlayerInputManager.Instance.verticalInput;
-                freeFallDirection += PlayerCamera.Instance.transform.right * PlayerInputManager.Instance.horizontalInput;
-                freeFallDirection.y = 0;
-
-                player.characterController.Move(fallForwardSpeed * Time.deltaTime * freeFallDirection);
-            }
-        }
-        
-        public void AttemptToPerformJump()
-        {
-
-            if (player.isPerformingAction) return;
-            if (player.isJumping) return;
-            if (!player.isGrounded) return;
-
-            //player.PlayTargetActionAnimation("Main_Jump_01", false);
-
-            player.isJumping = true;
-
-            //player.currentStamina.Value -= dodgeStaminaCost;
-
-            if (player.isJumping && player.characterController != null)
-            {
-                jumpDirection = PlayerCamera.Instance.cameraObject.transform.forward * PlayerInputManager.Instance.verticalInput;
-                jumpDirection += PlayerCamera.Instance.cameraObject.transform.right * PlayerInputManager.Instance.horizontalInput;
-
-
-                if (jumpDirection != Vector3.zero)
-                {
-                    // JUMP DISTANCE BASED ON MOVE SPEED
-                    if (player.isSprinting)
-                    {
-                        jumpDirection *= 1;
-                    }
-                    else if (PlayerInputManager.Instance.moveAmount > 0.5f)
-                    {
-                        jumpDirection *= 0.5f;
-                    }
-                    else
-                    {
-                        jumpDirection *= 0.25f;
-                    }
-                }
-            }
-            ApplyJumpingVelocity();
-        }
-
-        public void ApplyJumpingVelocity()
-        {
-            yVelocity.y = Mathf.Sqrt(jumpHeight * -2 * Physics.gravity.y);
         }
 
         #endregion

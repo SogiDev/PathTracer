@@ -11,7 +11,6 @@ namespace DS
     [RequireComponent(typeof(Animator))]
     public class CharacterManager : MonoBehaviour
     {
-
         internal CharacterLocomotionManager locomotionManager;
         internal CharacterAnimationManager animationManager;
         internal CharacterCombatManager combatManager;
@@ -21,9 +20,13 @@ namespace DS
         internal Animator animator;
 
         // States
-        public bool isSprinting, isCrouching, isJumping, isGrounded;
+        [Header("States")]
+        public MovementState MovementState { get; private set; }
+        public bool IsGrounded { get; private set; }
+
         // Animation
-        public bool isUsingRootMotion, isPerformingAction;
+        public bool IsUsingRootMotion { get; private set; }
+        public bool IsPerformingAction { get; private set; }
         public bool canMove = true, canRotate = true;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -45,12 +48,24 @@ namespace DS
         // Update is called once per frame
         protected virtual void Update()
         {
+            IsGrounded = locomotionManager.IsGrounded;
+            MovementState = locomotionManager.movementState;
+        }
+
+        protected virtual void FixedUpdate()
+        {
 
         }
 
         protected virtual void LateUpdate()
         {
-
+            
         }
+
+        protected virtual void OnDestroy()
+        {
+            //soundManager.PlaySound(SoundType.Death);
+        }
+
     }
 }

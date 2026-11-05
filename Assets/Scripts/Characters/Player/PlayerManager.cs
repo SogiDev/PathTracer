@@ -1,6 +1,4 @@
-using TMPro.EditorUtilities;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace DS
 {
@@ -89,18 +87,15 @@ namespace DS
         protected override void Update()
         {
             base.Update();
-            //animator.SetBool("IsCrouching", isCrouching);
-            //animator.SetBool("IsInteracting", isInteracting);
 
             inputManager.HandleAllInputs();
-            isGrounded = characterController.isGrounded;
 
             HandleFootsteps();
         }
 
         private void HandleFootsteps()
         {
-            if (!isGrounded || inputManager.moveAmount < minMoveAmountForFootsteps)
+            if (!IsGrounded || inputManager.moveAmount < minMoveAmountForFootsteps)
             {
                 distanceSinceLastFootstep = 0f;
                 lastFootstepPosition = transform.position;
@@ -110,7 +105,7 @@ namespace DS
             distanceSinceLastFootstep += Vector3.Distance(transform.position, lastFootstepPosition);
             lastFootstepPosition = transform.position;
 
-            float requiredDistance = isSprinting ? sprintStepDistance : stepDistance;
+            float requiredDistance = MovementState == MovementState.Sprinting ? sprintStepDistance : stepDistance;
             if (distanceSinceLastFootstep < requiredDistance)
             {
                 return;
@@ -127,7 +122,7 @@ namespace DS
                 return;
             }
 
-            AudioClip[] clips = isSprinting ? sprintFootstepClips : walkFootstepClips;
+            AudioClip[] clips = MovementState == MovementState.Sprinting ? sprintFootstepClips : walkFootstepClips;
             if (clips == null || clips.Length == 0)
             {
                 clips = walkFootstepClips;
@@ -138,6 +133,7 @@ namespace DS
             }
 
             AudioClip clip = clips[Random.Range(0, clips.Length)];
+            footstepAudioSource.pitch = Random.Range(0.9f, 1.1f);
             footstepAudioSource.PlayOneShot(clip, footstepVolume);
         }
 
