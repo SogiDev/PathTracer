@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 namespace DS {
     public class MainMenu : MonoBehaviour
@@ -25,13 +26,10 @@ namespace DS {
             }
         }
 
-        public void LoadGamePlay(int sceneID)
+
+        public void LoadGamePlay(Scene scene)
         {
-            if (WorldManager.Instance != null) { WorldManager.Instance.LoadLevel(sceneID); }
-        }
-        public void LoadGamePlay(string levelName)
-        {
-            if (WorldManager.Instance != null) { WorldManager.Instance.LoadLevel(levelName); }
+            if (WorldManager.Instance != null) { WorldManager.Instance.LoadLevel(scene); }
         }
 
         public void Exit()

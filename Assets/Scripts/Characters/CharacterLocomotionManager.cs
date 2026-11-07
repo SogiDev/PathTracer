@@ -10,42 +10,57 @@ namespace DS
         Sprinting,
         Crouching,
         Jumping,
-        Falling
+        Falling,
+        Dashing
     }
 
+    /// <summary>
+    /// Shared kinematic movement for every character. Subclasses work out their own
+    /// horizontal velocity (input, AI, ...) and hand it to <see cref="ApplyMovement"/>,
+    /// which adds gravity / jump / dash and calls CharacterController.Move exactly once per frame.
+    /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class CharacterLocomotionManager : MonoBehaviour
     {
-
-        private CharacterManager character;
-        private CharacterController characterController;
+        protected CharacterManager character;
+        protected CharacterController controller;
         public MovementState movementState { get; private set; } = MovementState.Idle;
-        [SerializeField] protected float mass = 1.0f;
 
         [Header("Ground Check")]
         [SerializeField] private float groundCheckRadius = 0.1f;
-        [SerializeField] protected float groundedYVelocity = -20f; // FORCE CHARACTER IS STICKING TO GROUND
-        [SerializeField] protected float groundOffset = 0.1f;
+        [SerializeField] protected float groundStickVelocity = -2f; // Small downward push so the controller stays glued to slopes
+        [SerializeField] protected float groundOffset = 1f;
         [SerializeField] internal LayerMask groundLayer; // World Utility Manager
-        
-        [Header("Jump Check")]
-        [SerializeField] protected Vector3 yVelocity; // FORCE OF CUSTOM GRAVITY
-        [SerializeField] protected float fallStartYVelocity = -5f; // FORCE TO BEGIN FALLING
+
+        [Header("Gravity")]
+        [SerializeField] protected float gravity = -20f;           // m/s^2 (sign is ignored, always pulls down)
+        [SerializeField] protected float terminalVelocity = 50f;   // Max fall speed in m/s
+        [SerializeField] protected float fallStartYVelocity = -5f; // Vertical speed at which a walk-off becomes a fall
+
+        [Header("Jump")]
+        [SerializeField] protected float jumpHeight = 1.5f; // Metres reached at the apex of a jump
         [SerializeField] protected float jumpForwardSpeed = 5f; // Speed of Jumping Forward
         [SerializeField] protected float fallForwardSpeed = 5f; // Speed of Falling Forward
-        [SerializeField] protected float jumpHeight = 1.5f; // Height of Jump
 
-        protected bool fallingVelocitySet = false;
-        protected float inAirTimer = 0;
+        [Header("Dash")]
+        [SerializeField] protected float dashDistance = 6f;  // Metres covered by one dash
+        [SerializeField] protected float dashDuration = 0.25f;
+        [SerializeField] protected float dashCooldown = 1f;
+
+        [Header("Runtime (read only)")]
+        [SerializeField] protected float verticalVelocity;
+        protected Vector3 dashVelocity;
+        protected float dashTimer;
+        protected float dashCooldownTimer;
 
         [Header("States")]
         public bool IsGrounded { get; private set; }
-
+        public bool IsDashing => dashTimer > 0f;
 
         protected virtual void Awake()
         {
             character = GetComponent<CharacterManager>();
-            characterController = GetComponent<CharacterController>();
+            controller = GetComponent<CharacterController>();
             IsGrounded = true;
         }
 
@@ -56,106 +71,144 @@ namespace DS
 
         protected virtual void Update()
         {
-            HandleGroundCheck();
-            HandleFreeFall();
+            DetectGround();
         }
 
-        protected void HandleGroundCheck()
+        private void DetectGround()
         {
+            // controller.isGrounded is only valid after Move() and can flicker, so combine it with a probe.
+            Vector3 activePosition = transform.position - new Vector3(0, groundOffset, 0);
+            bool probe = Physics.SphereCast(new Ray(activePosition, -transform.up), groundCheckRadius, groundCheckRadius * 2, groundLayer);
+            IsGrounded = controller.isGrounded || probe;
+        }
 
-            // Landing
+        #region Calculations (pure, no component state)
 
-            // Check if Ground is approaching
-            if (Physics.SphereCast(transform.position, groundCheckRadius, -transform.up, out var hit, 3f))
+        public static float CalculateJumpVelocity(float height, float gravity)
+        {
+            return Mathf.Sqrt(2f * Mathf.Max(0f, height) * Mathf.Abs(gravity));
+        }
+
+        public static float CalculateVerticalVelocity(float current, bool grounded, float gravity, float stickVelocity, float terminalVelocity, float deltaTime)
+        {
+            if (grounded && current <= 0f) return stickVelocity;
+            return Mathf.Max(current - Mathf.Abs(gravity) * deltaTime, -Mathf.Abs(terminalVelocity));
+        }
+
+        public static Vector3 CalculateDashVelocity(Vector3 direction, float distance, float duration)
+        {
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f || duration <= 0f) return Vector3.zero;
+            return direction.normalized * (distance / duration);
+        }
+
+        #endregion
+
+        protected void ApplyMovement(Vector3 horizontalVelocity)
+        {
+            float dt = Time.deltaTime;
+
+            TickDash(dt);
+
+            verticalVelocity = CalculateVerticalVelocity(verticalVelocity, IsGrounded, gravity, groundStickVelocity, terminalVelocity, dt);
+            UpdateAirState();
+
+            Vector3 motion = IsDashing ? dashVelocity : horizontalVelocity;
+            motion.y = verticalVelocity;
+
+            controller.Move(motion * dt);
+        }
+
+        private void TickDash(float dt)
+        {
+            if (dashCooldownTimer > 0f) dashCooldownTimer -= dt;
+            if (dashTimer <= 0f) return;
+
+            dashTimer -= dt;
+            if (dashTimer <= 0f)
             {
-                if (IsGrounded) return;
-                if (movementState == MovementState.Jumping) return;
+                dashTimer = 0f;
+                dashVelocity = Vector3.zero;
+                movementState = IsGrounded ? MovementState.Idle : MovementState.Falling;
+            }
+        }
 
-                // Slow Down Player To load Correctly
-                yVelocity.y = Physics.gravity.y * Time.deltaTime;
+        private void UpdateAirState()
+        {
+            if (IsDashing) return;
+
+            if (IsGrounded)
+            {
+                // Landed (vertical velocity is back to the stick value, so we are not rising)
+                if (verticalVelocity <= 0f && (movementState == MovementState.Jumping || movementState == MovementState.Falling))
+                {
+                    movementState = MovementState.Idle;
+                }
+                return;
             }
 
-            //IsGrounded = Physics.CheckSphere(character.transform.position, groundCheckRadius,  groundLayer);
-            IsGrounded = Physics.CheckSphere(character.transform.position - new Vector3(0, -2f, 0), groundCheckRadius, groundLayer);
+            if (movementState == MovementState.Jumping)
+            {
+                if (verticalVelocity <= 0f) movementState = MovementState.Falling;
+            }
+            else if (verticalVelocity < fallStartYVelocity)
+            {
+                movementState = MovementState.Falling;
+            }
         }
-        
-        
+
+        /// <summary>Teleports safely: a CharacterController overrides transform.position unless it is disabled first.</summary>
+        public void Teleport(Vector3 position)
+        {
+            controller.enabled = false;
+            transform.position = position;
+            controller.enabled = true;
+            verticalVelocity = 0f;
+        }
+
         protected void HandleSprinting()
         {
-            if (character.IsPerformingAction)
-            {
-                movementState = MovementState.Sprinting;
-            }
+            if (character.IsPerformingAction) return;
+
+            movementState = MovementState.Sprinting;
         }
         protected void HandleCrouch()
         {
-            if (movementState == MovementState.Crouching)
-            {
-                // Handle Crouch Logic
-            }
+            if (character.IsPerformingAction) return;
+
+            movementState = MovementState.Crouching;
         }
-        internal void PerformJump()
+
+        protected void HandleJump()
         {
-            // Check if already jumping
+            if (character.IsPerformingAction) return;
+            if (IsDashing) return;
             if (movementState == MovementState.Jumping) return;
             if (!IsGrounded) return;
-            movementState = MovementState.Jumping;
 
             // Play Jump Animation
 
-            // Calculate Jump Velocity
-            Vector3 jumpDirection = transform.forward;
-            switch (movementState)
-            {
-                case MovementState.Sprinting:
-                    jumpDirection *= 1;
-                    break;
-                case MovementState.Running:
-                    jumpDirection *= 0.5f;
-                    break;
-                default:
-                    jumpDirection *= 0.25f;
-                    break;
-            }
-
-            yVelocity.y = Mathf.Sqrt(2 * 9.81f * 1.5f); // Jump Height of 1.5 meters
-
-            // Apply Jump Forward Speed
-            character.characterController.Move(jumpDirection * (jumpForwardSpeed * Time.deltaTime));
+            verticalVelocity = CalculateJumpVelocity(jumpHeight, gravity);
+            movementState = MovementState.Jumping;
         }
-        protected void HandleFreeFall()
-        {
-            if (IsGrounded)
-            {
-                if (yVelocity.y < 0)
-                {
-                    inAirTimer = 0;
-                    fallingVelocitySet = false;
-                    yVelocity.y = 0;
-                }
-            }
-            else
-            {
-                if (movementState == MovementState.Falling && !fallingVelocitySet)
-                {
-                    fallingVelocitySet = true;
-                    yVelocity.y = fallStartYVelocity;
-                }
-                inAirTimer += Time.deltaTime;
-                character.animator.SetFloat(Animator.StringToHash("InAirTimer"), inAirTimer);
-                yVelocity.y += Physics.gravity.y * Time.deltaTime;
-            }
-            character.characterController.Move(yVelocity * Time.deltaTime);
-        }
-        protected void HandleFreeFallMovement()
-        {
-            if (IsGrounded) return;
 
-            var moveDirection = (character.transform.forward * yVelocity.z) +
-                                (character.transform.right * yVelocity.x);
-            moveDirection.y = 0;
-            
-            characterController.Move(fallForwardSpeed * Time.deltaTime * moveDirection);
+        /// <summary>Starts a dash along <paramref name="direction"/> (character forward when zero).</summary>
+        protected void HandleDash(Vector3 direction)
+        {
+            if (character.IsPerformingAction) return;
+            if (IsDashing || dashCooldownTimer > 0f) return;
+            if (!IsGrounded) return;
+
+            if (direction.sqrMagnitude < 0.0001f) direction = transform.forward;
+
+            // Play Dash Animation
+
+            dashVelocity = CalculateDashVelocity(direction, dashDistance, dashDuration);
+            if (dashVelocity == Vector3.zero) return;
+
+            dashTimer = dashDuration;
+            dashCooldownTimer = dashCooldown;
+            movementState = MovementState.Dashing;
         }
 
         // Reference :EP40
@@ -169,7 +222,14 @@ namespace DS
             character.canRotate = false;
         }
 
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position + new Vector3(0, -groundOffset, 0), groundCheckRadius);
 
+            Gizmos.color = Color.blue;
+            Gizmos.DrawLine(transform.position, transform.position + new Vector3(0, jumpHeight, 0));
+        }
 
     }
 }

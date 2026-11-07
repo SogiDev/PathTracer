@@ -26,6 +26,7 @@ namespace DS
             if (Instance == null)
             {
                 Instance = this;
+                transform.SetParent(null, true);
                 DontDestroyOnLoad(gameObject);
             }
             else
@@ -66,18 +67,10 @@ namespace DS
 
         #endregion
 
-        public void GoToMainMenu()
+        public void GoToScene(Scene scene)
         {
             PlayerManager.Instance.gameObject.SetActive(false);
-            WorldManager.Instance.LoadLevel(0, false);
-        }
-        public void GoToGamePlay()
-        {
-            WorldManager.Instance.LoadLevel(1, true);
-        }
-        public void GoToCredits()
-        {
-            WorldManager.Instance.LoadLevel(3, false);
+            WorldManager.Instance.LoadLevel(scene);
         }
 
     }

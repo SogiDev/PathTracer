@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace DS
@@ -22,17 +23,21 @@ namespace DS
 
         [Header("Player Action Input")]
         public bool sprintInput;
-        public bool jumpInput, attackInput, crouchInput, interactInput, reloadInput;
+        public bool jumpInput, 
+            attackInput, 
+            crouchInput, 
+            interactInput, 
+            reloadInput, 
+            dashInput;
 
         [Header("Player UI Input")]
         public bool pauseInput;
-        public bool notepadInput;
-
         private void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
+                transform.SetParent(null, true);
                 DontDestroyOnLoad(gameObject);
             }
             else
@@ -89,6 +94,7 @@ namespace DS
                 playerControls.Player.Look.performed += context => cameraInput = context.ReadValue<Vector2>();
                 playerControls.Player.Look.canceled += context => cameraInput = Vector2.zero;
                 playerControls.Player.Jump.performed += context => jumpInput = true;
+                playerControls.Player.Dash.performed += context => dashInput = true;
 
                 playerControls.Player.Sprint.performed += context => sprintInput = true;
                 playerControls.Player.Sprint.canceled += context => sprintInput = false;
@@ -101,7 +107,6 @@ namespace DS
 
                 // UI Inputs
                 playerControls.Player.Pause.performed += context => pauseInput = true;
-                playerControls.Player.Notepad.performed += context => notepadInput = true;
 
             }
 
@@ -144,6 +149,7 @@ namespace DS
             HandleCameraInput();
             HandlePauseInput();
             HandleJumpInput();
+            HandleDashInput();
             HandleInteractInput();
 
             if (player == null)
@@ -186,7 +192,18 @@ namespace DS
             if (jumpInput)
             {
                 jumpInput = false;
-                player.locomotionManager.PerformJump();
+                if (player == null) { player = FindAnyObjectByType<PlayerManager>(); }
+                player.LocomotionManager.PerformJump();
+            }
+        }
+
+        private void HandleDashInput()
+        {
+            if (dashInput)
+            {
+                dashInput = false;
+                if (player == null) { player = FindAnyObjectByType<PlayerManager>(); }
+                if (player != null) { player.LocomotionManager.PerformDash(); }
             }
         }
 

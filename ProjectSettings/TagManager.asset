@@ -9,11 +9,11 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Outline
+  - NoOutline
   - Water
   - UI
+  - Outline
   - Interactable
-  - 
   - 
   - 
   - 

@@ -15,14 +15,13 @@ namespace DS
         internal CharacterAnimationManager animationManager;
         internal CharacterCombatManager combatManager;
         internal CharacterSoundManager soundManager;
-
-        internal CharacterController characterController;
         internal Animator animator;
 
         // States
         [Header("States")]
         public MovementState MovementState { get; private set; }
-        public bool IsGrounded { get; private set; }
+        public bool IsGrounded { get; private set; } = true;
+        public bool IsJumping { get; private set; } = false;
 
         // Animation
         public bool IsUsingRootMotion { get; private set; }
@@ -37,7 +36,6 @@ namespace DS
             animationManager = GetComponent<CharacterAnimationManager>();
             combatManager = GetComponent<CharacterCombatManager>();
             soundManager = GetComponent<CharacterSoundManager>();
-            characterController = GetComponent<CharacterController>();
             animator = GetComponent<Animator>();
         }
         protected virtual void Start()
@@ -59,7 +57,11 @@ namespace DS
 
         protected virtual void LateUpdate()
         {
-            
+            //animator.SetBool(Animator.StringToHash("IsGrounded"), IsGrounded);
+            //animator.SetBool(Animator.StringToHash("IsJumping"), IsJumping);
+            //animator.SetBool(Animator.StringToHash("IsPerformingAction"), IsPerformingAction);
+            //animator.SetBool(Animator.StringToHash("IsUsingRootMotion"), IsUsingRootMotion);
+            //animator.SetBool(Animator.StringToHash("CanMove"), canMove);
         }
 
         protected virtual void OnDestroy()

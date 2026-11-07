@@ -1,14 +1,12 @@
 using UnityEngine;
 namespace DS
 {
-    [RequireComponent(typeof(CapsuleCollider))]
+    [RequireComponent(typeof(CharacterController))]
     public class PlayerLocomotionManager : CharacterLocomotionManager
     {
 
         private PlayerManager player;
         [SerializeField] internal PlayerInputManager inputManager;
-        private CapsuleCollider capsuleCollider;
-        private CharacterController characterController;
 
 
         [Header("Movement Settings")]
@@ -26,8 +24,6 @@ namespace DS
 
         [Header("Interaction Flags")]
         [SerializeField] private Transform targetObject;
-
-
         public LayerMask interactLayer;
         public float interactRange = 1.5f;
 
@@ -35,17 +31,15 @@ namespace DS
         {
             base.Awake();
             player = GetComponent<PlayerManager>();
-            capsuleCollider = GetComponent<CapsuleCollider>();
-            characterController = GetComponent<CharacterController>();
+
+            // Remember the standing capsule so crouching can shrink and restore it
+            defaultCenter = controller.center;
+            defaultHeight = controller.height;
 
             if (inputManager == null)
             {
                 inputManager = PlayerInputManager.Instance;
             }
-
-            // Collider
-            defaultCenter = characterController.center;
-            defaultHeight = characterController.height;
 
             gameObject.transform.SetParent(null, false);
 
@@ -58,18 +52,9 @@ namespace DS
                 targetObject = PlayerCamera.Instance.transform;
             }
 
-            // Captured here rather than in Awake: Start is what settles which transform
-            // targetObject actually points at, so Awake was either reading a null field
-            // or caching the offset of a transform it was about to replace.
             if (targetObject != null)
             {
                 defaultCameraPos = targetObject.localPosition;
-            }
-            else
-            {
-                Debug.LogError(
-                    "No camera transform available - crouch camera offset disabled",
-                    gameObject);
             }
 
             if (inputManager == null)
@@ -79,17 +64,21 @@ namespace DS
             base.Start();
         }
 
+        // CharacterController is kinematic, so it is driven from Update (not FixedUpdate)
         protected override void Update()
         {
-            base.Update();
+            base.Update(); // Ground detection
 
             GetMovementInput();
             HandleInteract();
+            HandleCrouchCapsule();
 
             if (player.canMove) { GroundMovement(); }
+            else { playerVelocity = Vector3.zero; }
             if (player.canRotate) { HandleRotation(); }
 
-            HandleFreeFallMovement();
+            // Gravity, jump and dash are layered on top of the horizontal velocity here
+            ApplyMovement(playerVelocity);
         }
 
         #region Movement
@@ -103,21 +92,13 @@ namespace DS
 
         }
 
-        private void GroundMovement()
+        private void HandleCrouchCapsule()
         {
-            // Handle Hiding Spot
-            
-
             if (movementState == MovementState.Crouching)
             {
-
-                // Controller Adjustments
-                characterController.center = new Vector3(0, defaultCenter.y / 2, 0);
-                characterController.height = defaultHeight / 2;
-
-                // Capsule adjustments
-                capsuleCollider.center = new Vector3(0, defaultCenter.y / 2, 0);
-                capsuleCollider.height = defaultHeight / 2;
+                // Halve the capsule, keeping its feet where they were
+                controller.height = defaultHeight / 2;
+                controller.center = new Vector3(defaultCenter.x, defaultCenter.y - defaultHeight / 4, defaultCenter.z);
 
                 // Camera
                 if (targetObject != null)
@@ -128,23 +109,27 @@ namespace DS
             }
             else
             {
-                // Controller Adjustments
-                characterController.center = defaultCenter;
-                characterController.height = defaultHeight;
                 // Capsule Adjustments
-                capsuleCollider.center = defaultCenter;
-                capsuleCollider.height = defaultCenter.y * 2;
+                controller.center = defaultCenter;
+                controller.height = defaultHeight;
+
                 // Camera
                 if (targetObject != null)
                 {
                     targetObject.localPosition = defaultCameraPos;
                 }
             }
+        }
 
+        private void GroundMovement()
+        {
             // Handle Movement
             var moveDirection = (player.camera.transform.forward * inputManager.verticalInput) +
                                 (player.camera.transform.right * inputManager.horizontalInput);
-            // moveDirection = cameraObject.transform.TransformDirection(moveDirection);
+            /*
+            var moveDirection = (player.camera.transform.forward) +
+                                (player.camera.transform.right);
+            */
             moveDirection.Normalize();
             moveDirection.y = 0;
 
@@ -158,9 +143,7 @@ namespace DS
             speed = Mathf.Lerp(playerVelocity.magnitude, speed * moveAmount, Time.deltaTime * speedChangeRate);
 
 
-            playerVelocity = speed * Time.deltaTime * moveDirection;
-            characterController.Move(playerVelocity);
-
+            playerVelocity = speed * moveDirection; // Horizontal only; ApplyMovement adds gravity/jump/dash
         }
 
         private void HandleRotation()
@@ -183,14 +166,25 @@ namespace DS
             transform.rotation = playerRotation;
         }
 
+        public void PerformJump()
+        {
+            HandleJump();
+        }
+
+        /// <summary>Dashes along the current move input, or forward when standing still.</summary>
+        public void PerformDash()
+        {
+            var direction = playerVelocity.sqrMagnitude > 0.0001f ? playerVelocity : transform.forward;
+            HandleDash(direction);
+        }
+
         #endregion
 
         #region Interact
 
         private void HandleInteract()
         {
-            var heightOffset = characterController.center * 1.8f;
-            Ray r = new(transform.position + heightOffset, transform.forward);
+            Ray r = new(transform.position, transform.forward);
             player.canInteract = Physics.Raycast(r, out var hitInfo, interactRange);
             if (player.isInteracting)
             {

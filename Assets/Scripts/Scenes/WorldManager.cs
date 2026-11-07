@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -47,30 +48,24 @@ namespace DS
 
         #region Scene Management
 
-        public void LoadLevel(int sceneID, bool loadWorld = false)
+        public void LoadLevel(Scene scene)
         {
-            PlayerUI.Instance.loadingScreen.SetActive(true);
-            StartCoroutine(LoadLevelAsync(sceneID, loadWorld));
+            Debug.Log("Loading: " + scene.name);
+            StartCoroutine(LoadSceneSingle(scene));
         }
-        public void LoadLevel(string levelName, bool loadWorld = false)
+        public void LoadLevel(Scene activeScene, Scene[] loadedScenes)
         {
-            PlayerUI.Instance.loadingScreen.SetActive(true);
-            StartCoroutine(LoadLevelAsync(levelName, loadWorld));
-        }
-
-        private IEnumerator LoadLevelAsync(int levelToLoad, bool loadWorld )
-        {
-            var activeScene = SceneManager.GetActiveScene();
-
-
-            AsyncOperation loadOperation = SceneManager.LoadSceneAsync(levelToLoad, LoadSceneMode.Single);
-            var loadedScene = SceneManager.GetSceneByBuildIndex(levelToLoad);
-
-            // Apply To All Scenes
-            if (loadWorld)
+            foreach (Scene scene in loadedScenes)
             {
-                AsyncOperation loadWorldScene = SceneManager.LoadSceneAsync("DiningRoom_Environment_Work", LoadSceneMode.Additive);
+                Debug.Log("Loading: " + scene.name);
             }
+            StartCoroutine(LoadSceneAdditive(activeScene, loadedScenes));
+        }
+
+        private IEnumerator LoadSceneSingle(Scene scene)
+        {
+            PlayerUI.Instance.loadingScreen.SetActive(true);
+            AsyncOperation loadOperation = SceneManager.LoadSceneAsync(scene.buildIndex);
 
             while (!loadOperation.isDone)
             {
@@ -79,31 +74,48 @@ namespace DS
                 yield return null;
             }
 
-            Save();
-
         }
-        private IEnumerator LoadLevelAsync(string levelName, bool loadWorld)
+
+        private IEnumerator LoadSceneAdditive(Scene activeScene, Scene[] loadingScenes, bool loadingScreen = false)
         {
-            var activeScene = SceneManager.GetActiveScene();
+            if (loadingScreen) { PlayerUI.Instance.loadingScreen.SetActive(true); }
 
+            List<AsyncOperation> asyncOperations = new();
 
-            AsyncOperation loadOperation = SceneManager.LoadSceneAsync(levelName, LoadSceneMode.Single);
-            var loadedScene = SceneManager.GetSceneByName(levelName);
-
-            // Apply To All Scenes
-            if (loadWorld)
+            // Load All Scenes 
+            
+            /* If New Scene has Extras then loads
+            AsyncOperation loadOperation = SceneManager.LoadSceneAsync(activeScene.buildIndex, LoadSceneMode.Single);
+            asyncOperations.Add(activeScene.buildIndex, loadOperation);
+            */
+            
+            foreach (var scene in loadingScenes)
             {
-                Debug.LogWarning("Load World File By Name");
-                //AsyncOperation loadWorldScene = SceneManager.LoadSceneAsync("DiningRoom_Environment_Work", LoadSceneMode.Additive);
+                AsyncOperation newOperation = SceneManager.LoadSceneAsync(scene.buildIndex, LoadSceneMode.Additive);
+                asyncOperations.Add(newOperation);
             }
 
-            while (!loadOperation.isDone)
+
+            if (loadingScreen)
             {
-                float progressValue = Mathf.Clamp01(loadOperation.progress / 0.9f);
-                PlayerUI.Instance.loadingBar.value = progressValue;
+                float totalProgress = 0;
+                Debug.LogWarning("Errors Will Occur Here. \nAsync Operations for Progress Bar Math is Not Complete.", gameObject);
+                foreach (var operation in asyncOperations)
+                {
+                    while (!operation.isDone)
+                    {
+                        totalProgress += Mathf.Clamp01(operation.progress / 0.9f);
+                    }
+                }
+                
+                PlayerUI.Instance.loadingBar.value = totalProgress;
                 yield return null;
             }
+        }
 
+        private AsyncOperation AdditiveLoadScene(Scene scene)
+        {
+            return SceneManager.LoadSceneAsync(scene.buildIndex, LoadSceneMode.Additive);
         }
 
         public void OnSceneChanged(Scene oldScene, Scene newScene)
