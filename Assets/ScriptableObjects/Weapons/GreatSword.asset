@@ -16,12 +16,13 @@ MonoBehaviour:
   description: 
   weaponType: 0
   prefab: {fileID: 2556708048158812594, guid: 7ecbcdd09fb017142aaeda501298e768, type: 3}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
+  pickupPrefab: {fileID: 0}
+  holdPosition: {x: -0.05, y: 0, z: 0.4}
+  holdRotation: {x: 90, y: 0, z: 0}
   damage: 10
   knockback: 2
   attackCooldown: 0.5
-  attackAnimation: LightAttack
+  attackAnimation: Attack
   driveByAnimationEvents: 0
   attackDuration: 0.6
   activeDelay: 0.15

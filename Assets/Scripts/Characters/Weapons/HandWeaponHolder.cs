@@ -15,6 +15,7 @@ namespace DS
     public class HandWeaponHolder : MonoBehaviour
     {
         [SerializeField] private WeaponObject startingWeapon;
+        [SerializeField] private Weapon currentWeapon;
         [SerializeField] private int maxWeapons = 4;
         [SerializeField] private SphereCollider sphereCollider;
 

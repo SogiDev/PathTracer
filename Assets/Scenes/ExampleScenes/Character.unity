@@ -167,6 +167,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4474855599934940864, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
+      propertyPath: startingWeapon
+      value: 
+      objectReference: {fileID: 11400000, guid: fc9df23b9257da54b9e702fcd6bc4e88, type: 2}
     - target: {fileID: 7220365493804805014, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
       propertyPath: interactionLayer.m_Bits
       value: 0

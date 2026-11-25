@@ -14,7 +14,8 @@ namespace DS
     public class CharacterCombatManager : MonoBehaviour
     {
         protected CharacterManager character;
-        private CharacterSoundManager soundManager;
+        protected CharacterSoundManager soundManager;
+        protected CharacterAnimationManager animationManager;
 
         [Header("Weapon")]
         [SerializeField] protected HandWeaponHolder weaponHolder;
@@ -45,6 +46,7 @@ namespace DS
         {
             character = GetComponent<CharacterManager>();
             soundManager = GetComponent<CharacterSoundManager>();
+            animationManager = GetComponent<CharacterAnimationManager>();
 
             if (weaponHolder == null) weaponHolder = GetComponentInChildren<HandWeaponHolder>();
         }
@@ -102,7 +104,7 @@ namespace DS
 
         #region Attack
 
-        protected void AttackTarget()
+        protected virtual void AttackTarget()
         {
             // An equipped weapon decides the attack (Light / Heavy / Ranged / Special); otherwise fall back to fists.
             if (weaponHolder != null && weaponHolder.HasWeapon)
@@ -122,7 +124,11 @@ namespace DS
             character.IsAttacking = true;
 
             weapon.BeginAttack(damageMultiplier);
-            character.animationManager.PlayAttackAnimation(data.attackAnimation, weapon.Type, false);
+
+            // Combat Animation
+            character.animationManager.PlayTargetAnimation(data.attackAnimation, false);
+            
+            
             if (soundManager != null) soundManager.PlaySound(soundManager.AttackSound);
 
             try
@@ -140,6 +146,7 @@ namespace DS
                     // Instant weapons (ranged, special) deactivate themselves, so this simply passes.
                     yield return new WaitForSeconds(data.activeDuration);
                     weapon.DeactivateAttack();
+                    //character.animationManager.SetActiveLayer("BaseLayer");
 
                     var remaining = data.attackDuration - data.activeDelay - data.activeDuration;
                     if (remaining > 0f) yield return new WaitForSeconds(remaining);

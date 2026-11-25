@@ -94,6 +94,7 @@ namespace DS
         */
         public void PlaySound(AudioClip clip)
         {
+            return;
             if (source == null) { Debug.LogError("No AudioSource found", gameObject); }
             if (clip == null) { Debug.LogError("No Clip Detected", gameObject); }
 

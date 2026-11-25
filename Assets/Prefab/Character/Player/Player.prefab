@@ -927,6 +927,7 @@ Transform:
   - {fileID: 4443433157587982823}
   - {fileID: 7337135776548942725}
   - {fileID: 391001397177310334}
+  - {fileID: 4768513744327326276}
   m_Father: {fileID: 6020145132982955033}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4328350947964073649
@@ -1523,13 +1524,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5418172957015034354}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0.11, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
+  m_LocalPosition: {x: 0, y: 0.11, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8281810459876333882}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 7657125519514720690}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
 --- !u!114 &4474855599934940864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1542,6 +1543,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d202f09e3e556d04d86256a6306f6598, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  startingWeapon: {fileID: 11400000, guid: fc9df23b9257da54b9e702fcd6bc4e88, type: 2}
+  maxWeapons: 4
+  sphereCollider: {fileID: 4347712748967032671}
+  dropDistance: 1
+  dropHeight: 1
+  damageOutput: 1
 --- !u!135 &4347712748967032671
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1693,7 +1700,6 @@ Transform:
   - {fileID: 1727839567400349189}
   - {fileID: 8964598039778165213}
   - {fileID: 7584134657826101694}
-  - {fileID: 4768513744327326276}
   m_Father: {fileID: 4276470194192086274}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6077581396139780286
@@ -2254,6 +2260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44f21aef4cc49f246be935ab73ca4dd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombatManager
+  weaponHolder: {fileID: 4474855599934940864}
   searchRadius: 5
   baseDamage: 5
   attackType: 0
@@ -2267,6 +2274,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   targetTag: Entity
+  combo:
+  - {fileID: 11400000, guid: bdfa7d37df62faf4e9c3a67f117eb760, type: 2}
+  - {fileID: 11400000, guid: 8751256b0d195b745bb10d35e707bde7, type: 2}
+  - {fileID: 11400000, guid: bcdd9c1129b0af8489ab1ac2d27a36b1, type: 2}
+  - {fileID: 11400000, guid: cda617dc9b095b54b9e717486c0d8dbf, type: 2}
+  weapon: {fileID: 0}
 --- !u!114 &7619278996280309458
 MonoBehaviour:
   m_ObjectHideFlags: 0

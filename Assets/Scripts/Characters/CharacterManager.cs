@@ -62,17 +62,14 @@ namespace DS
         protected virtual void LateUpdate()
         {
             //animator.SetBool(Animator.StringToHash("IsGrounded"), IsGrounded);
-            //animator.SetBool(Animator.StringToHash("IsJumping"), IsJumping);
             //animator.SetBool(Animator.StringToHash("IsPerformingAction"), IsPerformingAction);
             //animator.SetBool(Animator.StringToHash("IsUsingRootMotion"), IsUsingRootMotion);
-            //animator.SetBool(Animator.StringToHash("CanMove"), canMove);
         }
 
         protected virtual void OnDestroy()
         {
             //soundManager.PlaySound(SoundType.Death);
         }
-
 
         public void TakeDamage(float damage)
         {
