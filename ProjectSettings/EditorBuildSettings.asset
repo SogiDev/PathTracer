@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/LiveScenes/World Map.unity
     guid: 255dac0096f6c1b43883a0b58a46fb40
   - enabled: 1
-    path: Assets/Scenes/LiveScenes/Arena.unity
+    path: Assets/Scenes/LiveScenes/Environments/Egg Of Life.unity
     guid: 3e07acc61d008a5449de3c269af59bc5
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: afd9346aed88f364fb3c6ae725297ce0, type: 2}

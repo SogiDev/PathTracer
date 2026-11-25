@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: bb26e82e7a933b54daf3fe8b8e2ef6da
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - locomotionManager: {instanceID: 0}
+  - ability: {fileID: 11400000, guid: 738b8309e78ad7c409f750fa02780d50, type: 2}
+  - inputManager: {instanceID: 0}
+  - cameraTransform: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

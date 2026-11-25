@@ -1,4 +1,6 @@
+using DS;
+
 public interface IInteractable
 {
-    void OnInteract();
+    void OnInteract(CharacterManager interactor);
 }

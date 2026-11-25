@@ -14,21 +14,24 @@ namespace DS
         private bool isUIOpen;
 
         [Header("Camera Movement Input")]
-        [SerializeField] private Vector2 cameraInput;
+        public Vector3 MousePosition { get; private set; }
+
+        [Header("Camera Movement Input")]
+        public Vector2 cameraInput { get; private set; }
         public float cameraVerticalInput, cameraHorizontalInput;
 
         [Header("Player Movement Values")]
-        [SerializeField] private Vector2 movementInput;
+        public Vector2 movementInput {get; private set; }
         public float verticalInput, horizontalInput, moveAmount;
+        public bool sprintInput, jumpInput, dashInput, flightInput, crouchInput;
 
         [Header("Player Action Input")]
-        public bool sprintInput;
-        public bool jumpInput, 
-            attackInput, 
-            crouchInput, 
-            interactInput, 
-            reloadInput, 
-            dashInput;
+
+        public bool attackInput;
+        public bool interactInput;
+        public bool reloadInput;
+        // One-shot presses, consumed by their handlers (interactInput above stays "held" for locomotion)
+        public bool interactPressed, previousWeaponInput, nextWeaponInput;
 
         [Header("Player UI Input")]
         public bool pauseInput;
@@ -52,10 +55,12 @@ namespace DS
 
             if (player == null)
             {
+                Debug.LogWarning("No Player Found", gameObject);
                 player = FindAnyObjectByType<PlayerManager>();
             }
             if (playerUI == null)
             {
+                Debug.LogWarning("No PlayerUI Found", gameObject);
                 playerUI = FindAnyObjectByType<PlayerUI>();
             }
 
@@ -88,22 +93,29 @@ namespace DS
             if (playerControls == null)
             {
                 playerControls = new PlayerControls();
-
                 playerControls.Player.Move.performed += context => movementInput = context.ReadValue<Vector2>();
                 playerControls.Player.Move.canceled += context => movementInput = Vector2.zero;
                 playerControls.Player.Look.performed += context => cameraInput = context.ReadValue<Vector2>();
                 playerControls.Player.Look.canceled += context => cameraInput = Vector2.zero;
+
+                // Movement Inputs
                 playerControls.Player.Jump.performed += context => jumpInput = true;
                 playerControls.Player.Dash.performed += context => dashInput = true;
-
                 playerControls.Player.Sprint.performed += context => sprintInput = true;
                 playerControls.Player.Sprint.canceled += context => sprintInput = false;
-                playerControls.Player.Attack.performed += context => attackInput = true;
-                playerControls.Player.Attack.canceled += context => attackInput = false;
                 playerControls.Player.Crouch.performed += context => crouchInput = true;
                 playerControls.Player.Crouch.canceled += context => crouchInput = false;
-                playerControls.Player.Interact.performed += context => interactInput = true;
+                playerControls.Player.Flight.performed += context => flightInput = true;
+                playerControls.Player.Flight.canceled += context => flightInput = false;
+
+
+                // Action Inputs
+                playerControls.Player.Attack.performed += context => attackInput = true;
+                playerControls.Player.Attack.canceled += context => attackInput = false;
+                playerControls.Player.Interact.performed += context => { interactInput = true; interactPressed = true; };
                 playerControls.Player.Interact.canceled += context => interactInput = false;
+                playerControls.Player.Previous.performed += context => previousWeaponInput = true;
+                playerControls.Player.Next.performed += context => nextWeaponInput = true;
 
                 // UI Inputs
                 playerControls.Player.Pause.performed += context => pauseInput = true;
@@ -145,12 +157,16 @@ namespace DS
                 player = FindAnyObjectByType<PlayerManager>();
             }
 
+            MousePosition = Mouse.current.position.ReadValue();
+
             HandleMovementInput();
             HandleCameraInput();
             HandlePauseInput();
             HandleJumpInput();
             HandleDashInput();
             HandleInteractInput();
+            HandleWeaponSwitchInput();
+            HandleFlightInput();
 
             if (player == null)
             {
@@ -174,17 +190,19 @@ namespace DS
             }
         }
 
-        private void HandleMovementInput()
-        {
-            verticalInput = movementInput.y;
-            horizontalInput = movementInput.x;
-            moveAmount = Mathf.Clamp01(Mathf.Abs(horizontalInput) + Mathf.Abs(verticalInput));
-        }
 
         private void HandleCameraInput()
         {
             cameraVerticalInput = cameraInput.y;
             cameraHorizontalInput = cameraInput.x;
+        }
+        
+        #region Movement Input Handlers
+        private void HandleMovementInput()
+        {
+            verticalInput = movementInput.y;
+            horizontalInput = movementInput.x;
+            moveAmount = Mathf.Clamp01(Mathf.Abs(horizontalInput) + Mathf.Abs(verticalInput));
         }
 
         private void HandleJumpInput()
@@ -207,20 +225,62 @@ namespace DS
             }
         }
 
+        private void HandleFlightInput()
+        {
+            if (flightInput)
+            {
+                flightInput = false;
+                if (player == null) { player = FindAnyObjectByType<PlayerManager>(); }
+                if (player != null)
+                {
+                    if (player.MovementState != MovementState.Flying)
+                    {
+                        player.LocomotionManager.EnableFlight();
+                    }
+                    else
+                    {
+                        player.LocomotionManager.DisableFlight();
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region Action Input Handlers
+        private void HandleInteractInput()
+        {
+            if (interactPressed)
+            {
+                interactPressed = false;
+                //playerUI.dialogueUI.GetComponent<QuestioningUI>().StartConversation();
+                if (player != null) { player.InteractionSystem.TryInteract(); }
+            }
+        }
+
+        private void HandleWeaponSwitchInput()
+        {
+            var previous = previousWeaponInput;
+            var next = nextWeaponInput;
+            previousWeaponInput = false;
+            nextWeaponInput = false;
+
+            if (player == null) return;
+
+            var holder = player.CombatManager.WeaponHolder;
+            if (holder == null) return;
+
+            if (previous) { holder.EquipPrevious(); }
+            else if (next) { holder.EquipNext(); }
+        }
+
+        #endregion
+
         private void HandlePauseInput()
         {
 
             if (pauseInput)
             {
                 pauseInput = false;
-            }
-        }
-
-        private void HandleInteractInput()
-        {
-            if (interactInput)
-            {
-                //playerUI.dialogueUI.GetComponent<QuestioningUI>().StartConversation();
             }
         }
     }

@@ -50,5 +50,42 @@ namespace DS {
             animator.SetFloat(Animator.StringToHash("MoveSpeed"), agent.velocity.magnitude);
 
         }
+
+        internal void PlayTargetAnimation(string targetAnim, bool isInteracting, bool canRotate = false)
+        {
+            animator.SetBool(Animator.StringToHash("IsInteracting"), isInteracting);
+            animator.SetBool(Animator.StringToHash("CanRotate"), canRotate);
+
+
+            // Check for Grouned or Flight
+            // Check for Weapon
+            
+            animator.CrossFade(targetAnim, 0.2f);
+        
+        }
+
+        internal void PlayAttackAnimation(string targetAnim, AttackType attackType, bool canRotate = false)
+        {
+            animator.SetBool(Animator.StringToHash("CanRotate"), canRotate);
+
+
+            // Check for Grouned or Flight
+            // Check for Weapon
+            animator.SetTrigger(Animator.StringToHash(targetAnim));
+
+            animator.CrossFade(targetAnim, 0.2f);
+        }
+        internal void PlayAttackAnimation(string targetAnim, WeaponType attackType, bool canRotate = false)
+        {
+            animator.SetBool(Animator.StringToHash("CanRotate"), canRotate);
+
+
+            // Check for Grouned or Flight
+            // Check for Weapon
+            animator.SetTrigger(Animator.StringToHash(targetAnim));
+
+            animator.CrossFade(targetAnim, 0.2f);
+        }
+
     }
 }

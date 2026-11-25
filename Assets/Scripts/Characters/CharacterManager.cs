@@ -18,10 +18,14 @@ namespace DS
         internal Animator animator;
 
         // States
-        [Header("States")]
+        [Header("Movement States")]
         public MovementState MovementState { get; private set; }
         public bool IsGrounded { get; private set; } = true;
         public bool IsJumping { get; private set; } = false;
+
+        [Header("Combat States")]
+        public bool IsAttacking { get; set; } = false;
+        public bool canAttack = true;
 
         // Animation
         public bool IsUsingRootMotion { get; private set; }
@@ -67,6 +71,13 @@ namespace DS
         protected virtual void OnDestroy()
         {
             //soundManager.PlaySound(SoundType.Death);
+        }
+
+
+        public void TakeDamage(float damage)
+        {
+            if (damage <= 0) return;
+            // health -= mathf.abs(damage);
         }
 
     }

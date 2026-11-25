@@ -1,19 +1,24 @@
 using UnityEngine;
+using System.Collections;
 
 namespace DS
 {
+    public enum AttackType
+    {
+        Light,
+        Special,
+        Heavy,
+        Ability,
+    }
+
     public class CharacterCombatManager : MonoBehaviour
     {
-        public enum AttackType
-        {
-            Light,
-            Special,
-            Heavy,
-            Ability,
-        }
-
         protected CharacterManager character;
         private CharacterSoundManager soundManager;
+
+        [Header("Weapon")]
+        [SerializeField] protected HandWeaponHolder weaponHolder;
+        public HandWeaponHolder WeaponHolder => weaponHolder;
 
         [Header("Status")]
         [SerializeField] protected float searchRadius = 5.0f;
@@ -36,10 +41,17 @@ namespace DS
         [SerializeField] protected LayerMask targetLayer;
         [SerializeField] protected string targetTag = "Entity";
 
-        protected virtual void Start()
+        protected virtual void Awake()
         {
             character = GetComponent<CharacterManager>();
             soundManager = GetComponent<CharacterSoundManager>();
+
+            if (weaponHolder == null) weaponHolder = GetComponentInChildren<HandWeaponHolder>();
+        }
+
+        protected virtual void Start()
+        {
+            // Get Global Objects
         }
 
         protected virtual void Update()
@@ -92,92 +104,56 @@ namespace DS
 
         protected void AttackTarget()
         {
-            switch (attackType)
+            // An equipped weapon decides the attack (Light / Heavy / Ranged / Special); otherwise fall back to fists.
+            if (weaponHolder != null && weaponHolder.HasWeapon)
             {
-                case AttackType.Light:
-                    //StartCoroutine(CloseAttack());
-                    break;
-                case AttackType.Special:
-                    //StartCoroutine(ProjectileAttack());
-                    break;
-                case AttackType.Heavy:
-                    //StartCoroutine(ProjectileAttack());
-                    break;
-                case AttackType.Ability:
-                    //StartCoroutine(ProjectileAttack());
-                    break;
+                StartCoroutine(WeaponAttack(weaponHolder.CurrentWeapon));
+                return;
             }
         }
 
-        /*
-        // Close Combat Attack
-        internal virtual IEnumerator CloseAttack()
+        // Weapon Attack (Light / Heavy / Ranged / Special share one flow; the WeaponObject supplies the numbers)
+        internal virtual IEnumerator WeaponAttack(Weapon weapon)
         {
-            if (character.statusManager.isAttacking) yield break;
-            if (!character.statusManager.canAttack) yield break;
+            if (!character.canAttack || !weapon.CanAttack) yield break;
 
-            if (target.TryGetComponent<CharacterManager>(out var entity))
+            var data = weapon.Data;
+            character.canAttack = false;
+            character.IsAttacking = true;
+
+            weapon.BeginAttack(damageMultiplier);
+            character.animationManager.PlayAttackAnimation(data.attackAnimation, weapon.Type, false);
+            if (soundManager != null) soundManager.PlaySound(soundManager.AttackSound);
+
+            try
             {
-                Damage = baseDamage * damageMultiplier;
-                entity.TakeDamage(Damage);
-                soundManager.PlaySound(soundManager.AttackSound);
-                yield return new WaitForSeconds(attackTimer);
-                character.statusManager.isAttacking = false;
-                yield break;
+                if (data.driveByAnimationEvents)
+                {
+                    // Animation calls HandWeaponHolder.EnableWeaponCollider / DisableWeaponCollider.
+                    yield return new WaitForSeconds(data.attackDuration);
+                }
+                else
+                {
+                    yield return new WaitForSeconds(data.activeDelay);
+                    weapon.ActivateAttack();
+
+                    // Instant weapons (ranged, special) deactivate themselves, so this simply passes.
+                    yield return new WaitForSeconds(data.activeDuration);
+                    weapon.DeactivateAttack();
+
+                    var remaining = data.attackDuration - data.activeDelay - data.activeDuration;
+                    if (remaining > 0f) yield return new WaitForSeconds(remaining);
+                }
             }
-
-
-            character.statusManager.isAttacking = false;
-            yield break;
-
+            finally
+            {
+                // Also runs if the coroutine is stopped (e.g. the character is disabled mid-swing).
+                if (weapon != null) weapon.DeactivateAttack();
+                character.IsAttacking = false;
+                character.canAttack = true;
+            }
         }
 
-        // Projectile Attack
-        internal virtual IEnumerator ProjectileAttack()
-        {
-            if (character.statusManager.isAttacking) yield break;
-            if (!character.statusManager.canAttack) yield break;
-
-            // Players draw from a magazine; anything without a luck manager fires unlimited Neutral shots
-            var type = ProjectileType.Neutral;
-            if (TryGetComponent<PlayerLuckManager>(out var luck) && !luck.TryConsumeShot(out type)) { yield break; }
-
-            character.statusManager.isAttacking = true;
-
-            soundManager.PlaySound(soundManager.AttackSound);
-
-            // Fire Projetile
-            Vector3 direction = transform.forward;
-            var projectile = CreateProjectile();
-            projectile.GetComponent<Rigidbody>().AddForce(direction * (attackSpeed * projectileForce), ForceMode.Impulse);
-
-            Damage = baseDamage * damageMultiplier;
-            var bullet = projectile.AddComponent<Projectile>();
-            bullet.sender = gameObject;
-            bullet.type = type;
-            bullet.damage = Damage;
-
-            yield return new WaitForSeconds(attackTimer);
-            character.statusManager.isAttacking = false;
-        }
-
-        protected virtual GameObject CreateProjectile()
-        {
-            var clone = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            clone.name = "Projectile";
-            clone.tag = "Projectile";
-            clone.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
-
-            var collider = clone.AddComponent<SphereCollider>();
-            collider.isTrigger = true;
-
-            var rigidBody = clone.AddComponent<Rigidbody>();
-
-            Destroy(clone, 3.0f);
-
-            return clone;
-        }
-        */
         #endregion
 
         private void OnDrawGizmosSelected()

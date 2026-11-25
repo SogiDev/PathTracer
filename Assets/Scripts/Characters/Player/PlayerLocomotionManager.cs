@@ -33,8 +33,8 @@ namespace DS
             player = GetComponent<PlayerManager>();
 
             // Remember the standing capsule so crouching can shrink and restore it
-            defaultCenter = controller.center;
-            defaultHeight = controller.height;
+            defaultCenter = new Vector3 (0, 1, 0);
+            defaultHeight = 2;
 
             if (inputManager == null)
             {

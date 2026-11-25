@@ -11,7 +11,8 @@ namespace DS
         Crouching,
         Jumping,
         Falling,
-        Dashing
+        Dashing,
+        Flying
     }
 
     /// <summary>
@@ -80,6 +81,14 @@ namespace DS
             Vector3 activePosition = transform.position - new Vector3(0, groundOffset, 0);
             bool probe = Physics.SphereCast(new Ray(activePosition, -transform.up), groundCheckRadius, groundCheckRadius * 2, groundLayer);
             IsGrounded = controller.isGrounded || probe;
+            if (IsGrounded)
+            {
+                movementState = MovementState.Idle;
+                if (gameObject.TryGetComponent<FlyingMovement>(out var flight))
+                {
+                    Destroy(flight);
+                }
+            }
         }
 
         #region Calculations (pure, no component state)
@@ -104,13 +113,17 @@ namespace DS
 
         #endregion
 
+        #region Movement State Helpers
         protected void ApplyMovement(Vector3 horizontalVelocity)
         {
             float dt = Time.deltaTime;
 
             TickDash(dt);
 
-            verticalVelocity = CalculateVerticalVelocity(verticalVelocity, IsGrounded, gravity, groundStickVelocity, terminalVelocity, dt);
+            if (movementState != MovementState.Flying)
+            {
+                verticalVelocity = CalculateVerticalVelocity(verticalVelocity, IsGrounded, gravity, groundStickVelocity, terminalVelocity, dt);
+            }
             UpdateAirState();
 
             Vector3 motion = IsDashing ? dashVelocity : horizontalVelocity;
@@ -166,6 +179,9 @@ namespace DS
             verticalVelocity = 0f;
         }
 
+        #endregion
+
+        #region Handle Movement
         protected void HandleSprinting()
         {
             if (character.IsPerformingAction) return;
@@ -183,12 +199,18 @@ namespace DS
         {
             if (character.IsPerformingAction) return;
             if (IsDashing) return;
+
+            ForceJump(CalculateJumpVelocity(jumpHeight, gravity));
+        }
+
+        public void ForceJump(float velocity)
+        {
             if (movementState == MovementState.Jumping) return;
             if (!IsGrounded) return;
 
             // Play Jump Animation
 
-            verticalVelocity = CalculateJumpVelocity(jumpHeight, gravity);
+            verticalVelocity = velocity;
             movementState = MovementState.Jumping;
         }
 
@@ -210,8 +232,50 @@ namespace DS
             dashCooldownTimer = dashCooldown;
             movementState = MovementState.Dashing;
         }
+        #endregion
 
-        // Reference :EP40
+        #region Flight
+
+        internal virtual void EnableFlight()
+        {
+            if (character.IsPerformingAction) return;
+            if (IsDashing) return;
+
+            Debug.Log("Enable Flight", gameObject);
+
+            if (!TryGetComponent<FlyingMovement>(out _))
+            {
+                gameObject.AddComponent<FlyingMovement>();
+            }
+
+            Debug.LogWarning("Add Ability To Character List");
+
+            movementState = MovementState.Flying;
+            gravity = 0;
+            verticalVelocity = 0;
+        }
+        internal virtual void DisableFlight()
+        {
+            if (character.IsPerformingAction) return;
+            if (IsDashing) return;
+
+            Debug.Log("Disable Flight", gameObject);
+
+            movementState = MovementState.Idle;
+            gravity = Physics.gravity.y;
+            verticalVelocity = 0;
+        }
+
+        internal void ApplyForce(Vector3 direction, float force)
+        {
+            if (character.IsPerformingAction) return;
+            if (IsDashing) return;
+
+            controller.Move(direction * (force * Time.deltaTime));
+        }
+
+        #endregion
+
         public void EnableCanRotate()
         {
             character.canRotate = true;
