@@ -15,6 +15,7 @@ namespace DS
     public class HandWeaponHolder : MonoBehaviour
     {
         [SerializeField] private WeaponObject startingWeapon;
+        [Tooltip("Runtime only: the active weapon instance, set by Select. Leave empty in the prefab.")]
         [SerializeField] private Weapon currentWeapon;
         [SerializeField] private int maxWeapons = 4;
         [SerializeField] private SphereCollider sphereCollider;
@@ -32,7 +33,7 @@ namespace DS
         private int activeIndex = -1;
 
         public IReadOnlyList<Weapon> Weapons => weapons;
-        public Weapon CurrentWeapon => activeIndex >= 0 ? weapons[activeIndex] : null;
+        public Weapon CurrentWeapon => currentWeapon;
         public bool HasWeapon => CurrentWeapon != null;
 
         /// <summary>Raised after the active weapon changes. The argument is null when holstered.</summary>
@@ -42,6 +43,7 @@ namespace DS
         {
             sphereCollider = GetComponent<SphereCollider>();
             owner = GetComponentInParent<CharacterManager>();
+            currentWeapon = null; // Never trust a value left in the prefab: only Select sets it.
         }
 
         private void Start()
@@ -161,8 +163,9 @@ namespace DS
             }
 
             activeIndex = index;
+            currentWeapon = index >= 0 ? weapons[index] : null;
 
-            var current = CurrentWeapon;
+            var current = currentWeapon;
             if (current != null) current.gameObject.SetActive(true);
 
             WeaponChanged?.Invoke(current);

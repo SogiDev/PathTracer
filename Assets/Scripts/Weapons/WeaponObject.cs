@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace DS
@@ -36,7 +37,13 @@ namespace DS
         public float attackCooldown = 0.5f;
 
         [Header("Animation")]
+        [Tooltip("Animator state the attack plays. The combo overrides below replace this state's clip.")]
+        /*
         public string attackAnimation = "Attack";
+        [Tooltip("Attack overrides played in order as a combo while this weapon is equipped (like the player's unarmed combo). " +
+                 "Empty: every attack plays attackAnimation with the base controller's clip.")]
+        */
+        public List<AttackSO> combo = new();
         [Tooltip("True: the animation calls HandWeaponHolder.EnableWeaponCollider / DisableWeaponCollider as animation events. " +
                  "False: the combat manager activates the attack on a timer using the values below.")]
         public bool driveByAnimationEvents = false;

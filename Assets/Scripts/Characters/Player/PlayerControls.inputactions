@@ -107,16 +107,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "Notepad",
-                    "type": "Button",
-                    "id": "e6bdb08e-e937-4c59-84b1-599a298f4fd9",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Dash",
                     "type": "Button",
                     "id": "95b9d49e-0804-4c18-9efc-4e97103465c4",
@@ -133,6 +123,16 @@
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "Hold",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Drop",
+                    "type": "Button",
+                    "id": "644a5eb1-57c8-4a07-8590-8307f05f9a78",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Hold(duration=1)",
                     "initialStateCheck": false,
                     "priority": 0
                 }
@@ -547,28 +547,6 @@
                 },
                 {
                     "name": "",
-                    "id": "56e81233-f94d-4c85-8d65-9984bb7bac15",
-                    "path": "<Keyboard>/f",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Notepad",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "813a9ba3-65c3-4ef8-ac67-09aacaff5bfc",
-                    "path": "<Gamepad>/start",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Notepad",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "b63e20dd-ead1-4796-8f25-5650da91c0b9",
                     "path": "<Keyboard>/q",
                     "interactions": "",
@@ -597,6 +575,28 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "Flight",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f1227eca-85b5-4dcd-a077-e3a1e0a6eaf2",
+                    "path": "<Keyboard>/t",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Drop",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d69c22c9-cb54-49fb-b1e6-3462201e184a",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Drop",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

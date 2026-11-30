@@ -25,7 +25,7 @@ namespace DS
                 return;
             }
 
-            animator.SetBool("IsWalking", PlayerInputManager.Instance.moveAmount > 0);
+            animator.SetBool("IsWalking", !player.IsDead && PlayerInputManager.Instance.moveAmount > 0);
         }
     }
 }

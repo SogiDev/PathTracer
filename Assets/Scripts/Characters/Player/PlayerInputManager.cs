@@ -31,7 +31,7 @@ namespace DS
         public bool interactInput;
         public bool reloadInput;
         // One-shot presses, consumed by their handlers (interactInput above stays "held" for locomotion)
-        public bool interactPressed, previousWeaponInput, nextWeaponInput;
+        public bool attackPressed, interactPressed, previousWeaponInput, nextWeaponInput, dropInput;
 
         [Header("Player UI Input")]
         public bool pauseInput;
@@ -110,12 +110,13 @@ namespace DS
 
 
                 // Action Inputs
-                playerControls.Player.Attack.performed += context => attackInput = true;
+                playerControls.Player.Attack.performed += context => { attackInput = true; attackPressed = true; };
                 playerControls.Player.Attack.canceled += context => attackInput = false;
                 playerControls.Player.Interact.performed += context => { interactInput = true; interactPressed = true; };
                 playerControls.Player.Interact.canceled += context => interactInput = false;
                 playerControls.Player.Previous.performed += context => previousWeaponInput = true;
                 playerControls.Player.Next.performed += context => nextWeaponInput = true;
+                playerControls.Player.Drop.performed += context => dropInput = true;
 
                 // UI Inputs
                 playerControls.Player.Pause.performed += context => pauseInput = true;
@@ -167,6 +168,7 @@ namespace DS
             HandleInteractInput();
             HandleWeaponSwitchInput();
             HandleFlightInput();
+            HandleDropInput();
 
             if (player == null)
             {
@@ -271,6 +273,18 @@ namespace DS
 
             if (previous) { holder.EquipPrevious(); }
             else if (next) { holder.EquipNext(); }
+        }
+
+        private void HandleDropInput()
+        {
+            if (!dropInput) return;
+            if (player == null) return;
+
+            if (player.IsHoldingWeapon)
+            {
+                var combat = player.GetComponent<CharacterCombatManager>();
+                //
+            }
         }
 
         #endregion

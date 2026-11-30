@@ -13,7 +13,11 @@ namespace DS
         public Vector3 playerVelocity; // Movement
         public float crouchSpeed = 0.5f, walkSpeed = 1.0f, runSpeed = 5f, sprintSpeed = 7f;
         public float rotationSpeed = 15f, speedChangeRate = 5f;
-        public float sprintStaminaCost = 1;
+        [Tooltip("Stamina spent per second while sprinting.")]
+        public float sprintStaminaCost = 15f;
+        [Tooltip("After running out, stamina needed before sprinting works again.")]
+        public float sprintRestartStamina = 20f;
+        private bool sprintExhausted;
         [HideInInspector] public float verticalMovement, horizontalMovement, moveAmount;
 
 
@@ -70,6 +74,7 @@ namespace DS
             base.Update(); // Ground detection
 
             GetMovementInput();
+            HandleSprintInput(); // After ground detection, which resets the movement state
             HandleInteract();
             HandleCrouchCapsule();
 
@@ -90,6 +95,25 @@ namespace DS
             moveAmount = PlayerInputManager.Instance.moveAmount;
             // Clamp Movement For Animations
 
+        }
+
+        // Sprints while the button is held, draining stamina
+        private void HandleSprintInput()
+        {
+            var stamina = player.Stamina;
+
+            // Without this gap, holding sprint on an empty bar would stutter on every point regained
+            if (stamina.IsEmpty) sprintExhausted = true;
+            else if (stamina.Current >= sprintRestartStamina) sprintExhausted = false;
+
+            bool wantsSprint = inputManager.sprintInput && moveAmount > 0f && player.canMove && IsGrounded && !IsDashing;
+            if (!wantsSprint || sprintExhausted) return;
+
+            HandleSprinting();
+            if (movementState == MovementState.Sprinting)
+            {
+                stamina.Reduce(sprintStaminaCost * Time.deltaTime);
+            }
         }
 
         private void HandleCrouchCapsule()

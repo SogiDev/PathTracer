@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace DS
@@ -17,6 +19,16 @@ namespace DS
         internal CharacterSoundManager soundManager;
         internal Animator animator;
 
+        [Header("Stats")]
+        [SerializeField] private CharacterStat health = new(100f);
+        [SerializeField] private CharacterStat stamina = new(100f, 20f, 1f);
+        [SerializeField] private CharacterStat energy = new(100f, 5f, 2f);
+        public CharacterStat Health => health;
+        public CharacterStat Stamina => stamina;
+        public CharacterStat Energy => energy;
+        public bool IsDead { get; private set; }
+        public event Action Died;
+
         // States
         [Header("Movement States")]
         public MovementState MovementState { get; private set; }
@@ -24,10 +36,13 @@ namespace DS
         public bool IsJumping { get; private set; } = false;
 
         [Header("Combat States")]
+        [SerializeField] private List<AbilityObject> abilities;
         public bool IsAttacking { get; set; } = false;
+        public bool IsDashing { get; private set; }
+        public bool IsHoldingWeapon { get; private set; }
         public bool canAttack = true;
 
-        // Animation
+        [Header("Animation States")]
         public bool IsUsingRootMotion { get; private set; }
         public bool IsPerformingAction { get; private set; }
         public bool canMove = true, canRotate = true;
@@ -41,6 +56,10 @@ namespace DS
             combatManager = GetComponent<CharacterCombatManager>();
             soundManager = GetComponent<CharacterSoundManager>();
             animator = GetComponent<Animator>();
+
+            health.Refill();
+            stamina.Refill();
+            energy.Refill();
         }
         protected virtual void Start()
         {
@@ -51,7 +70,16 @@ namespace DS
         protected virtual void Update()
         {
             IsGrounded = locomotionManager.IsGrounded;
+            IsDashing = locomotionManager.IsDashing;
             MovementState = locomotionManager.movementState;
+            IsHoldingWeapon = combatManager.WeaponHolder != null;
+
+            if (!IsDead)
+            {
+                health.Tick(Time.deltaTime);
+                stamina.Tick(Time.deltaTime);
+                energy.Tick(Time.deltaTime);
+            }
         }
 
         protected virtual void FixedUpdate()
@@ -71,10 +99,45 @@ namespace DS
             //soundManager.PlaySound(SoundType.Death);
         }
 
+        public void AddAbility(AbilityObject ability)
+        {
+            if (abilities.Contains(ability))
+            {
+                Debug.LogWarning("Ability Already Added", gameObject);
+                return;
+            }
+            Debug.Log(ability.name + " was added.", gameObject);
+            abilities.Add(ability);
+        }
+        public void RemoveAbility(AbilityObject ability)
+        {
+            if (abilities.Contains(ability))
+            {
+                Debug.Log(ability.name + " was removed.", gameObject);
+                abilities.Remove(ability);
+                return;
+            }
+            
+        }
         public void TakeDamage(float damage)
         {
-            if (damage <= 0) return;
-            // health -= mathf.abs(damage);
+            if (IsDead || damage <= 0) return;
+
+            health.Reduce(damage);
+            if (!health.IsEmpty) return;
+
+            IsDead = true;
+            OnDeath();
+            Died?.Invoke();
+        }
+
+        /// <summary>Stops the character acting. Override to add what else happens on death.</summary>
+        protected virtual void OnDeath()
+        {
+            canMove = false;
+            canRotate = false;
+            canAttack = false;
+            IsPerformingAction = true; // Also blocks jump, dash, sprint, crouch and flight
         }
 
     }

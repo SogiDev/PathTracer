@@ -117,7 +117,7 @@ namespace DS
         // Weapon Attack (Light / Heavy / Ranged / Special share one flow; the WeaponObject supplies the numbers)
         internal virtual IEnumerator WeaponAttack(Weapon weapon)
         {
-            if (!character.canAttack || !weapon.CanAttack) yield break;
+            if (character.IsDead || !character.canAttack || !weapon.CanAttack) yield break;
 
             var data = weapon.Data;
             character.canAttack = false;
@@ -126,9 +126,8 @@ namespace DS
             weapon.BeginAttack(damageMultiplier);
 
             // Combat Animation
-            character.animationManager.PlayTargetAnimation(data.attackAnimation, false);
-            
-            
+            character.animator.SetTrigger("Attack");            
+
             if (soundManager != null) soundManager.PlaySound(soundManager.AttackSound);
 
             try

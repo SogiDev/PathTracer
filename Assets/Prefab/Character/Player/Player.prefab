@@ -2227,7 +2227,7 @@ MonoBehaviour:
   sprintSpeed: 7
   rotationSpeed: 15
   speedChangeRate: 5
-  sprintStaminaCost: 1
+  sprintStaminaCost: 15
   verticalMovement: 0
   horizontalMovement: 0
   moveAmount: 0

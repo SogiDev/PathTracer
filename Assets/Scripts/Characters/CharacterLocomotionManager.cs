@@ -15,16 +15,12 @@ namespace DS
         Flying
     }
 
-    /// <summary>
-    /// Shared kinematic movement for every character. Subclasses work out their own
-    /// horizontal velocity (input, AI, ...) and hand it to <see cref="ApplyMovement"/>,
-    /// which adds gravity / jump / dash and calls CharacterController.Move exactly once per frame.
-    /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class CharacterLocomotionManager : MonoBehaviour
     {
         protected CharacterManager character;
         protected CharacterController controller;
+        protected CharacterAnimationManager animationManager;
         public MovementState movementState { get; private set; } = MovementState.Idle;
 
         [Header("Ground Check")]
@@ -47,6 +43,7 @@ namespace DS
         [SerializeField] protected float dashDistance = 6f;  // Metres covered by one dash
         [SerializeField] protected float dashDuration = 0.25f;
         [SerializeField] protected float dashCooldown = 1f;
+        [SerializeField] protected float dashStaminaCost = 25f;
 
         [Header("Runtime (read only)")]
         [SerializeField] protected float verticalVelocity;
@@ -62,6 +59,7 @@ namespace DS
         {
             character = GetComponent<CharacterManager>();
             controller = GetComponent<CharacterController>();
+            animationManager = GetComponent<CharacterAnimationManager>();
             IsGrounded = true;
         }
 
@@ -156,6 +154,7 @@ namespace DS
                 if (verticalVelocity <= 0f && (movementState == MovementState.Jumping || movementState == MovementState.Falling))
                 {
                     movementState = MovementState.Idle;
+                    animationManager.animator.SetTrigger("Landed");
                 }
                 return;
             }
@@ -200,6 +199,13 @@ namespace DS
             if (character.IsPerformingAction) return;
             if (IsDashing) return;
 
+            if (!character.IsGrounded)
+            {
+                animationManager.PlayTargetAnimation("Jump_Double", false, true);
+            }
+
+            animationManager.PlayTargetAnimation("Jump", false, true);
+            
             ForceJump(CalculateJumpVelocity(jumpHeight, gravity));
         }
 
@@ -227,6 +233,13 @@ namespace DS
 
             dashVelocity = CalculateDashVelocity(direction, dashDistance, dashDuration);
             if (dashVelocity == Vector3.zero) return;
+
+            // Paid last, so a dash that can't happen costs nothing
+            if (!character.Stamina.TrySpend(dashStaminaCost))
+            {
+                dashVelocity = Vector3.zero;
+                return;
+            }
 
             dashTimer = dashDuration;
             dashCooldownTimer = dashCooldown;
