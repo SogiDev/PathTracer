@@ -1,0 +1,88 @@
+This pack is designed around a powerful natural winged warrior fighting style, combining elegant hovering, fast aerial movement, aggressive attacks, dodges, boosts, turns, weapon combat, power attacks, barriers, hits, transitions, and landing animations.
+Whether your character is soaring through the sky, engaging enemies in mid-air combat, performing powerful aerial attacks, or gracefully hovering above the battlefield, this pack provides a versatile animation foundation for fantasy and action games.
+
+
+🦅 Hover System
+AS_WW_Hover_Idle.fbx + _V2.fbx
+AS_WW_Hover_W_Idle.fbx (Weapon drawn hover)
+AS_WW_Hover_Relax.fbx
+AS_WW_Hover_Forward.fbx + _Backward.fbx
+AS_WW_Hover_Left.fbx + _Right.fbx
+AS_WW_Hover_Left_Turn.fbx + RightTurn.fbx
+AS_WW_Hover_Up.fbx + _Down.fbx
+AS_WW_Hover_Curve.fbx
+AS_WW_Hover_O.fbx
+AS_WW_Hover_Dodge_L.fbx + _R.fbx
+AS_WW_Hover_Hit.fbx + _V2.fbx
+AS_WW_Hover_Look_Down.fbx
+AS_WW_Hover_Barrier.fbx + To.fbx + Out.fbx
+🚀 Speed/Flight System
+AS_WW_Speed_Forward.fbx + _V2.fbx
+AS_WW_Speed_Backward.fbx
+AS_WW_Speed_Left.fbx + _Right.fbx
+AS_WW_Speed_Left_Turn.fbx + RightTurn.fbx
+AS_WW_Speed_Up.fbx + _Down.fbx
+AS_WW_Speed_Rotate.fbx
+AS_WW_Boost.fbx + BoostRotate.fbx
+⚔️ Combat Attacks
+AS_WW_Attack.fbx + V2.fbx + V3.fbx
+AS_WW_Attack_Combo.fbx + _V2.fbx
+AS_WW_Attack_BeamSweep.fbx
+AS_WW_Attack_Feathers.fbx
+AS_WW_Attack_Rotation.fbx
+AS_WW_Attack_Swirl.fbx
+AS_WW_Attack_Throw.fbx
+AS_WW_Attack_Wave.fbx
+AS_WW_Power_Shower.fbx
+🗡️ Weapon Combat (W_)
+AS_WW_W_Attack.fbx
+AS_WW_W_Combo.fbx + _V2.fbx
+AS_WW_W_Lunges.fbx
+AS_WW_W_Slice.fbx
+AS_WW_W_Swing.fbx
+AS_WW_W_Thrust.fbx
+🔄 Transitions & Landing
+AS_WW_Stand_to_Hover.fbx
+AS_WW_Hover_to_Stand.fbx
+AS_WW_Hover_to_Speed.fbx
+AS_WW_Speed_to_Hover.fbx
+AS_WW_Landing.fbx
+🪽 WING ANIMATION OPTIONS – IMPORTANT
+
+This pack is provided with flexibility for different character and skeleton setups.
+
+📦 FBX Files – TWO OPTIONS INCLUDED
+
+The FBX files provide additional flexibility for custom rigs and characters.
+
+🪽 FBX WITH WING Model as sample only
+
+Includes the complete character body animation together with the animated wing bones. Ideal for buyers who have a character with a compatible wing rig and want to use the complete wing movement animation.
+
+👤 FBX WITHOUT WING ANIMATION
+
+Includes the body animation without animated wing movement.
+Ideal for characters with different wing rigs, custom wings, procedural wings, or for buyers who want to create and control wing movement separately.
+Both FBX versions are included, giving you greater flexibility when adapting the animations to your own character.
+
+🎮 PERFECT FOR
+Winged Warriors
+Valkyrie Characters
+Angels
+Fantasy Bosses
+Winged Knights
+Flying Heroes
+Aerial Combat Characters
+Fantasy Action Games
+RPGs
+Action Adventure Games
+Hack and Slash Games
+Boss Battles
+Cinematic Combat
+Custom Winged Characters
+🔗 Complete Your Flight Ecosystem
+
+Get the complete flight system:
+Jetpack Flight Combat Pack
+Witch Flight & Magic Combat Pack
+Flight Gun Combat Pack

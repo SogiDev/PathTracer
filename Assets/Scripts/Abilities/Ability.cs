@@ -5,13 +5,16 @@ namespace DS
 
     public class Ability : MonoBehaviour
     {
-        // Character
+        // When an Ability is on the Character it controls how it's moved when activated
+        [SerializeField] protected CharacterManager character;
         [SerializeField] protected CharacterLocomotionManager locomotionManager;
 
         [SerializeField] internal AbilityObject ability;
+        [SerializeField] protected bool IsActive = false;
 
         protected virtual void Awake()
         {
+            if (character == null) character = GetComponent<CharacterManager>();
             if (locomotionManager == null) locomotionManager = GetComponent<CharacterLocomotionManager>();
             
         }
@@ -25,6 +28,19 @@ namespace DS
         protected virtual void Update()
         {
 
+        }
+
+        protected virtual void OnEnable()
+        {
+            character.AddAbility(ability);
+        }
+        protected virtual void OnDisable()
+        {
+            character.RemoveAbility(ability);
+        }
+        protected virtual void OnDestroy()
+        {
+            character.RemoveAbility(ability);
         }
     }
 }

@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 namespace DS
@@ -254,14 +255,12 @@ namespace DS
             if (character.IsPerformingAction) return;
             if (IsDashing) return;
 
-            Debug.Log("Enable Flight", gameObject);
-
             if (!TryGetComponent<FlyingMovement>(out _))
             {
-                gameObject.AddComponent<FlyingMovement>();
+                var flight = gameObject.AddComponent<FlyingMovement>();
+                character.AddAbility(flight.ability);
             }
 
-            Debug.LogWarning("Add Ability To Character List");
 
             movementState = MovementState.Flying;
             gravity = 0;
@@ -271,8 +270,6 @@ namespace DS
         {
             if (character.IsPerformingAction) return;
             if (IsDashing) return;
-
-            Debug.Log("Disable Flight", gameObject);
 
             movementState = MovementState.Idle;
             gravity = Physics.gravity.y;
@@ -301,9 +298,11 @@ namespace DS
 
         private void OnDrawGizmosSelected()
         {
+            // Ground Detection Zone
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position + new Vector3(0, -groundOffset, 0), groundCheckRadius);
 
+            // Jump Height Distance
             Gizmos.color = Color.blue;
             Gizmos.DrawLine(transform.position, transform.position + new Vector3(0, jumpHeight, 0));
         }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace DS
 {
@@ -19,6 +20,9 @@ namespace DS
     {
         private const float WaypointTolerance = 0.2f;
         private const float TargetSearchInterval = 1f;
+
+        [Header("Canvas")]
+        [SerializeField] private Slider healthBar;
 
         [Header("Detection")]
         [SerializeField] private float detectionRange = 12f;
@@ -84,7 +88,9 @@ namespace DS
         protected override void Update()
         {
             base.Update();
+            UpdateCanvas();
             if (IsDead) return;
+
 
             FindTarget();
             stateTimer += Time.deltaTime;
@@ -137,6 +143,7 @@ namespace DS
             Destroy(gameObject, despawnDelay);
         }
 
+        #region State
         private void SetState(EnemyState next)
         {
             if (State == next) return;
@@ -194,7 +201,7 @@ namespace DS
 
             return pathRequested && navigation.HasArrived;
         }
-
+        #endregion
         #region Detection
 
         private void FindTarget()
@@ -245,6 +252,11 @@ namespace DS
 
         #endregion
 
+        private void UpdateCanvas()
+        {
+            if (healthBar == null) return;
+            healthBar.value = Health.Current / Health.Max;
+        }
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.yellow;
