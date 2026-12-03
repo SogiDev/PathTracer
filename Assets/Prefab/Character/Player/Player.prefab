@@ -1544,6 +1544,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   startingWeapon: {fileID: 11400000, guid: fc9df23b9257da54b9e702fcd6bc4e88, type: 2}
+  currentWeapon: {fileID: 0}
   maxWeapons: 4
   sphereCollider: {fileID: 4347712748967032671}
   dropDistance: 1
@@ -2178,6 +2179,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 507ad4d44eca1114b805343b85eadf55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  health:
+    max: 100
+    regenPerSecond: 0
+    regenDelay: 0
+    current: 100
+  stamina:
+    max: 100
+    regenPerSecond: 20
+    regenDelay: 1
+    current: 100
+  energy:
+    max: 100
+    regenPerSecond: 5
+    regenDelay: 2
+    current: 100
+  InAirTimer: 0
   canAttack: 1
   canMove: 1
   canRotate: 1
@@ -2219,6 +2236,7 @@ MonoBehaviour:
   dashDistance: 6
   dashDuration: 0.25
   dashCooldown: 1
+  dashStaminaCost: 25
   verticalVelocity: 0
   inputManager: {fileID: 0}
   playerVelocity: {x: 0, y: 0, z: 0}
@@ -2229,6 +2247,7 @@ MonoBehaviour:
   rotationSpeed: 15
   speedChangeRate: 5
   sprintStaminaCost: 15
+  sprintRestartStamina: 20
   verticalMovement: 0
   horizontalMovement: 0
   moveAmount: 0
@@ -2280,6 +2299,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8751256b0d195b745bb10d35e707bde7, type: 2}
   - {fileID: 11400000, guid: bcdd9c1129b0af8489ab1ac2d27a36b1, type: 2}
   - {fileID: 11400000, guid: cda617dc9b095b54b9e717486c0d8dbf, type: 2}
+  timeBetweenAttack: 0.2
+  timeBetweenCombo: 0.5
+  comboWindow: 1.2
+  inputBufferTime: 0.25
   weapon: {fileID: 0}
 --- !u!114 &7619278996280309458
 MonoBehaviour:
@@ -2359,7 +2382,7 @@ Animator:
   m_GameObject: {fileID: 7838354583553653272}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 1ba0ef5d20879434686c40f0160c0546, type: 3}
-  m_Controller: {fileID: 9100000, guid: 920c7146694d4fb4eaaea6424e8a354b, type: 2}
+  m_Controller: {fileID: 9100000, guid: 71c8356aef2faa549af3a2b26cdfa5c3, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -2516,6 +2539,20 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2436289840869462126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7838354583553653272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bba540c119342ad856d5a693ab6d543, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DS.CharacterAbilityManager
+  abilityDataList: []
+  abilityList: []
 --- !u!1 &7910723641605314910
 GameObject:
   m_ObjectHideFlags: 0
@@ -2845,17 +2882,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6964003907966458164, guid: f2779e7832c44314db39cb4bcf1fac49, type: 3}
   m_PrefabInstance: {fileID: 6782361788401843887}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2436289840869462126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7838354583553653272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9bba540c119342ad856d5a693ab6d543, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DS.CharacterAbilityManager
-  abilityDataList: []
-  abilityList: []

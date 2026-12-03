@@ -7,9 +7,7 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Light_Attack_4
-  m_Controller: {fileID: 9100000, guid: 920c7146694d4fb4eaaea6424e8a354b, type: 2}
+  m_Controller: {fileID: 9100000, guid: 71c8356aef2faa549af3a2b26cdfa5c3, type: 2}
   m_Clips:
   - m_OriginalClip: {fileID: -8061687084165900903, guid: 1ba0ef5d20879434686c40f0160c0546, type: 3}
     m_OverrideClip: {fileID: 6486066781156678199, guid: 1ba0ef5d20879434686c40f0160c0546, type: 3}
-  - m_OriginalClip: {fileID: -7192042517891519836, guid: 1ba0ef5d20879434686c40f0160c0546, type: 3}
-    m_OverrideClip: {fileID: 2317016453274028851, guid: 1ba0ef5d20879434686c40f0160c0546, type: 3}

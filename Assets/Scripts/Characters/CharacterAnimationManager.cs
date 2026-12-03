@@ -5,14 +5,24 @@ namespace DS {
     [RequireComponent(typeof(Animator))]
     public class CharacterAnimationManager : MonoBehaviour
     {
-        private CharacterManager character;
+        protected CharacterManager character;
+        protected CharacterLocomotionManager locomotionManager;
         protected Animator animator;
-        
+
+        [Header("Strings")]
+
+        protected int walkString = Animator.StringToHash("IsWalking");
+        protected int flightString = Animator.StringToHash("IsFlying");
+        protected int inAirTimerString = Animator.StringToHash("InAirTimer");
+        protected int moveXString = Animator.StringToHash("MoveX");
+        protected int moveYString = Animator.StringToHash("MoveY");
+        protected int moveZString = Animator.StringToHash("MoveZ");
 
         protected virtual void Awake()
         {
             animator = GetComponent<Animator>();
             character = GetComponent<CharacterManager>();
+            locomotionManager = GetComponent<CharacterLocomotionManager>();
         }
 
         protected virtual void Start()
@@ -22,7 +32,10 @@ namespace DS {
         protected virtual void Update()
         {
             //animator.SetBool(Animator.StringToHash("IsWalking"), moveAmount > 0);
-            animator.SetFloat(Animator.StringToHash("InAirTimer"), character.InAirTimer);
+            animator.SetFloat(inAirTimerString, character.InAirTimer);
+            animator.SetFloat(moveXString, locomotionManager.MoveDirection.x);
+            animator.SetFloat(moveYString, locomotionManager.MoveDirection.y);
+            animator.SetFloat(moveZString, locomotionManager.MoveDirection.z);
         }
 
 

@@ -47,6 +47,7 @@ namespace DS
         [SerializeField] protected float dashStaminaCost = 25f;
 
         [Header("Runtime (read only)")]
+        public Vector3 MoveDirection { get; protected set; } = Vector3.zero;
         [SerializeField] protected float verticalVelocity;
         protected Vector3 dashVelocity;
         protected float dashTimer;

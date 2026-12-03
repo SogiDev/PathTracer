@@ -93,6 +93,12 @@ namespace DS
             verticalMovement = PlayerInputManager.Instance.verticalInput;
             horizontalMovement = PlayerInputManager.Instance.horizontalInput;
             moveAmount = PlayerInputManager.Instance.moveAmount;
+            
+            var moveDirection = (player.camera.transform.forward * inputManager.verticalInput) +
+                                (player.camera.transform.right * inputManager.horizontalInput);
+            moveDirection.Normalize();
+            moveDirection.y = 0;
+            MoveDirection = moveDirection;
             // Clamp Movement For Animations
 
         }
@@ -148,14 +154,6 @@ namespace DS
         private void GroundMovement()
         {
             // Handle Movement
-            var moveDirection = (player.camera.transform.forward * inputManager.verticalInput) +
-                                (player.camera.transform.right * inputManager.horizontalInput);
-            /*
-            var moveDirection = (player.camera.transform.forward) +
-                                (player.camera.transform.right);
-            */
-            moveDirection.Normalize();
-            moveDirection.y = 0;
 
             // Speed Calculation
             var speed = 
@@ -167,7 +165,7 @@ namespace DS
             speed = Mathf.Lerp(playerVelocity.magnitude, speed * moveAmount, Time.deltaTime * speedChangeRate);
 
 
-            playerVelocity = speed * moveDirection; // Horizontal only; ApplyMovement adds gravity/jump/dash
+            playerVelocity = speed * MoveDirection; // Horizontal only; ApplyMovement adds gravity/jump/dash
         }
 
         private void HandleRotation()

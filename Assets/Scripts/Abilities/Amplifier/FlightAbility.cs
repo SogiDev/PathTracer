@@ -10,12 +10,14 @@ namespace DS {
         public float flySpeed = 15f; // Speed at which the character flies
 
         [SerializeField] private CharacterLocomotionManager locomotionManager;
+        [SerializeField] private CharacterAnimationManager animationManager;
         [SerializeField] private PlayerInputManager inputManager;
         [SerializeField] private Transform cameraTransform;
 
         protected override void Awake()
         {
             if (locomotionManager == null) { locomotionManager = GetComponent<CharacterLocomotionManager>(); }
+            if (animationManager == null) { animationManager = GetComponent<CharacterAnimationManager>(); }
             base.Awake(); // The FlightAbility asset is found by AbilityManager
         }
 
@@ -50,6 +52,9 @@ namespace DS {
             base.OnEnable();
             IsActive = true;
             locomotionManager.EnableFlight();
+            animationManager.SetActiveLayer("Flight Layer", true);
+            animationManager.SetActiveLayer("Base Layer", false);
+            if (TryGetComponent<Animator>(out var animator)) { animator.SetBool(Animator.StringToHash("IsFlying"), true); }
             character.canMove = false;
         }
         protected override void OnDisable()
@@ -58,6 +63,12 @@ namespace DS {
             IsActive = false;
             // Null when the whole character is being unloaded
             if (locomotionManager != null) locomotionManager.DisableFlight();
+            if (animationManager != null)
+            {
+                animationManager.SetActiveLayer("Flight Layer", false);
+                animationManager.SetActiveLayer("Base Layer", true);
+            }
+            if (TryGetComponent<Animator>(out var animator)) { animator.SetBool(Animator.StringToHash("IsFlying"), false); } 
             if (character != null) character.canMove = true;
         }
 

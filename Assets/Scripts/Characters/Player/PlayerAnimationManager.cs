@@ -18,14 +18,7 @@ namespace DS
         override protected void Update()
         {
             base.Update();
-            // The body only reads the singleton, so that is what has to be non-null -
-            // the old check passed whenever player.inputManager happened to be set.
-            if (animator == null || PlayerInputManager.Instance == null)
-            {
-                return;
-            }
-
-            animator.SetBool("IsWalking", !player.IsDead && PlayerInputManager.Instance.moveAmount > 0);
+            animator.SetBool(walkString, !player.IsDead && locomotionManager.MoveDirection.magnitude > 0);
         }
     }
 }

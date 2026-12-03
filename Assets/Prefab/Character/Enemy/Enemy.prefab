@@ -1812,7 +1812,7 @@ Animator:
   m_GameObject: {fileID: 5086949661301073619}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 1ba0ef5d20879434686c40f0160c0546, type: 3}
-  m_Controller: {fileID: 9100000, guid: 920c7146694d4fb4eaaea6424e8a354b, type: 2}
+  m_Controller: {fileID: 9100000, guid: 71c8356aef2faa549af3a2b26cdfa5c3, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
@@ -2090,7 +2090,7 @@ MonoBehaviour:
     regenPerSecond: 5
     regenDelay: 2
     current: 100
-  abilities: []
+  InAirTimer: 0
   canAttack: 1
   canMove: 1
   canRotate: 1
@@ -2111,6 +2111,20 @@ MonoBehaviour:
   patrolWaitTime: 2
   wanderRadius: 8
   despawnDelay: 3
+--- !u!114 &6703722194664672528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5086949661301073619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bba540c119342ad856d5a693ab6d543, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DS.CharacterAbilityManager
+  abilityDataList: []
+  abilityList: []
 --- !u!1 &5173893033040005516
 GameObject:
   m_ObjectHideFlags: 0
@@ -3186,17 +3200,3 @@ Transform:
   - {fileID: 8372073327410473088}
   m_Father: {fileID: 4128445367157399896}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6703722194664672528
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5086949661301073619}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9bba540c119342ad856d5a693ab6d543, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DS.CharacterAbilityManager
-  abilityDataList: []
-  abilityList: []
