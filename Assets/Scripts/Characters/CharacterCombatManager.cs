@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 namespace DS
 {
@@ -58,7 +59,7 @@ namespace DS
 
         protected virtual void Update()
         {
-
+            
         }
 
         /// <summary>Never drops below 0.1x.</summary>
@@ -158,6 +159,16 @@ namespace DS
                 character.IsAttacking = false;
                 character.canAttack = true;
             }
+        }
+
+        /// <summary>Uses the ability in this slot of the character's ability list. An empty or missing slot does nothing.</summary>
+        internal virtual void UseAbility(int abilityIndex)
+        {
+            var abilities = character.abilityManager.AbilityList;
+            if (abilityIndex < 0 || abilityIndex >= abilities.Count) return;
+
+            var ability = abilities[abilityIndex];
+            if (ability != null) ability.Activate();
         }
 
         #endregion

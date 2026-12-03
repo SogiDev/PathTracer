@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using UnityEngine;
 
 namespace DS
@@ -22,6 +21,7 @@ namespace DS
         protected CharacterManager character;
         protected CharacterController controller;
         protected CharacterAnimationManager animationManager;
+        private Animator animator;
         public MovementState movementState { get; private set; } = MovementState.Idle;
 
         [Header("Ground Check")]
@@ -61,6 +61,7 @@ namespace DS
             character = GetComponent<CharacterManager>();
             controller = GetComponent<CharacterController>();
             animationManager = GetComponent<CharacterAnimationManager>();
+            animator = GetComponent<Animator>();
             IsGrounded = true;
         }
 
@@ -82,11 +83,17 @@ namespace DS
             IsGrounded = controller.isGrounded || probe;
             if (IsGrounded)
             {
+                character.InAirTimer = 0f;
                 movementState = MovementState.Idle;
-                if (gameObject.TryGetComponent<FlyingMovement>(out var flight))
+                var flight = character.abilityManager.GetAbility<FlightAbility>();
+                if (flight != null)
                 {
-                    Destroy(flight);
+                    character.abilityManager.RemoveAbility(flight.ability); // Landing ends flight
                 }
+            }
+            else
+            {
+                character.InAirTimer += Time.deltaTime;
             }
         }
 
@@ -155,11 +162,12 @@ namespace DS
                 if (verticalVelocity <= 0f && (movementState == MovementState.Jumping || movementState == MovementState.Falling))
                 {
                     movementState = MovementState.Idle;
-                    animationManager.animator.SetTrigger("Landed");
+                    animator.SetTrigger("Landed");
                 }
                 return;
             }
 
+            character.InAirTimer += Time.deltaTime;
             if (movementState == MovementState.Jumping)
             {
                 if (verticalVelocity <= 0f) movementState = MovementState.Falling;
@@ -255,12 +263,13 @@ namespace DS
             if (character.IsPerformingAction) return;
             if (IsDashing) return;
 
-            if (!TryGetComponent<FlyingMovement>(out _))
+            // Flight is an ability applied to the character: it flies while the FlightAbility component is on it.
+            // FlightAbility.OnEnable calls back in here; by then it is registered, so it isn't added twice.
+            var abilities = character.abilityManager;
+            if (abilities.GetAbility<FlightAbility>() == null && abilities.AddAbility<FlightAbility>() == null)
             {
-                var flight = gameObject.AddComponent<FlyingMovement>();
-                character.AddAbility(flight.ability);
+                return; // No FlightAbility asset in Resources/Ability
             }
-
 
             movementState = MovementState.Flying;
             gravity = 0;

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace DS
@@ -8,6 +7,7 @@ namespace DS
     [RequireComponent(typeof(CharacterLocomotionManager))]
     [RequireComponent(typeof(CharacterAnimationManager))]
     [RequireComponent(typeof(CharacterCombatManager))]
+    [RequireComponent(typeof(CharacterAbilityManager))]
     [RequireComponent(typeof(CharacterSoundManager))]
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(Animator))]
@@ -16,6 +16,7 @@ namespace DS
         internal CharacterLocomotionManager locomotionManager;
         internal CharacterAnimationManager animationManager;
         internal CharacterCombatManager combatManager;
+        internal CharacterAbilityManager abilityManager;
         internal CharacterSoundManager soundManager;
         internal Animator animator;
 
@@ -34,9 +35,9 @@ namespace DS
         public MovementState MovementState { get; private set; }
         public bool IsGrounded { get; private set; } = true;
         public bool IsJumping { get; private set; } = false;
+        public float InAirTimer = 0;
 
         [Header("Combat States")]
-        [SerializeField] private List<AbilityObject> abilities;
         public bool IsAttacking { get; set; } = false;
         public bool IsDashing { get; private set; }
         public bool IsHoldingWeapon { get; private set; }
@@ -57,13 +58,17 @@ namespace DS
             soundManager = GetComponent<CharacterSoundManager>();
             animator = GetComponent<Animator>();
 
+            // RequireComponent only adds it to characters made after it was added, so older ones get it here
+            abilityManager = GetComponent<CharacterAbilityManager>();
+            if (abilityManager == null) abilityManager = gameObject.AddComponent<CharacterAbilityManager>();
+
             health.Refill();
             stamina.Refill();
             energy.Refill();
         }
         protected virtual void Start()
         {
-            
+
         }
 
         // Update is called once per frame
@@ -82,43 +87,12 @@ namespace DS
             }
         }
 
-        protected virtual void FixedUpdate()
-        {
-
-        }
-
         protected virtual void LateUpdate()
         {
-            //animator.SetBool(Animator.StringToHash("IsGrounded"), IsGrounded);
-            //animator.SetBool(Animator.StringToHash("IsPerformingAction"), IsPerformingAction);
-            //animator.SetBool(Animator.StringToHash("IsUsingRootMotion"), IsUsingRootMotion);
+
         }
 
-        protected virtual void OnDestroy()
-        {
-            //soundManager.PlaySound(SoundType.Death);
-        }
-
-        public void AddAbility(AbilityObject ability)
-        {
-            if (abilities.Contains(ability))
-            {
-                Debug.LogWarning("Ability Already Added", gameObject);
-                return;
-            }
-            Debug.Log(ability.name + " was added.", gameObject);
-            abilities.Add(ability);
-        }
-        public void RemoveAbility(AbilityObject ability)
-        {
-            if (abilities.Contains(ability))
-            {
-                Debug.Log(ability.name + " was removed.", gameObject);
-                abilities.Remove(ability);
-                return;
-            }
-            
-        }
+        #region Remove Stats
         public void TakeDamage(float damage)
         {
             if (IsDead || damage <= 0) return;
@@ -130,7 +104,21 @@ namespace DS
             OnDeath();
             Died?.Invoke();
         }
+        public void TakeStamina(float damage)
+        {
+            if (IsDead || damage <= 0) return;
 
+            stamina.Reduce(damage);
+        }
+        public void TakeEnergy(float damage)
+        {
+            if (IsDead || damage <= 0) return;
+
+            energy.Reduce(damage);
+        }
+
+        #endregion
+        
         /// <summary>Stops the character acting. Override to add what else happens on death.</summary>
         protected virtual void OnDeath()
         {

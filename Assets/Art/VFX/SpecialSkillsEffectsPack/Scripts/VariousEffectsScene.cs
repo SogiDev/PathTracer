@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using DS;
 
 public class VariousEffectsScene : MonoBehaviour {
 
@@ -15,6 +16,8 @@ public class VariousEffectsScene : MonoBehaviour {
     public static float m_gaph_scenesizefactor = 1;
     public Text m_effectName;
     int index = 0;
+    PlayerInputManager inputManager;
+    bool hasInputRequest;
 
     void Awake()
     {
@@ -22,6 +25,27 @@ public class VariousEffectsScene : MonoBehaviour {
         m_effectName.text = m_effects[index].name.ToString();
         MakeObject();
 
+    }
+
+    void Start()
+    {
+        inputManager = PlayerInputManager.Instance;
+        if (inputManager == null)
+        {
+            Debug.LogWarning("VariousEffectsScene: no PlayerInputManager found. Add the 'Player Input Manager' prefab to the scene to cycle effects.", this);
+            return;
+        }
+
+        // This scene has no PlayerManager, so ask the input manager to keep its controls enabled
+        inputManager.RequestInput();
+        hasInputRequest = true;
+        ClearPresses();
+    }
+
+    void OnDestroy()
+    {
+        if (hasInputRequest && inputManager != null)
+            inputManager.ReleaseInput();
     }
 
 	void Update ()
@@ -36,7 +60,16 @@ public class VariousEffectsScene : MonoBehaviour {
 
     void InputKey()
     {
-        if (Input.GetKeyDown(KeyCode.Z))
+        if (inputManager == null)
+            return;
+
+        // One-shot presses from PlayerInputManager; consume them here since no player handles them in this scene
+        bool previous = inputManager.previousWeaponInput;
+        bool next = inputManager.nextWeaponInput;
+        bool remake = inputManager.interactPressed;
+        ClearPresses();
+
+        if (previous)
         {
             if (index <= 0)
                 index = m_effects.Length - 1;
@@ -46,7 +79,7 @@ public class VariousEffectsScene : MonoBehaviour {
             MakeObject();
         }
 
-        if (Input.GetKeyDown(KeyCode.X))
+        if (next)
         {
             if (index >= m_effects.Length-1)
                 index = 0;
@@ -56,8 +89,15 @@ public class VariousEffectsScene : MonoBehaviour {
             MakeObject();
         }
 
-        if (Input.GetKeyDown(KeyCode.C))
+        if (remake)
             MakeObject();
+    }
+
+    void ClearPresses()
+    {
+        inputManager.previousWeaponInput = false;
+        inputManager.nextWeaponInput = false;
+        inputManager.interactPressed = false;
     }
 
     void MakeObject()

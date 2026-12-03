@@ -24,8 +24,6 @@ namespace DS
         public bool isInteracting;
         public bool canInteract;
 
-        
-
         protected override void Awake()
         {
             base.Awake();

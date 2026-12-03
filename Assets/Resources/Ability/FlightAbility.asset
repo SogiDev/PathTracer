@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
   abilityName: Flight
   description: Allows the player to fly through the sky.
+  abilityFunction: FlightAbility
+  prefab: {fileID: 0}
+  effects: []
   abilityType: 2
   abilityRarity: 4
   abilityTarget: 0

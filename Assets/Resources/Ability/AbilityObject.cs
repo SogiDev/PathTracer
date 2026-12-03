@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace DS
@@ -7,9 +8,9 @@ namespace DS
         None,
         Dash,
         Flight,
-        Fireball,
-        IceBlast,
-        LightningStrike,
+        Projectile,
+        Stationary,
+        Healing,
         HealingWave,
         Shield,
         Teleportation,
@@ -31,15 +32,16 @@ namespace DS
         Self,
         Enemy,
         Ally,
-        Area
+        Area,
+        Any
     }
 
+    // Assets store the number, not the name: these keep the values they had before Mana (0) was removed
     public enum AbilityCostType
     {
-        Mana,
-        Stamina,
-        Health,
-        Energy
+        Stamina = 1,
+        Health = 2,
+        Energy = 3
     }
 
     public enum AbilityEffect
@@ -52,16 +54,18 @@ namespace DS
         Summon
     }
 
+    [Flags] // Powers of 2
     public enum AbilityElement
     {
-        Fire,
-        Water,
-        Earth,
-        Air,
-        Lightning,
-        Ice,
-        Light,
-        Dark
+        None = 0,
+        Fire = 1 << 0,
+        Water = 1 << 1,
+        Earth = 1 << 2,
+        Air = 1 << 3,
+        Lightning = 1 << 4,
+        Ice = 1 << 5,
+        Light = 1 << 6,
+        Dark = 1 << 7
     }
 
     public enum AbilityDurationType
@@ -71,6 +75,12 @@ namespace DS
         Toggle
     }
 
+    /// <summary>
+    /// Shows a string field as a script slot that takes Ability scripts and saves the script's class name.
+    /// A script reference (MonoScript) is editor-only and won't build; a class name works in builds too.
+    /// </summary>
+    public class AbilityScriptAttribute : PropertyAttribute { }
+
     [CreateAssetMenu(fileName = "AbilityObject", menuName = "Scriptable Objects/AbilityObject")]
 
     public class AbilityObject : ScriptableObject
@@ -79,6 +89,10 @@ namespace DS
 
         [TextArea(3, 5)]
         public string description = "Ability Description";
+        [Tooltip("The Ability script that runs this ability: drag it here. Leave it empty to use the script named like this asset.")]
+        [AbilityScript] public string abilityFunction = "";
+        public GameObject prefab = null;
+        public GameObject[] effects = null;
 
         [Header("Ability Details")]
         public AbilityType abilityType = AbilityType.None;
@@ -98,7 +112,7 @@ namespace DS
 
         [Header("Ability Conditions")]
         public int abilityCost = 5;
-        public int abilityCooldown = 10;
+        public int abilityCooldown = 3;
         public int abilityDuration = 30;
 
     }

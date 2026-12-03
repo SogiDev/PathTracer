@@ -5,11 +5,14 @@ namespace DS {
     [RequireComponent(typeof(Animator))]
     public class CharacterAnimationManager : MonoBehaviour
     {
-        internal Animator animator;
+        private CharacterManager character;
+        protected Animator animator;
+        
 
         protected virtual void Awake()
         {
             animator = GetComponent<Animator>();
+            character = GetComponent<CharacterManager>();
         }
 
         protected virtual void Start()
@@ -19,6 +22,7 @@ namespace DS {
         protected virtual void Update()
         {
             //animator.SetBool(Animator.StringToHash("IsWalking"), moveAmount > 0);
+            animator.SetFloat(Animator.StringToHash("InAirTimer"), character.InAirTimer);
         }
 
 

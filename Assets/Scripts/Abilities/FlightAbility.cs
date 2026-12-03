@@ -1,18 +1,22 @@
 using UnityEngine;
 
 namespace DS {
-    public class FlyingMovement : Ability
+    /// <summary>
+    /// Ability applied to the character: it flies for as long as this component is on it.
+    /// Added by CharacterLocomotionManager.EnableFlight and removed on landing, both through the character's CharacterAbilityManager.
+    /// </summary>
+    public class FlightAbility : Ability
     {
-        private const string AbilityPath = "Ability/FlightAbility";
         public float flySpeed = 15f; // Speed at which the character flies
-        
+
+        [SerializeField] private CharacterLocomotionManager locomotionManager;
         [SerializeField] private PlayerInputManager inputManager;
         [SerializeField] private Transform cameraTransform;
 
         protected override void Awake()
         {
-            base.Awake();
-            if (ability == null) ability = Resources.Load<AbilityObject>(AbilityPath);
+            if (locomotionManager == null) { locomotionManager = GetComponent<CharacterLocomotionManager>(); }
+            base.Awake(); // The FlightAbility asset is found by AbilityManager
         }
 
         protected override void Start()
@@ -24,7 +28,6 @@ namespace DS {
         protected override void Update()
         {
             locomotionManager.ApplyForce(CameraToForward(), flySpeed);
-
         }
 
         Vector3 CameraToForward()
@@ -45,12 +48,17 @@ namespace DS {
         protected override void OnEnable()
         {
             base.OnEnable();
+            IsActive = true;
             locomotionManager.EnableFlight();
+            character.canMove = false;
         }
         protected override void OnDisable()
         {
             base.OnDisable();
-            locomotionManager.DisableFlight();
+            IsActive = false;
+            // Null when the whole character is being unloaded
+            if (locomotionManager != null) locomotionManager.DisableFlight();
+            if (character != null) character.canMove = true;
         }
 
     }

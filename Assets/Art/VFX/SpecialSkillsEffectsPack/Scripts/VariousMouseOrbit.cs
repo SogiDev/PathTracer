@@ -1,5 +1,7 @@
 ﻿using UnityEngine;
+using UnityEngine.EventSystems;
 using System.Collections;
+using DS;
 
 public class VariousMouseOrbit : MonoBehaviour
 {
@@ -19,6 +21,13 @@ public class VariousMouseOrbit : MonoBehaviour
     private float y = 0.0f;
     public float CameraDist = 10;
 
+    // Input System pointer delta is in pixels; the legacy "Mouse X/Y" axes scaled it by 0.1
+    const float LookScale = 0.1f;
+
+    PlayerInputManager inputManager;
+    bool hasInputRequest;
+    bool orbiting;
+
     // Use this for initialization
     void Start()
     {
@@ -29,27 +38,60 @@ public class VariousMouseOrbit : MonoBehaviour
         Target = Targets[0];
         if (this.GetComponent<Rigidbody>() == true)
             GetComponent<Rigidbody>().freezeRotation = true;
+
+        inputManager = PlayerInputManager.Instance;
+        if (inputManager == null)
+        {
+            Debug.LogWarning("VariousMouseOrbit: no PlayerInputManager found. Add the 'Player Input Manager' prefab to the scene to control the camera.", this);
+            return;
+        }
+
+        // This scene has no PlayerManager, so ask the input manager to keep its controls enabled
+        inputManager.RequestInput();
+        hasInputRequest = true;
+        inputManager.dashInput = false;
+        inputManager.attackPressed = false;
+    }
+
+    void OnDestroy()
+    {
+        if (hasInputRequest && inputManager != null)
+            inputManager.ReleaseInput();
     }
 
     // Update is called once per frame
     void LateUpdate()
     {
-        if(Input.GetKeyDown(KeyCode.V))
+        if (inputManager == null)
+            return;
+
+        // Dash (Q): cycle the camera target
+        if (inputManager.dashInput)
         {
+            inputManager.dashInput = false;
             if (i < Targets.Length-1)
                 i++;
             else if (i >= Targets.Length-1)
                 i = 0;
-            Target = Targets[i];       
+            Target = Targets[i];
         }
 
+        // Attack (left mouse) held: orbit, unless the press started on the UI
+        if (inputManager.attackPressed)
+        {
+            inputManager.attackPressed = false;
+            orbiting = EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject();
+        }
+        if (!inputManager.attackInput)
+            orbiting = false;
 
-            if (Input.GetKey(KeyCode.Mouse1))
+            if (orbiting)
              {
                 if (Target)
                 {
-                    x += Input.GetAxis("Mouse X") * xSpeed * 0.02f;
-                    y += Input.GetAxis("Mouse Y") * ySpeed * 0.05f;
+                    Vector2 look = inputManager.cameraInput * LookScale;
+                    x += look.x * xSpeed * 0.02f;
+                    y += look.y * ySpeed * 0.05f;
 
                     y = ClampAngle(y, yMinLimit, yMaxLimit);
 
@@ -60,14 +102,11 @@ public class VariousMouseOrbit : MonoBehaviour
                     transform.position = position;
                     distance = CameraDist;
 
-                    if (Input.GetKey(KeyCode.W))
+                    // Move forward/back (W/S): zoom in/out
+                    float zoom = inputManager.movementInput.y;
+                    if (zoom != 0f)
                     {
-                        CameraDist -= Time.deltaTime * 20f;
-                        CameraDist = Mathf.Clamp(CameraDist,2,80);
-                    }
-                    if (Input.GetKey(KeyCode.S))
-                    {
-                        CameraDist += Time.deltaTime * 20f;
+                        CameraDist -= zoom * Time.deltaTime * 20f;
                         CameraDist = Mathf.Clamp(CameraDist, 2, 80);
                     }
               }
