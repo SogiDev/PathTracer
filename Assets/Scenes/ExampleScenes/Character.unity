@@ -171,10 +171,6 @@ PrefabInstance:
       propertyPath: abilities.Array.size
       value: 4
       objectReference: {fileID: 0}
-    - target: {fileID: 2436289840869462126, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
-      propertyPath: abilityList.Array.size
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1814350581980000007, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
       propertyPath: 'abilities.Array.data[0]'
       value: 
@@ -192,17 +188,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: ecce8970200b0fa4c85cd37b8aba5a09, type: 2}
     - target: {fileID: 2436289840869462126, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
+      propertyPath: abilityList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2436289840869462126, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
       propertyPath: 'abilityList.Array.data[0]'
       value: 
       objectReference: {fileID: 845280325}
     - target: {fileID: 2436289840869462126, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
       propertyPath: abilityDataList.Array.size
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2436289840869462126, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
       propertyPath: 'abilityDataList.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: 2d1e29b1b0ed55440aa9d65397dbdf0b, type: 2}
+    - target: {fileID: 2436289840869462126, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
+      propertyPath: 'abilityDataList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ecce8970200b0fa4c85cd37b8aba5a09, type: 2}
+    - target: {fileID: 2436289840869462126, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
+      propertyPath: 'abilityDataList.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 1403c26edab3be5468babca5bda3c9e3, type: 2}
     - target: {fileID: 4474855599934940864, guid: 5aa89d7a8983c044981b2d791cb88ecb, type: 3}
       propertyPath: startingWeapon
       value: 
@@ -419,7 +427,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6284618293902539844, guid: 41b8e7849cc9202478a4c2c5fe34269e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -570,6 +578,7 @@ MonoBehaviour:
   deactivateSound: {fileID: 0}
   positionOffset: {x: 0, y: 0, z: 0}
   rotationOffset: {x: 0, y: 0, z: 0, w: 1}
+  canDamage: 1
 --- !u!1001 &859910308
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -693,7 +702,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6284618293902539844, guid: 41b8e7849cc9202478a4c2c5fe34269e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1128,7 +1137,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6284618293902539844, guid: 41b8e7849cc9202478a4c2c5fe34269e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8356059860377673981, guid: 41b8e7849cc9202478a4c2c5fe34269e, type: 3}
       propertyPath: m_Camera

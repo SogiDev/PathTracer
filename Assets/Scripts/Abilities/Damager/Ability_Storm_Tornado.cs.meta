@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 18516046effab504caae4114e91708e8
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - character: {instanceID: 0}
+  - ability: {fileID: 11400000, guid: 2d1e29b1b0ed55440aa9d65397dbdf0b, type: 2}
+  - activateSound: {instanceID: 0}
+  - deactivateSound: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
   abilityName: Lightning Tornado
   description: Cast a Storm on top of the enemy.
+  abilityFunction: 
   prefab: {fileID: 3256968268829050527, guid: 513a171cf5a52ed4a8ea91b31db367ff, type: 3}
   effects: []
+  baseDamage: 1
   abilityType: 4
   abilityRarity: 1
   abilityTarget: 1
@@ -30,4 +32,4 @@ MonoBehaviour:
   abilityUpgradeDurationIncrease: 0
   abilityCost: 5
   abilityCooldown: 10
-  abilityDuration: 30
+  abilityDuration: 10

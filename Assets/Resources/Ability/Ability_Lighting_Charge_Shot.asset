@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
   abilityName: Lighting Charge Shot
   description: Cast a Storm on top of the enemy.
+  abilityFunction: 
   prefab: {fileID: 7916095762725810944, guid: 1a0c3309985528645b50dffd642237b3, type: 3}
   effects:
   - {fileID: 5990112604267223275, guid: e18c351ac3f6ed7409f6cae5ba1302eb, type: 3}
+  baseDamage: 1
   abilityType: 3
   abilityRarity: 0
   abilityTarget: 1
@@ -31,4 +33,4 @@ MonoBehaviour:
   abilityUpgradeDurationIncrease: 0
   abilityCost: 5
   abilityCooldown: 10
-  abilityDuration: 30
+  abilityDuration: 10

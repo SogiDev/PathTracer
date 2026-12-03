@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
   abilityName: Blood Flood
   description: Cast a Blackhole.
+  abilityFunction: 
   prefab: {fileID: 6714037650790324515, guid: 4a476f63e4da5ca4fa476ddfbad3ace2, type: 3}
   effects: []
+  baseDamage: 1
   abilityType: 4
   abilityRarity: 3
   abilityTarget: 1
@@ -30,4 +32,4 @@ MonoBehaviour:
   abilityUpgradeDurationIncrease: 0
   abilityCost: 5
   abilityCooldown: 10
-  abilityDuration: 30
+  abilityDuration: 10

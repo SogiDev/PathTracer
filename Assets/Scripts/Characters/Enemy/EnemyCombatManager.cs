@@ -74,7 +74,7 @@ namespace DS
 
             float damage = baseDamage * damageMultiplier;
             victim.TakeDamage(damage);
-            Debug.Log($"{name} hit {victim.name} for {damage} ({victim.Health.Current} health left)", gameObject);
+            //Debug.Log($"{name} hit {victim.name} for {damage} ({victim.Health.Current} health left)", gameObject);
         }
 
         private bool IsInFront(Vector3 position, float reach)

@@ -95,6 +95,7 @@ namespace DS
         public GameObject[] effects = null;
 
         [Header("Ability Details")]
+        public int baseDamage = 1;
         public AbilityType abilityType = AbilityType.None;
         public AbilityRarity abilityRarity = AbilityRarity.Common;
         public AbilityTarget abilityTarget = AbilityTarget.Self;
@@ -113,7 +114,7 @@ namespace DS
         [Header("Ability Conditions")]
         public int abilityCost = 5;
         public int abilityCooldown = 3;
-        public int abilityDuration = 30;
+        public int abilityDuration = 10;
 
     }
 }

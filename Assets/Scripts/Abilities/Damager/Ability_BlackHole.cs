@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace DS
@@ -6,7 +7,7 @@ namespace DS
     /// Activated ability: spawns the storm where the cursor points.
     /// Runs the AbilityObject named Ability_Storm_Tornado (matched by name in AbilityManager).
     /// </summary>
-    public class Ability_Storm_Tornado : Ability
+    public class Ability_BlackHole : Ability
     {
         private PlayerInputManager inputManager;
 
@@ -25,6 +26,12 @@ namespace DS
             }
 
             GameObject abilityObject = Instantiate(ability.prefab, GetTargetPosition() + positionOffset, rotationOffset);
+            var damager = abilityObject.AddComponent<AbilityDamager>();
+            damager.character = character;
+            damager.damageAmount = character.combatManager.Damage + ability.baseDamage;
+            
+            Debug.LogWarning("Ability " + ability.name + " must change DPS timer.", abilityObject);
+            //damager.damageTimer = ability;
             Destroy(abilityObject, ability.abilityDuration);
         }
 

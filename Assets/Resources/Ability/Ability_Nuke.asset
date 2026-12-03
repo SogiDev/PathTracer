@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
   abilityName: Nuke
   description: Cast a Blackhole.
+  abilityFunction: 
   prefab: {fileID: 6352747105645326638, guid: e4fed0e7169d73240a9bb980d0e62256, type: 3}
   effects: []
+  baseDamage: 1
   abilityType: 4
   abilityRarity: 3
   abilityTarget: 1
@@ -30,4 +32,4 @@ MonoBehaviour:
   abilityUpgradeDurationIncrease: 0
   abilityCost: 5
   abilityCooldown: 10
-  abilityDuration: 30
+  abilityDuration: 10

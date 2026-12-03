@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
   abilityName: Storm
   description: Cast a Storm on top of the enemy.
-  abilityFunction: Ability_Storm_Tornado
+  abilityFunction: DS.Ability_Storm_Tornado
   prefab: {fileID: 3256948515971248190, guid: a66ac8cc7bfe6f7449bdb1d44b77fe3e, type: 3}
   effects: []
+  baseDamage: 1
   abilityType: 4
   abilityRarity: 1
   abilityTarget: 1
@@ -31,4 +32,4 @@ MonoBehaviour:
   abilityUpgradeDurationIncrease: 0
   abilityCost: 5
   abilityCooldown: 10
-  abilityDuration: 30
+  abilityDuration: 10

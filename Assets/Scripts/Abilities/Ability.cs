@@ -25,6 +25,7 @@ namespace DS
         [Header("Details")]
         [SerializeField] protected Vector3 positionOffset = Vector3.zero;
         [SerializeField] protected Quaternion rotationOffset = Quaternion.identity;
+        [SerializeField] protected bool canDamage = true;
 
         protected virtual void Awake()
         {
@@ -36,6 +37,11 @@ namespace DS
             // Registered now, before OnEnable, so the character already knows about this component while it starts up.
             if (owner == null) owner = GetComponent<CharacterAbilityManager>();
             if (owner != null) owner.RegisterAbility(this);
+
+            if (TryGetComponent<Collider>(out var collider))
+            {
+                collider.isTrigger = true;
+            }
         }
 
         protected virtual void Start()

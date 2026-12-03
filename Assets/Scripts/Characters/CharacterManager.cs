@@ -65,6 +65,8 @@ namespace DS
             health.Refill();
             stamina.Refill();
             energy.Refill();
+
+            Debug.LogWarning("Damage Output is not yet implemented in CharacterCombatManager. Use combatManager.Damage instead.", this);
         }
         protected virtual void Start()
         {
