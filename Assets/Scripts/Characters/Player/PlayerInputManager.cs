@@ -162,7 +162,7 @@ namespace DS
         }
         internal void EnableFlightMap()
         {
-            playerControls.Flight.Enable();
+            // playerControls.Flight.Enable();
         }
 
         internal void EnableUIMap()

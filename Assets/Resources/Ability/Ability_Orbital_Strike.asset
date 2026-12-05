@@ -13,24 +13,24 @@ MonoBehaviour:
   m_Name: Ability_Orbital_Strike
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
   abilityName: Orbital Strike
-  description: Cast a Blackhole.
+  description: Cast Orbital Strike, a attack on the enemy.
   abilityFunction: 
   prefab: {fileID: 6584243705728900752, guid: a762a5f89618ce24d9193fe9a13cab77, type: 3}
   effects:
   - {fileID: 8098658187726565525, guid: b744a3721083c254eb7cef9b9f835947, type: 3}
-  baseDamage: 1
+  baseDamage: 40
   abilityType: 4
   abilityRarity: 3
   abilityTarget: 1
   abilityCostType: 3
   abilityEffect: 0
-  abilityElement: 1
+  abilityElement: 0
   abilityDurationType: 0
   abilityLevel: 1
   abilityMaxLevel: 5
   abilityUpgradeCost: 0
   abilityUpgradeCooldownReduction: 0
   abilityUpgradeDurationIncrease: 0
-  abilityCost: 5
-  abilityCooldown: 10
-  abilityDuration: 10
+  abilityCost: 25
+  abilityCooldown: 12
+  abilityDuration: 0

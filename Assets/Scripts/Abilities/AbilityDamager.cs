@@ -21,7 +21,6 @@ public class AbilityDamager : MonoBehaviour
         {
             if (canDamage)
             {
-                Debug.Log("Damage applied to " + target.name + " by " + character.name, gameObject);
                 canDamage = false;
                 target.TakeDamage(this.damageAmount);
                 StartCoroutine(WaitForDamage());

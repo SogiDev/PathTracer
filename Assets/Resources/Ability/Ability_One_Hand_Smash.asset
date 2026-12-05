@@ -13,17 +13,17 @@ MonoBehaviour:
   m_Name: Ability_One_Hand_Smash
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
   abilityName: One Hand Smash
-  description: Cast a Blackhole.
+  description: Cast One Hand Smash, a attack on the enemy.
   abilityFunction: 
   prefab: {fileID: 3946140628572098603, guid: 230d5948f7f21664b8286d5fc398b986, type: 3}
   effects: []
-  baseDamage: 1
+  baseDamage: 10
   abilityType: 4
-  abilityRarity: 3
+  abilityRarity: 0
   abilityTarget: 1
-  abilityCostType: 3
+  abilityCostType: 1
   abilityEffect: 0
-  abilityElement: 128
+  abilityElement: 0
   abilityDurationType: 0
   abilityLevel: 1
   abilityMaxLevel: 5
@@ -31,5 +31,5 @@ MonoBehaviour:
   abilityUpgradeCooldownReduction: 0
   abilityUpgradeDurationIncrease: 0
   abilityCost: 5
-  abilityCooldown: 10
-  abilityDuration: 10
+  abilityCooldown: 3
+  abilityDuration: 0

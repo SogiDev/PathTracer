@@ -53,7 +53,6 @@ namespace DS {
             IsActive = true;
             locomotionManager.EnableFlight();
             animationManager.SetActiveLayer("Flight Layer", true);
-            animationManager.SetActiveLayer("Base Layer", false);
             if (TryGetComponent<Animator>(out var animator)) { animator.SetBool(Animator.StringToHash("IsFlying"), true); }
             character.canMove = false;
         }
@@ -66,7 +65,6 @@ namespace DS {
             if (animationManager != null)
             {
                 animationManager.SetActiveLayer("Flight Layer", false);
-                animationManager.SetActiveLayer("Base Layer", true);
             }
             if (TryGetComponent<Animator>(out var animator)) { animator.SetBool(Animator.StringToHash("IsFlying"), false); } 
             if (character != null) character.canMove = true;

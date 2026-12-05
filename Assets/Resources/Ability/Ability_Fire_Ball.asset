@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08a5136435bee9e4cbb0bee04f35fd6e, type: 3}
+  m_Name: Ability_Fire_Ball
+  m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
+  abilityName: Fire Ball
+  description: Fire Fire Ball, a fire attack that hits enemies at range.
+  abilityFunction: 
+  prefab: {fileID: 693454231405589813, guid: e26f9e0b6f93d1842b15824e6ff2f21c, type: 3}
+  effects: []
+  baseDamage: 15
+  abilityType: 3
+  abilityRarity: 1
+  abilityTarget: 1
+  abilityCostType: 3
+  abilityEffect: 0
+  abilityElement: 1
+  abilityDurationType: 0
+  abilityLevel: 1
+  abilityMaxLevel: 5
+  abilityUpgradeCost: 0
+  abilityUpgradeCooldownReduction: 0
+  abilityUpgradeDurationIncrease: 0
+  abilityCost: 10
+  abilityCooldown: 5
+  abilityDuration: 0

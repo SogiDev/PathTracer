@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08a5136435bee9e4cbb0bee04f35fd6e, type: 3}
+  m_Name: Ability_Planet_Stone
+  m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
+  abilityName: Planet Stone
+  description: Cast Planet Stone, a earth attack on the enemy.
+  abilityFunction: 
+  prefab: {fileID: 382519865314507466, guid: 46990d8507eeec34abcca3bb9c560342, type: 3}
+  effects: []
+  baseDamage: 60
+  abilityType: 4
+  abilityRarity: 4
+  abilityTarget: 1
+  abilityCostType: 3
+  abilityEffect: 0
+  abilityElement: 4
+  abilityDurationType: 0
+  abilityLevel: 1
+  abilityMaxLevel: 5
+  abilityUpgradeCost: 0
+  abilityUpgradeCooldownReduction: 0
+  abilityUpgradeDurationIncrease: 0
+  abilityCost: 40
+  abilityCooldown: 20
+  abilityDuration: 0

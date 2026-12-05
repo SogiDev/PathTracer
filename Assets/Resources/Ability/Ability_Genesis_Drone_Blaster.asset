@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08a5136435bee9e4cbb0bee04f35fd6e, type: 3}
+  m_Name: Ability_Genesis_Drone_Blaster
+  m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
+  abilityName: Genesis Drone Blaster
+  description: Call in Genesis Drone Blaster to bombard enemies from above.
+  abilityFunction: 
+  prefab: {fileID: 6852847330999259004, guid: 3d8d5f101fe01164d88c2f188ad6974d, type: 3}
+  effects: []
+  baseDamage: 60
+  abilityType: 10
+  abilityRarity: 4
+  abilityTarget: 1
+  abilityCostType: 3
+  abilityEffect: 5
+  abilityElement: 64
+  abilityDurationType: 1
+  abilityLevel: 1
+  abilityMaxLevel: 5
+  abilityUpgradeCost: 0
+  abilityUpgradeCooldownReduction: 0
+  abilityUpgradeDurationIncrease: 0
+  abilityCost: 40
+  abilityCooldown: 20
+  abilityDuration: 10

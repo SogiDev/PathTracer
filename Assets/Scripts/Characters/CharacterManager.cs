@@ -10,7 +10,6 @@ namespace DS
     [RequireComponent(typeof(CharacterAbilityManager))]
     [RequireComponent(typeof(CharacterSoundManager))]
     [RequireComponent(typeof(CharacterController))]
-    [RequireComponent(typeof(Animator))]
     public class CharacterManager : MonoBehaviour
     {
         internal CharacterLocomotionManager locomotionManager;

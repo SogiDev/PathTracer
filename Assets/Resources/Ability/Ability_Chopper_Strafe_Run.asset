@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08a5136435bee9e4cbb0bee04f35fd6e, type: 3}
+  m_Name: Ability_Chopper_Strafe_Run
+  m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
+  abilityName: Chopper Strafe Run
+  description: Call in Chopper Strafe Run to bombard enemies from above.
+  abilityFunction: 
+  prefab: {fileID: 1738745743102596863, guid: d7b76dc55fe04a44f8b67cb962620890, type: 3}
+  effects: []
+  baseDamage: 25
+  abilityType: 10
+  abilityRarity: 2
+  abilityTarget: 1
+  abilityCostType: 3
+  abilityEffect: 5
+  abilityElement: 0
+  abilityDurationType: 1
+  abilityLevel: 1
+  abilityMaxLevel: 5
+  abilityUpgradeCost: 0
+  abilityUpgradeCooldownReduction: 0
+  abilityUpgradeDurationIncrease: 0
+  abilityCost: 15
+  abilityCooldown: 8
+  abilityDuration: 6
