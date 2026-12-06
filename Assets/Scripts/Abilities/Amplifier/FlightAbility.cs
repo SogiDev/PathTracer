@@ -50,10 +50,9 @@ namespace DS {
         protected override void OnEnable()
         {
             base.OnEnable();
-            IsActive = true;
             locomotionManager.EnableFlight();
-            animationManager.SetActiveLayer("Flight Layer", true);
-            if (TryGetComponent<Animator>(out var animator)) { animator.SetBool(Animator.StringToHash("IsFlying"), true); }
+            IsActive = true;
+            animationManager.IsFlying = true;
             character.canMove = false;
         }
         protected override void OnDisable()
@@ -62,11 +61,7 @@ namespace DS {
             IsActive = false;
             // Null when the whole character is being unloaded
             if (locomotionManager != null) locomotionManager.DisableFlight();
-            if (animationManager != null)
-            {
-                animationManager.SetActiveLayer("Flight Layer", false);
-            }
-            if (TryGetComponent<Animator>(out var animator)) { animator.SetBool(Animator.StringToHash("IsFlying"), false); } 
+            if (animationManager != null) animationManager.IsFlying = false;
             if (character != null) character.canMove = true;
         }
 

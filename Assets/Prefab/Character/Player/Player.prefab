@@ -2134,13 +2134,13 @@ GameObject:
   - component: {fileID: 2975170459034579063}
   - component: {fileID: 1803727932865323594}
   - component: {fileID: 7619278996280309458}
+  - component: {fileID: 2436289840869462126}
   - component: {fileID: 7220365493804805014}
   - component: {fileID: 1725829766037981439}
   - component: {fileID: 877500366754884278}
   - component: {fileID: 2928844008065948166}
   - component: {fileID: 4269434696855616627}
   - component: {fileID: 2604955489086163432}
-  - component: {fileID: 2436289840869462126}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2205,7 +2205,7 @@ MonoBehaviour:
     notes:
     - 
   inputManager: {fileID: 0}
-  camera: {fileID: 0}
+  camera: {fileID: 4535284223470800296}
   isFiring: 0
   isInteracting: 0
   canInteract: 0
@@ -2254,7 +2254,7 @@ MonoBehaviour:
   targetObject: {fileID: 4520161248412313499}
   interactLayer:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 128
   interactRange: 1.5
 --- !u!114 &2975170459034579063
 MonoBehaviour:
@@ -2268,6 +2268,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1865fed2e6bce541b325949f3979aff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationManager
+  flightLayerName: Flight Layer
+  flightBlendTime: 0.1
 --- !u!114 &1803727932865323594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2324,6 +2326,20 @@ MonoBehaviour:
   walkFootstepClips: []
   sprintFootstepClips: []
   stepDistance: 2
+--- !u!114 &2436289840869462126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7838354583553653272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bba540c119342ad856d5a693ab6d543, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DS.CharacterAbilityManager
+  abilityDataList: []
+  abilityList: []
 --- !u!114 &7220365493804805014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2340,7 +2356,7 @@ MonoBehaviour:
   interactionDistance: 3
   interactionLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   checkInterval: 0.05
 --- !u!114 &1725829766037981439
 MonoBehaviour:
@@ -2371,7 +2387,7 @@ MonoBehaviour:
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 6044537460082433931}
 --- !u!95 &877500366754884278
 Animator:
   serializedVersion: 7
@@ -2539,20 +2555,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2436289840869462126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7838354583553653272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9bba540c119342ad856d5a693ab6d543, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DS.CharacterAbilityManager
-  abilityDataList: []
-  abilityList: []
 --- !u!1 &7910723641605314910
 GameObject:
   m_ObjectHideFlags: 0
@@ -2823,21 +2825,17 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1814350581980000007}
-    - target: {fileID: 6984901483593921287, guid: f2779e7832c44314db39cb4bcf1fac49, type: 3}
-      propertyPath: cameraLayer.m_Bits
-      value: 4294967295
-      objectReference: {fileID: 0}
     - target: {fileID: 8885614158998368510, guid: f2779e7832c44314db39cb4bcf1fac49, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.000000014886967
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8885614158998368510, guid: f2779e7832c44314db39cb4bcf1fac49, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.423531e-10
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 8885614158998368510, guid: f2779e7832c44314db39cb4bcf1fac49, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.5871395e-10
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8885614158998368510, guid: f2779e7832c44314db39cb4bcf1fac49, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2880,5 +2878,21 @@ Transform:
 --- !u!4 &4520161248412313499 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6964003907966458164, guid: f2779e7832c44314db39cb4bcf1fac49, type: 3}
+  m_PrefabInstance: {fileID: 6782361788401843887}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4535284223470800296 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6984901483593921287, guid: f2779e7832c44314db39cb4bcf1fac49, type: 3}
+  m_PrefabInstance: {fileID: 6782361788401843887}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0dcf4e676218d44bf4473ef8f28f21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
+--- !u!20 &6044537460082433931 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 1008041983146369316, guid: f2779e7832c44314db39cb4bcf1fac49, type: 3}
   m_PrefabInstance: {fileID: 6782361788401843887}
   m_PrefabAsset: {fileID: 0}

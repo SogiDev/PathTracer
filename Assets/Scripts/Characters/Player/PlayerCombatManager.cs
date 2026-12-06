@@ -102,6 +102,8 @@ namespace DS
             var hit = hasCombo ? steps[comboCounter] : null;
             animator.runtimeAnimatorController = hit != null && hit.animatorOV != null ? hit.animatorOV : baseController;
 
+            if (animationManager != null) { animationManager.ApplyFlightState(); }
+
             if (weapon != null)
             {
                 // Plays weapon.Data.attackAnimation on the controller set above (so the override's clip) and runs

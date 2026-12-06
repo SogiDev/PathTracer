@@ -18,6 +18,14 @@ namespace DS {
         protected int moveYString = Animator.StringToHash("MoveY");
         protected int moveZString = Animator.StringToHash("MoveZ");
 
+
+        [Header("Flight")]
+        [SerializeField] protected string flightLayerName = "Flight Layer";
+        [SerializeField] protected float flightBlendTime = 0.1f;
+        public bool IsFlying { get; set; } = false;
+        protected int flightLayerIndex = -1; // Assigned On Start
+        protected float flightLayerWeight = 0.0f; // Assigned On Start
+
         protected virtual void Awake()
         {
             animator = GetComponent<Animator>();
@@ -36,6 +44,8 @@ namespace DS {
             animator.SetFloat(moveXString, locomotionManager.MoveDirection.x);
             animator.SetFloat(moveYString, locomotionManager.MoveDirection.y);
             animator.SetFloat(moveZString, locomotionManager.MoveDirection.z);
+
+            ApplyFlightState();
         }
 
 
@@ -55,6 +65,7 @@ namespace DS {
         public void SetActiveLayer(string layerName, bool isActive = true)
         {
             int index = animator.GetLayerIndex(layerName);
+            if (index <= 0) { Debug.LogWarning($"Layer {layerName} not found in animator."); return; }
             float targetWeight = isActive ? 1.0f : 0.0f;
             animator.SetLayerWeight(index, targetWeight);
         }
@@ -62,6 +73,15 @@ namespace DS {
         internal void PlayTargetAnimation(string targetAnim, bool isInteracting, bool canRotate = false)
         {
             animator.CrossFade(targetAnim, 0.2f);
+        }
+
+        internal void ApplyFlightState()
+        {
+            float target = IsFlying ? 1.0f : 0.0f;
+            flightLayerWeight = Mathf.MoveTowards(flightLayerWeight, target, Time.deltaTime / 0.2f);
+            animator.SetBool(flightString, IsFlying);
+            if (flightLayerIndex > 0) { animator.SetLayerWeight(flightLayerIndex, flightLayerWeight); }
+
         }
 
     }

@@ -93,14 +93,14 @@ namespace DS
             verticalMovement = PlayerInputManager.Instance.verticalInput;
             horizontalMovement = PlayerInputManager.Instance.horizontalInput;
             moveAmount = PlayerInputManager.Instance.moveAmount;
-            
+
             var moveDirection = (player.camera.transform.forward * inputManager.verticalInput) +
                                 (player.camera.transform.right * inputManager.horizontalInput);
+            
             moveDirection.Normalize();
             moveDirection.y = 0;
-            MoveDirection = moveDirection;
             // Clamp Movement For Animations
-
+            MoveDirection = moveDirection;
         }
 
         // Sprints while the button is held, draining stamina

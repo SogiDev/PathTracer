@@ -100,6 +100,16 @@ namespace DS {
             SetPerspective(perspective == CameraPerspective.ThirdPerson
                 ? CameraPerspective.FirstPerson
                 : CameraPerspective.ThirdPerson);
+            if (perspective == CameraPerspective.FirstPerson)
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
+            else
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
         }
 
         public void SetPerspective(CameraPerspective newPerspective)

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 6736cf751dbf2444f9b3ffc398453258
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278035
+  packageName: Realistic Water VFX - URP
+  packageVersion: 1.0.2026.09
+  assetPath: Assets/Vefects/Realistic Water VFX URP/Water VFX/Shower/Materials/M_VFX_URP_Shower_Glass_01_New.mat
+  uploadId: 1020928

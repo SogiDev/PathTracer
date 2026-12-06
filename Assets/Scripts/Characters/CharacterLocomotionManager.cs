@@ -264,13 +264,20 @@ namespace DS
             if (character.IsPerformingAction) return;
             if (IsDashing) return;
 
+            if (character.abilityManager.GetAbility<FlightAbility>() == null)
+            {
+                return; // No FlightAbility asset in Resources/Ability
+            }
+
             // Flight is an ability applied to the character: it flies while the FlightAbility component is on it.
             // FlightAbility.OnEnable calls back in here; by then it is registered, so it isn't added twice.
+            /*
             var abilities = character.abilityManager;
             if (abilities.GetAbility<FlightAbility>() == null && abilities.AddAbility<FlightAbility>() == null)
             {
                 return; // No FlightAbility asset in Resources/Ability
             }
+            */
 
             movementState = MovementState.Flying;
             gravity = 0;
