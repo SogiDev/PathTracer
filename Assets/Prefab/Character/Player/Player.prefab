@@ -2202,8 +2202,15 @@ MonoBehaviour:
     name: 
     level: 0
     difficulty: 0
-    notes:
-    - 
+    playerData:
+      playerName: 
+      playerLevel: 0
+      playerHealth: 0
+      playerMana: 0
+      playerStamina: 0
+      playerExperience: 0
+      weaponData: []
+      abilityData: []
   inputManager: {fileID: 0}
   camera: {fileID: 4535284223470800296}
   isFiring: 0
@@ -2226,7 +2233,7 @@ MonoBehaviour:
   groundOffset: 1
   groundLayer:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 257
   gravity: -20
   terminalVelocity: 50
   fallStartYVelocity: -5

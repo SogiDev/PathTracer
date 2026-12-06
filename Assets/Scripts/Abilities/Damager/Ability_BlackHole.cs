@@ -25,7 +25,10 @@ namespace DS
                 return;
             }
 
-            GameObject abilityObject = Instantiate(ability.prefab, GetTargetPosition() + positionOffset, rotationOffset);
+            var spawnPosition = GetTargetPosition() + positionOffset;
+            Debug.Log($"{ability.name} spawning at {spawnPosition} (offset {positionOffset}, rotation {rotationOffset.eulerAngles}). Aim: {(inputManager != null ? inputManager.LastAimDebug : "no PlayerInputManager")}", this);
+            GameObject abilityObject = Instantiate(ability.prefab, spawnPosition, rotationOffset);
+            Debug.Log($"{ability.name} instance '{abilityObject.name}' is now at {abilityObject.transform.position}", abilityObject);
             var damager = abilityObject.AddComponent<AbilityDamager>();
             damager.character = character;
             damager.damageAmount = character.combatManager.Damage + ability.baseDamage;
@@ -40,12 +43,6 @@ namespace DS
         {
             if (inputManager == null) inputManager = PlayerInputManager.Instance;
             if (inputManager == null) return transform.position;
-
-            if (inputManager.TryGetMouseHit(out var hit))
-            {
-                var target = hit.collider.GetComponentInParent<CharacterManager>();
-                return target != null ? target.transform.position : hit.point;
-            }
 
             // Cursor is on the sky: fall back to the ground plane under it
             return inputManager.GetMouseWorldPosition();

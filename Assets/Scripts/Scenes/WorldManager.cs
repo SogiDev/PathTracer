@@ -10,6 +10,9 @@ namespace DS
     {
         public static WorldManager Instance;
 
+        [SerializeField] private GameData gameData;
+        public GameData GameData => gameData;
+
         private void Awake()
         {
             if (Instance == null)
@@ -48,24 +51,39 @@ namespace DS
 
         #region Scene Management
 
-        public void LoadLevel(Scene scene)
+        public IEnumerator LoadScenes(int[] sceneIDs, bool loadingScreen = true)
         {
-            Debug.Log("Loading: " + scene.name);
-            StartCoroutine(LoadSceneSingle(scene));
-        }
-        public void LoadLevel(Scene activeScene, Scene[] loadedScenes)
-        {
-            foreach (Scene scene in loadedScenes)
+            Debug.Log("Loading Scenes " + string.Join(", ", sceneIDs), gameObject);
+            if (loadingScreen) { PlayerUI.Instance.loadingScreen.SetActive(true); }
+            List<AsyncOperation> asyncOperations = new();
+            // Load All Scenes 
+            foreach (int sceneID in sceneIDs)
             {
-                Debug.Log("Loading: " + scene.name);
+                AsyncOperation newOperation = SceneManager.LoadSceneAsync(sceneID, LoadSceneMode.Additive);
+                asyncOperations.Add(newOperation);
             }
-            StartCoroutine(LoadSceneAdditive(activeScene, loadedScenes));
+
+            while (!asyncOperations.TrueForAll(op => op.isDone))
+            {
+                if (loadingScreen)
+                {
+                    float totalProgress = 0;
+                    foreach (var operation in asyncOperations)
+                    {
+                        totalProgress += Mathf.Clamp01(operation.progress / 0.9f);
+                    }
+                    PlayerUI.Instance.loadingBar.value = totalProgress / asyncOperations.Count;
+                }
+                yield return null;
+            }
+
+            Save();
         }
 
-        private IEnumerator LoadSceneSingle(Scene scene)
+        public IEnumerator LoadScene(int sceneIndex, LoadSceneMode mode)
         {
             PlayerUI.Instance.loadingScreen.SetActive(true);
-            AsyncOperation loadOperation = SceneManager.LoadSceneAsync(scene.buildIndex);
+            AsyncOperation loadOperation = SceneManager.LoadSceneAsync(sceneIndex, mode);
 
             while (!loadOperation.isDone)
             {
@@ -74,53 +92,24 @@ namespace DS
                 yield return null;
             }
 
-        }
+            Save();
 
-        private IEnumerator LoadSceneAdditive(Scene activeScene, Scene[] loadingScenes, bool loadingScreen = false)
-        {
-            if (loadingScreen) { PlayerUI.Instance.loadingScreen.SetActive(true); }
-
-            List<AsyncOperation> asyncOperations = new();
-
-            // Load All Scenes 
-            
-            /* If New Scene has Extras then loads
-            AsyncOperation loadOperation = SceneManager.LoadSceneAsync(activeScene.buildIndex, LoadSceneMode.Single);
-            asyncOperations.Add(activeScene.buildIndex, loadOperation);
-            */
-            
-            foreach (var scene in loadingScenes)
-            {
-                AsyncOperation newOperation = SceneManager.LoadSceneAsync(scene.buildIndex, LoadSceneMode.Additive);
-                asyncOperations.Add(newOperation);
-            }
-
-
-            if (loadingScreen)
-            {
-                float totalProgress = 0;
-                Debug.LogWarning("Errors Will Occur Here. \nAsync Operations for Progress Bar Math is Not Complete.", gameObject);
-                foreach (var operation in asyncOperations)
-                {
-                    while (!operation.isDone)
-                    {
-                        totalProgress += Mathf.Clamp01(operation.progress / 0.9f);
-                    }
-                }
-                
-                PlayerUI.Instance.loadingBar.value = totalProgress;
-                yield return null;
-            }
-        }
-
-        private AsyncOperation AdditiveLoadScene(Scene scene)
-        {
-            return SceneManager.LoadSceneAsync(scene.buildIndex, LoadSceneMode.Additive);
         }
 
         public void OnSceneChanged(Scene oldScene, Scene newScene)
         {
             
+        }
+
+        public void Exit()
+        {
+            // If running in the Unity Editor
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+        // If running as a built standalone application
+        Application.Quit();
+#endif
         }
 
         #endregion
@@ -155,7 +144,16 @@ namespace DS
             GameData data = SaveManager.LoadGame();
             if (data == null) { return; }
 
-            Debug.Log("Game Loaded Successfully", gameObject);
+            gameData = data;
+            Debug.Log("Game Data Loaded Successfully", gameObject);
+
+            var playerManager = PlayerManager.Instance;
+            if (playerManager != null)
+            {
+                playerManager.playerData = data;
+                Debug.Log("Player Data Loaded Successfully", gameObject);
+            }
+
         }
 
         #endregion

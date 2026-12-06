@@ -1,3 +1,4 @@
+using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -10,18 +11,23 @@ namespace DS
 
         public PlayerManager player;
         public PlayerUI playerUI;
+        public Camera camera;
         private PlayerControls playerControls;
-        private bool isUIOpen;
         // Non-player listeners (e.g. VFX preview scenes) that need input while no PlayerManager exists
         private int inputRequests;
+
 
         [Header("Mouse Aim")]
         [Tooltip("Layers the cursor can point at (used to place abilities). The player is always skipped.")]
         [SerializeField] private LayerMask mouseAimLayers = Physics.DefaultRaycastLayers;
         [Tooltip("How far from the camera the cursor can point.")]
         [SerializeField] private float mouseAimDistance = 200f;
+        public Vector2 MouseScreenPosition { get; private set; }
         public Vector3 MousePosition { get; private set; }
+        /// <summary>Why the last GetMouseWorldPosition returned what it did (temporary diagnostic).</summary>
+        public string LastAimDebug { get; private set; }
 
+        public GameObject mouseObject;
         [Header("Camera Movement Input")]
         public Vector2 cameraInput { get; private set; }
         public float cameraVerticalInput, cameraHorizontalInput;
@@ -70,6 +76,12 @@ namespace DS
                 Debug.LogWarning("No PlayerUI Found", gameObject);
                 playerUI = FindAnyObjectByType<PlayerUI>();
             }
+
+            mouseObject = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            mouseObject.transform.SetParent(transform);
+            // The marker must never be hit by its own aim ray, or the point drifts toward the camera each frame.
+            var markerCollider = mouseObject.GetComponent<Collider>();
+            if (markerCollider != null) Destroy(markerCollider);
 
             SetInputEnabled(ShouldReceiveInput);
         }
@@ -199,7 +211,7 @@ namespace DS
                 player = FindAnyObjectByType<PlayerManager>();
             }
 
-            if (Mouse.current != null) MousePosition = Mouse.current.position.ReadValue();
+            if (Mouse.current != null) MouseScreenPosition = Mouse.current.position.ReadValue();
 
             HandleMovementInput();
             HandleCameraInput();
@@ -211,6 +223,8 @@ namespace DS
             HandleFlightInput();
             HandleDropInput();
             HandleAbilityInput();
+
+            MousePosition = GetMouseWorldPosition();
 
             if (player == null)
             {
@@ -234,33 +248,12 @@ namespace DS
             }
         }
 
-
         private void HandleCameraInput()
         {
             cameraVerticalInput = cameraInput.y;
             cameraHorizontalInput = cameraInput.x;
         }
 
-        /// <summary>
-        /// What the cursor is pointing at: the first collider the ray from the camera through the cursor hits.
-        /// The player and triggers are skipped. False when it points at nothing (e.g. the sky).
-        /// </summary>
-        public bool TryGetMouseHit(out RaycastHit hit)
-        {
-            hit = default;
-            if (!TryGetMouseRay(out var ray)) return false;
-
-            var found = false;
-            foreach (var candidate in Physics.RaycastAll(ray, mouseAimDistance, mouseAimLayers, QueryTriggerInteraction.Ignore))
-            {
-                if (found && candidate.distance >= hit.distance) continue;
-                if (player != null && candidate.transform.IsChildOf(player.transform)) continue;
-
-                hit = candidate;
-                found = true;
-            }
-            return found;
-        }
 
         /// <summary>
         /// The point in the world under the cursor. When the cursor points at nothing it is where the cursor ray
@@ -268,36 +261,56 @@ namespace DS
         /// </summary>
         public Vector3 GetMouseWorldPosition()
         {
-            if (TryGetMouseHit(out var hit)) return hit.point;
-
-            var feet = player != null ? player.transform.position : Vector3.zero;
-            if (!TryGetMouseRay(out var ray)) return feet;
-
-            var ground = new Plane(Vector3.up, feet);
-            if (ground.Raycast(ray, out var distance) && distance <= mouseAimDistance) return ray.GetPoint(distance);
-
-            var farthest = ray.GetPoint(mouseAimDistance);
-            farthest.y = feet.y;
-            return farthest;
-        }
-
-        // ScreenToWorldPoint(mouse) can't be used for this: the mouse position's z is 0, which is a distance of 0
-        // from the camera, so it always returns a point at the camera itself (behind and above the player).
-        // A ray from the camera through the cursor gives the right direction wherever the camera has orbited to.
-        private bool TryGetMouseRay(out Ray ray)
-        {
-            var cam = PlayerCamera.Instance != null ? PlayerCamera.Instance.cameraObject : null;
-            if (cam == null) cam = Camera.main;
-            if (cam == null)
+            // Find a camera to cast from.
+            if (camera == null && PlayerCamera.Instance != null) { camera = PlayerCamera.Instance.cameraObject; }
+            if (camera == null) { camera = Camera.main; }
+            if (camera == null)
             {
                 Debug.LogWarning("No Player Camera", gameObject);
-                ray = default;
-                return false;
+                return MousePosition;
             }
 
-            ray = cam.ScreenPointToRay(MousePosition);
-            return true;
+            // Read the pointer fresh (abilities call this between input updates). A locked cursor (first person)
+            // reports a stale position, so aim through the middle of the screen instead.
+            var screenPoint = Cursor.lockState == CursorLockMode.Locked
+                ? new Vector2(Screen.width * 0.5f, Screen.height * 0.5f)
+                : Mouse.current != null ? Mouse.current.position.ReadValue() : MouseScreenPosition;
+            MouseScreenPosition = screenPoint;
+
+            // The world point is where the camera's ray through the cursor meets the world,
+            Ray cameraRay = camera.ScreenPointToRay(screenPoint);
+            var feet = player != null ? player.transform.position : camera.transform.position;
+
+            Vector3 point = Vector3.zero;
+            if (Physics.Raycast(cameraRay, out var hitInfo, mouseAimDistance, mouseAimLayers, QueryTriggerInteraction.Ignore))
+            {
+                point = hitInfo.point;
+                MousePosition = point;
+            }
+            else
+            {
+                // Pointing at nothing: use where the ray crosses the ground plane at the player's feet,
+                // otherwise the farthest point along the ray flattened onto that plane.
+                var ground = new Plane(Vector3.up, feet);
+                if (ground.Raycast(cameraRay, out var distance) && distance <= mouseAimDistance)
+                {
+                    point = cameraRay.GetPoint(distance);
+                }
+                else
+                {
+                    point = cameraRay.GetPoint(mouseAimDistance);
+                    point.y = feet.y;
+                }
+            }
+
+            if (mouseObject != null)
+            {
+                mouseObject.transform.position = point;
+            }
+
+            return point;
         }
+
         
         #region Movement Input Handlers
         private void HandleMovementInput()

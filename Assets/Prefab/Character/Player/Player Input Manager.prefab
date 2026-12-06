@@ -45,16 +45,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputManager
   player: {fileID: 0}
-  cameraInput: {x: 0, y: 0}
+  playerUI: {fileID: 0}
+  camera: {fileID: 0}
+  mouseAimLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  mouseAimDistance: 200
   cameraVerticalInput: 0
   cameraHorizontalInput: 0
-  movementInput: {x: 0, y: 0}
   verticalInput: 0
   horizontalInput: 0
   moveAmount: 0
   sprintInput: 0
   jumpInput: 0
-  attackInput: 0
+  dashInput: 0
+  flightInput: 0
   crouchInput: 0
+  attackInput: 0
   interactInput: 0
   reloadInput: 0
+  attackPressed: 0
+  interactPressed: 0
+  previousWeaponInput: 0
+  nextWeaponInput: 0
+  dropInput: 0
+  ability1Input: 0
+  ability2Input: 0
+  ability3Input: 0
+  ability4Input: 0
+  pauseInput: 0

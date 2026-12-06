@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1031144900}
   - component: {fileID: 1031144901}
   - component: {fileID: 260543054831170299}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SM_torch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105,7 +105,7 @@ GameObject:
   - component: {fileID: 1031144904}
   - component: {fileID: 1031144905}
   - component: {fileID: 1031144906}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SM_torch_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 1031144908}
   - component: {fileID: 1031144909}
   - component: {fileID: 1031144910}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SM_torch_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -285,7 +285,7 @@ GameObject:
   - component: {fileID: 1031144912}
   - component: {fileID: 1031144913}
   - component: {fileID: 1031144914}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SM_torch_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -375,7 +375,7 @@ GameObject:
   - component: {fileID: 1031144916}
   - component: {fileID: 1031144917}
   - component: {fileID: 1031144918}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SM_torch_LOD3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -465,7 +465,7 @@ GameObject:
   - component: {fileID: 1010561886578130078}
   - component: {fileID: 3195735659365453168}
   - component: {fileID: 5267217274370016305}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: TorchLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1031125496}
   - component: {fileID: 1031125497}
   - component: {fileID: 701234332971865416}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SM_Exterior_Floor_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 1031125500}
   - component: {fileID: 1031125501}
   - component: {fileID: 1031125502}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SM_Exterior_Floor_1_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 1031125504}
   - component: {fileID: 1031125505}
   - component: {fileID: 1031125506}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SM_Exterior_Floor_1_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -281,7 +281,7 @@ GameObject:
   - component: {fileID: 1031125508}
   - component: {fileID: 1031125509}
   - component: {fileID: 1031125510}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SM_Exterior_Floor_1_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -371,7 +371,7 @@ GameObject:
   - component: {fileID: 1031125512}
   - component: {fileID: 1031125513}
   - component: {fileID: 1031125514}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SM_Exterior_Floor_1_LOD3
   m_TagString: Untagged
   m_Icon: {fileID: 0}

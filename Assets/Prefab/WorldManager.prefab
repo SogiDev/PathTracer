@@ -46,11 +46,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b66856d8ad1a4842abd81fc97a1236b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldManager
-  player: {fileID: 0}
-  defaultNPCData:
-  - {fileID: 11400000, guid: 7fb6c92515df5064a875d3a429b3cda4, type: 2}
-  - {fileID: 11400000, guid: 9aadaf57ba048034f92b9fbdbabe80fe, type: 2}
-  timeLeft: 60
+  gameData:
+    name: 
+    level: 1
+    difficulty: 0
+    playerData:
+      playerName: 
+      playerLevel: 0
+      playerHealth: 0
+      playerMana: 0
+      playerStamina: 0
+      playerExperience: 0
+      weaponData: []
+      abilityData: []
   saveGame: 0
   loadGame: 0
 --- !u!114 &7524519076611296151
@@ -69,6 +77,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: e9dd0931c998b01479f8ffeb20c8e6c2, type: 3}
   - {fileID: 8300000, guid: 25ba62d062916e24aa46578a96eb7d90, type: 3}
   - {fileID: 8300000, guid: 12f57ffbaa7f14c40b20862816229d4f, type: 3}
+  sfxClips: []
   audioSource: {fileID: 349022727469712141}
 --- !u!82 &349022727469712141
 AudioSource:

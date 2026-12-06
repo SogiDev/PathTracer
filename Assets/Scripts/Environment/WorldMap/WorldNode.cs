@@ -110,7 +110,7 @@ namespace DS
 
         private void OnInteract()
         {
-            WorldManager.Instance.LoadLevel(scene);
+            StartCoroutine(WorldManager.Instance.LoadScenes(new int[] { scene.buildIndex }));
         }
 
         private void UpdateLinePosition(LineRenderer lineRenderer, int connectedNodeID)

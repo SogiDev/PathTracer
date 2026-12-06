@@ -70,7 +70,7 @@ namespace DS
         public void GoToScene(Scene scene)
         {
             PlayerManager.Instance.gameObject.SetActive(false);
-            WorldManager.Instance.LoadLevel(scene);
+            WorldManager.Instance.LoadScenes(new int[] { scene.buildIndex });
         }
 
     }
