@@ -1,4 +1,3 @@
-using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -48,6 +47,8 @@ namespace DS
 
         [Header("Player UI Input")]
         public bool pauseInput;
+        public bool worldPauseInput, screenPauseInput;
+
         private void Awake()
         {
             if (Instance == null)
@@ -94,7 +95,22 @@ namespace DS
                 Instance = null;
             }
         }
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!enabled || playerControls == null)
+            {
+                return;
+            }
 
+            if (hasFocus)
+            {
+                playerControls.Enable();
+            }
+            else
+            {
+                playerControls.Disable();
+            }
+        }
         private void OnSceneChanged(Scene oldScene, Scene newScene)
         {
             player = FindAnyObjectByType<PlayerManager>();
@@ -106,7 +122,8 @@ namespace DS
 
             SetInputEnabled(ShouldReceiveInput);
         }
-
+        
+        #region Global Input Handling
         private bool ShouldReceiveInput => player != null || inputRequests > 0;
 
         /// <summary>
@@ -124,6 +141,20 @@ namespace DS
             inputRequests = Mathf.Max(0, inputRequests - 1);
             SetInputEnabled(ShouldReceiveInput);
         }
+        private void SetInputEnabled(bool shouldEnable)
+        {
+            if (shouldEnable)
+            {
+                enabled = true;
+                playerControls?.Enable();
+            }
+            else
+            {
+                playerControls?.Disable();
+            }
+        }
+
+        #endregion
 
         #region Input Mapping
         private void OnEnable()
@@ -131,15 +162,19 @@ namespace DS
             if (playerControls == null)
             {
                 playerControls = new PlayerControls();
-                EnablePlayerMap();
+                TogglePlayerMap(true, true);
             }
 
             playerControls.Enable();
         }
 
-        internal void EnablePlayerMap()
+        internal void TogglePlayerMap(bool set, bool value = true)
         {
-            playerControls.Player.Enable();
+            if (set)
+            {
+                if (value) { playerControls.Player.Enable(); }
+                else { playerControls.Player.Disable(); return; }
+            }
 
             playerControls.Player.Move.performed += context => movementInput = context.ReadValue<Vector2>();
             playerControls.Player.Move.canceled += context => movementInput = Vector2.zero;
@@ -170,40 +205,27 @@ namespace DS
             playerControls.Player.Ability4.performed += context => ability4Input = true;
 
             // UI Inputs
-            playerControls.Player.Pause.performed += context => pauseInput = true;
+            playerControls.Player.Pause1.performed += context => worldPauseInput = true;
+            playerControls.Player.Pause2.performed += context => screenPauseInput = true;
         }
         internal void EnableFlightMap()
         {
             // playerControls.Flight.Enable();
         }
 
-        internal void EnableUIMap()
+        internal void ToggleUIMap(bool set, bool value = true)
         {
-            playerControls.UI.Enable();
+            if (set)
+            {
+                if (value) { playerControls.UI.Enable(); }
+                else { playerControls.UI.Disable(); return; }
+            }
         }
         private void OnDisable()
         {
             playerControls?.Disable();
         }
         #endregion
-
-
-        private void OnApplicationFocus(bool hasFocus)
-        {
-            if (!enabled || playerControls == null)
-            {
-                return;
-            }
-
-            if (hasFocus)
-            {
-                playerControls.Enable();
-            }
-            else
-            {
-                playerControls.Disable();
-            }
-        }
         public void HandleAllInputs()
         {
             if (player == null)
@@ -234,31 +256,11 @@ namespace DS
             player.isFiring = attackInput;
             player.isInteracting = interactInput;
         }
-
-        private void SetInputEnabled(bool shouldEnable)
-        {
-            if (shouldEnable)
-            {
-                enabled = true;
-                playerControls?.Enable();
-            }
-            else
-            {
-                playerControls?.Disable();
-            }
-        }
-
         private void HandleCameraInput()
         {
             cameraVerticalInput = cameraInput.y;
             cameraHorizontalInput = cameraInput.x;
         }
-
-
-        /// <summary>
-        /// The point in the world under the cursor. When the cursor points at nothing it is where the cursor ray
-        /// crosses the ground plane at the player's feet (or the farthest point along it, flattened onto that plane).
-        /// </summary>
         public Vector3 GetMouseWorldPosition()
         {
             // Find a camera to cast from.
@@ -310,7 +312,6 @@ namespace DS
 
             return point;
         }
-
         
         #region Movement Input Handlers
         private void HandleMovementInput()
@@ -432,10 +433,22 @@ namespace DS
 
         private void HandlePauseInput()
         {
+            if (PlayerUI.Instance == null) { Debug.LogWarning("No PLayerUI Detected for Input", gameObject); return; }
 
-            if (pauseInput)
+            var ui = PlayerUI.Instance;
+
+            
+
+            if (worldPauseInput)
             {
-                pauseInput = false;
+                worldPauseInput = false;
+                ui.EnableWorldUI();
+            }
+
+            if (screenPauseInput)
+            {
+                screenPauseInput = false;
+                ui.EnableScreenUI();
             }
         }
         #endregion

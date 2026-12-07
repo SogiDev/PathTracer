@@ -97,9 +97,19 @@
                     "priority": 0
                 },
                 {
-                    "name": "Pause",
+                    "name": "Pause1",
                     "type": "Button",
                     "id": "852c7e93-e43c-471b-bb8c-9dc0ddebd594",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Pause2",
+                    "type": "Button",
+                    "id": "82c8fa1e-be30-4d70-9372-5dbe6a64dc6b",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -566,22 +576,44 @@
                 {
                     "name": "",
                     "id": "6cb97386-978d-45d9-b85b-9490e2fef5f2",
-                    "path": "<Keyboard>/escape",
+                    "path": "<Keyboard>/i",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Pause",
+                    "action": "Pause1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "6dc5c00a-4d66-4d35-a595-97b4e5a8178d",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Pause1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1d23524f-3bb0-44b6-8363-a2e0c5565e5d",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Pause2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "de340bcd-8a5f-4eff-9a97-e882c21f37d1",
                     "path": "<Gamepad>/select",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "Pause",
+                    "action": "Pause2",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
