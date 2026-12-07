@@ -15,6 +15,7 @@ namespace DS {
         public Camera cameraObject;
 
         [SerializeField] private Transform cameraPivotTransform;
+        public bool CanMove {get; private set;} = true;
 
         [Header("Perspective")]
         [SerializeField] private CameraPerspective perspective = CameraPerspective.ThirdPerson;
@@ -80,6 +81,8 @@ namespace DS {
                 return;
             }
 
+            if (!canMove) return;
+
             //HandleFollowTarget();
             transform.position = player.transform.position + cameraTargetOffset;
             HandleRotation();
@@ -112,6 +115,19 @@ namespace DS {
             }
         }
 
+        public void ToggleCameraMovement(bool set = false, bool value = true)
+        {
+            if (set)
+            {
+                CanMove = value;
+            }
+            else
+            {
+                CanMove = !CanMove;
+            }
+
+
+        }
         public void SetPerspective(CameraPerspective newPerspective)
         {
             perspective = newPerspective;

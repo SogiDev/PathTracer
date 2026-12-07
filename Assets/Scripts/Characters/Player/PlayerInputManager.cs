@@ -55,6 +55,7 @@ namespace DS
             {
                 Instance = this;
                 transform.SetParent(null, true);
+                transform.position = Vector3.zero;
                 DontDestroyOnLoad(gameObject);
             }
             else
@@ -433,22 +434,19 @@ namespace DS
 
         private void HandlePauseInput()
         {
-            if (PlayerUI.Instance == null) { Debug.LogWarning("No PLayerUI Detected for Input", gameObject); return; }
-
+            if (PlayerUI.Instance == null) { Debug.LogWarning("No PlayerUI Detected for Input", gameObject); return; }
             var ui = PlayerUI.Instance;
-
-            
 
             if (worldPauseInput)
             {
                 worldPauseInput = false;
-                ui.EnableWorldUI();
+                ui.ToggleWorldUI();
             }
 
             if (screenPauseInput)
             {
                 screenPauseInput = false;
-                ui.EnableScreenUI();
+                ui.ToggleScreenUI();
             }
         }
         #endregion

@@ -1839,8 +1839,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 613e269f99889be498d43c7985aff91d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUI
-  cameraPositionOffset: {x: 0, y: 0, z: 0}
-  cameraRotationOffset: {x: 0, y: 0, z: 0}
+  inputManager: {fileID: 0}
+  player: {fileID: 0}
+  camera: {fileID: 0}
+  cameraOffset: {x: 0, y: 3, z: 2}
   loadingScreen: {fileID: 5183209099221283928}
   worldUI: {fileID: 9213229993307320001}
   screenUI: {fileID: 6524907434157880313}

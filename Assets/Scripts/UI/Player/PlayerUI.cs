@@ -10,11 +10,12 @@ namespace DS
         [SerializeField] private PlayerInputManager inputManager;
         [SerializeField] private PlayerManager player;
         [SerializeField] private PlayerCamera camera;
-
+        [SerializeField] private Vector3 cameraOffset;
 
         [Header("Menu Screens")]
         [SerializeField] internal GameObject loadingScreen;
         [SerializeField] internal GameObject worldUI, screenUI;
+        [SerializeField] private Vector3 worldScreenPosition, worldScreenOffset;
         [SerializeField] internal GameObject winScreen, loseScreen;
         [SerializeField] internal GameObject audioPanel;
         [SerializeField] internal SettingsUI settingsUI;
@@ -30,6 +31,7 @@ namespace DS
             {
                 Instance = this;
                 transform.SetParent(null, true);
+                transform.position = Vector3.zero;
                 DontDestroyOnLoad(gameObject);
             }
             else
@@ -39,9 +41,7 @@ namespace DS
 
             if (worldUI == null) { Debug.LogError("No World UI Detected", gameObject); }
             if (screenUI == null) { Debug.LogError("No Screen UI Detected", gameObject); }
-            
 
-            inputManager = PlayerInputManager.Instance;
         }
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -51,8 +51,10 @@ namespace DS
             winScreen.SetActive(false);
             loseScreen.SetActive(false);
 
-            camera = PlayerCamera.Instance;
-            player = PlayerManager.Instance;
+
+            if (inputManager == null) { inputManager = PlayerInputManager.Instance; }
+            if (camera == null) { camera = PlayerCamera.Instance; }
+            if (player == null ) { player = PlayerManager.Instance; }
 
             SceneManager.activeSceneChanged += OnSceneChanged;
         }
@@ -61,16 +63,21 @@ namespace DS
         {
             if (worldPause)
             {
-                UpdateCameraPosition(camera.cameraObject.transform);
+                UpdateCameraPosition(camera.cameraObject.transform, cameraOffset);
             }
         }
-
-        private void UpdateCameraPosition(Transform cameraTransform)
+        private void UpdateCameraPosition(Transform cameraTransform, Vector3 offset)
         {
+            if (player == null) { Debug.LogWarning("No Player Detected", gameObject); return; }
 
-            camera.transform.LookAt(worldUI.transform.position);
+            worldScreenPosition = player.transform.position + worldScreenOffset;
 
-            //cameraTransform.rotation = Quaternion.Euler(cameraRotationOffset);
+            worldUI.transform.position = worldScreenPosition;
+
+            cameraTransform.position = player.transform.forward + offset;
+
+            camera.cameraObject.transform.LookAt(worldScreenPosition);
+
         }
         private void OnDestroy()
         {
@@ -91,41 +98,43 @@ namespace DS
 
         #region Panels
 
-        public void EnableWorldUI()
+        public void ToggleWorldUI()
         {
-            if (inputManager == null) { FindAnyObjectByType<PlayerInputManager>(); }
-            if (inputManager == null) { Debug.LogError("No Input Manager Detected", gameObject); }
-
+            if (inputManager == null) { return; }
             if (screenPause) { return; }
 
             worldUI.SetActive(!worldUI.activeSelf);
             worldPause = worldUI.activeSelf;
 
-
-            if (worldPause){
+            if (worldUI.activeSelf)
+            {
+                camera.ToggleCameraMovement(true, false);
                 inputManager.ToggleUIMap(true, true);
                 inputManager.TogglePlayerMap(true, false);
             }
             else
             {
+                camera.ToggleCameraMovement(true, true);
                 inputManager.ToggleUIMap(true, false);
                 inputManager.TogglePlayerMap(true, true);
             }
         }
-        public void EnableScreenUI()
+        public void ToggleScreenUI()
         {
-            if (inputManager == null) { FindAnyObjectByType<PlayerInputManager>(); }
-            if (inputManager == null) { Debug.LogError("No Input Manager Detected", gameObject); }
+            if (inputManager == null) { return; }
+
             screenUI.SetActive(!screenUI.activeSelf);
             screenPause = screenUI.activeSelf;
 
-            if (screenPause)
+            if (screenUI.activeSelf)
             {
+                camera.ToggleCameraMovement(true, false);
                 inputManager.ToggleUIMap(true, true);
                 inputManager.TogglePlayerMap(true, false);
             }
             else
             {
+                camera.ToggleCameraMovement(true, true);
                 inputManager.ToggleUIMap(true, false);
                 inputManager.TogglePlayerMap(true, true);
             }
@@ -137,6 +146,15 @@ namespace DS
         {
             PlayerManager.Instance.gameObject.SetActive(false);
             WorldManager.Instance.LoadScenes(new int[] { scene.buildIndex });
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(worldScreenPosition, 0.1f);
+
+            Gizmos.color = Color.blue;
+            Gizmos.DrawWireSphere(worldUI.transform.position, 0.1f);
         }
 
     }
