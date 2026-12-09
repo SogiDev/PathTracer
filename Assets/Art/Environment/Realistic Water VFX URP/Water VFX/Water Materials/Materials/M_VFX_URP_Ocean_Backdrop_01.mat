@@ -59,10 +59,10 @@ Material:
     - _DepthFade: 1
     - _Dst: 10
     - _EnvironmentReflections: 1
-    - _HeightOpacityMax: 1
+    - _HeightOpacityMax: 10
     - _HeightOpacityMin: 1
     - _NormalIntensity: 0.02
-    - _NormalIntensityMax: 0
+    - _NormalIntensityMax: 5
     - _NormalIntensityMin: 0
     - _QueueControl: 0
     - _QueueOffset: 0
@@ -74,8 +74,8 @@ Material:
     - _SpecularHighlights: 1
     - _SpecularMax: 0.01
     - _SpecularMin: 0
-    - _Src: 5
-    - _WPOAmplitude: 10
+    - _Src: 10
+    - _WPOAmplitude: 1
     - _ZTest: 2
     - _ZWrite: 0
     m_Colors:

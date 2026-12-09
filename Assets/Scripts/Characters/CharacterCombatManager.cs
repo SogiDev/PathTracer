@@ -27,8 +27,6 @@ namespace DS
 
         /// Damage Types
         protected float damageMultiplier = 1f;
-        [SerializeField] protected float baseDamage = 5.0f;
-        public float Damage { get; protected set; }
 
         [Header("Attack Information")]
         [SerializeField] protected AttackType attackType;

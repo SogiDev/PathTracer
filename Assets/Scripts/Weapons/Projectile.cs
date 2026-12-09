@@ -9,13 +9,13 @@ namespace DS
     public class Projectile : MonoBehaviour
     {
         private CharacterManager owner;
-        private float damage;
+        private DamageOutput damage;
         private Vector3 velocity;
 
-        public void Launch(CharacterManager shooter, float damageAmount, Vector3 launchVelocity, float lifetime)
+        public void Launch(CharacterManager shooter, DamageOutput damageOutput, Vector3 launchVelocity, float lifetime)
         {
             owner = shooter;
-            damage = damageAmount;
+            damage = damageOutput;
             velocity = launchVelocity;
             Destroy(gameObject, lifetime);
         }

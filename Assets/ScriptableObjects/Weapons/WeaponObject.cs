@@ -30,11 +30,18 @@ namespace DS
         public Vector3 holdRotation;
 
         [Header("Stats")]
+        [Tooltip("The weapon's own damage, added to the owner's Base Damage and multiplied by the owner's points in the element below.")]
         public float damage = 10f;
+        [Tooltip("The element(s) the damage is done in. None: physical damage. With several, the damage is split evenly between them.")]
+        public AbilityElement element = AbilityElement.None;
         [Tooltip("Impulse applied to the target on hit (reserved for when characters support knockback).")]
         public float knockback = 2f;
         [Tooltip("Minimum time between the start of one attack and the start of the next.")]
         public float attackCooldown = 0.5f;
+
+        [Header("Requirements")]
+        [Tooltip("Element points a character needs to pick up and equip this weapon.")]
+        public ElementStats elementRequirements = new();
 
         [Header("Animation")]
         [Tooltip("Animator state the attack plays. The combo overrides below replace this state's clip.")]

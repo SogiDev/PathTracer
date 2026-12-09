@@ -26,6 +26,18 @@ namespace DS
         public CharacterStat Health => health;
         public CharacterStat Stamina => stamina;
         public CharacterStat Energy => energy;
+
+        [Header("Damage Stats")]
+        [Tooltip("Damage every hit starts from. The weapon's, ability's or fists' own damage is added to it (see DamageOutput.Calculate).")]
+        [SerializeField, Min(0f)] private float baseDamage = 5f;
+        [Tooltip("Points in each element. Each point raises the damage this character does in that element, " +
+                 "and weapons and abilities need a number of points to be equipped or activated.")]
+        [SerializeField] private ElementStats elementStats = new();
+        [Tooltip("Damage multiplier each element point adds: at 0.05, 10 Fire points make Fire damage 1.5x.")]
+        [SerializeField, Min(0f)] private float multiplierPerPoint = 0.05f;
+        public float BaseDamage => baseDamage;
+        public ElementStats ElementStats => elementStats;
+
         public bool IsDead { get; private set; }
         public event Action Died;
 
@@ -64,8 +76,6 @@ namespace DS
             health.Refill();
             stamina.Refill();
             energy.Refill();
-
-            Debug.LogWarning("Damage Output is not yet implemented in CharacterCombatManager. Use combatManager.Damage instead.", this);
         }
         protected virtual void Start()
         {
@@ -93,12 +103,31 @@ namespace DS
 
         }
 
-        #region Remove Stats
-        public void TakeDamage(float damage)
-        {
-            if (IsDead || damage <= 0) return;
+        #region Element Stats
+        /// <summary>The damage multiplier for one element: 1, plus Multiplier Per Point for each point in it.</summary>
+        public float GetElementMultiplier(AbilityElement element) => 1f + elementStats[element] * multiplierPerPoint;
 
-            health.Reduce(damage);
+        /// <summary>True when the character has at least the required points in every element.</summary>
+        public bool MeetsRequirements(ElementStats requirements)
+        {
+            foreach (var element in ElementStats.Elements)
+            {
+                if (elementStats[element] < requirements[element]) return false;
+            }
+            return true;
+        }
+        #endregion
+
+        #region Remove Stats
+        /// <summary>Takes the total of every element in <paramref name="damage"/> from Health.</summary>
+        public void TakeDamage(DamageOutput damage) => TakeHealth(damage.Total);
+
+        /// <summary>Takes health directly, with no elements (health costs). Kills the character at zero.</summary>
+        public void TakeHealth(float amount)
+        {
+            if (IsDead || amount <= 0) return;
+
+            health.Reduce(amount);
             if (!health.IsEmpty) return;
 
             IsDead = true;

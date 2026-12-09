@@ -95,12 +95,14 @@ namespace DS
         public GameObject[] effects = null;
 
         [Header("Ability Details")]
+        [Tooltip("The ability's own damage, added to the character's Base Damage and multiplied by its points in the Ability Element.")]
         public int baseDamage = 1;
         public AbilityType abilityType = AbilityType.None;
         public AbilityRarity abilityRarity = AbilityRarity.Common;
         public AbilityTarget abilityTarget = AbilityTarget.Self;
         public AbilityCostType abilityCostType = AbilityCostType.Stamina;
         public AbilityEffect abilityEffect = AbilityEffect.Damage;
+        [Tooltip("The element(s) the damage is done in. None: physical damage. With several, the damage is split evenly between them.")]
         public AbilityElement abilityElement = AbilityElement.Fire;
         public AbilityDurationType abilityDurationType = AbilityDurationType.Instant;
 
@@ -115,6 +117,8 @@ namespace DS
         public int abilityCost = 5;
         public int abilityCooldown = 3;
         public int abilityDuration = 10;
+        [Tooltip("Element points a character needs to activate this ability.")]
+        public ElementStats elementRequirements = new();
 
     }
 }

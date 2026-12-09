@@ -81,7 +81,7 @@ namespace DS {
                 return;
             }
 
-            if (!canMove) return;
+            if (!CanMove) return;
 
             //HandleFollowTarget();
             transform.position = player.transform.position + cameraTargetOffset;

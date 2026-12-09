@@ -73,6 +73,12 @@ namespace DS
                 return false;
             }
 
+            if (!character.MeetsRequirements(ability.elementRequirements))
+            {
+                Debug.Log($"{character.name} can't activate {ability.abilityName}: it needs {ability.elementRequirements}, {character.name} has {character.ElementStats}.", gameObject);
+                return false;
+            }
+
             IsActive = true;
             ActivateCooldown();
             DeductCost();
@@ -80,11 +86,14 @@ namespace DS
             return true;
         }
 
-        /// <summary>What the ability does when used. Only runs once Activate has checked the cooldown.</summary>
+        /// <summary>What the ability does when used. Only runs once Activate has checked the cooldown and element requirements.</summary>
         protected virtual void OnActivate()
         {
 
         }
+
+        /// <summary>The ability's damage: the character's base damage and element stats with the ability's damage and element.</summary>
+        protected DamageOutput GetDamage() => DamageOutput.Calculate(character, ability.baseDamage, ability.abilityElement);
 
         protected void ActivateCooldown()
         {
@@ -96,7 +105,7 @@ namespace DS
             switch (ability.abilityCostType)
             {
                 case AbilityCostType.Health:
-                    character.TakeDamage(ability.abilityCost);
+                    character.TakeHealth(ability.abilityCost);
                     break;
                 case AbilityCostType.Energy:
                     character.TakeEnergy(ability.abilityCost);

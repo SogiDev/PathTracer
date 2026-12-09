@@ -6,7 +6,8 @@ namespace DS
     /// <summary>
     /// Enemy attacks. <see cref="EnemyManager"/> asks with <see cref="TryAttack"/>; an equipped weapon uses the shared
     /// weapon attack, otherwise the enemy punches. The enemy stands still and holds its facing until the swing ends.
-    /// Damage is Base Damage and the pause between attacks is Attack Cooldown, both from the base class.
+    /// A punch does the character's Base Damage (CharacterManager) as physical damage; the pause between attacks is
+    /// Attack Cooldown from the base class.
     /// </summary>
     public class EnemyCombatManager : CharacterCombatManager
     {
@@ -72,9 +73,10 @@ namespace DS
         {
             if (victim == null || !IsInFront(victim.transform.position, reach)) return;
 
-            float damage = baseDamage * damageMultiplier;
+            // No weapon: only the character's own base damage counts
+            var damage = DamageOutput.Calculate(character, 0f, AbilityElement.None) * damageMultiplier;
             victim.TakeDamage(damage);
-            //Debug.Log($"{name} hit {victim.name} for {damage} ({victim.Health.Current} health left)", gameObject);
+            //Debug.Log($"{name} hit {victim.name} for {damage.Total} ({victim.Health.Current} health left)", gameObject);
         }
 
         private bool IsInFront(Vector3 position, float reach)

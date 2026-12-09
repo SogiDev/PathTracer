@@ -31,7 +31,7 @@ namespace DS
             Debug.Log($"{ability.name} instance '{abilityObject.name}' is now at {abilityObject.transform.position}", abilityObject);
             var damager = abilityObject.AddComponent<AbilityDamager>();
             damager.character = character;
-            damager.damageAmount = character.combatManager.Damage + ability.baseDamage;
+            damager.damage = GetDamage();
             
             Debug.LogWarning("Ability " + ability.name + " must change DPS timer.", abilityObject);
             //damager.damageTimer = ability;

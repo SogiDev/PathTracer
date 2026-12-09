@@ -2,13 +2,6 @@ using UnityEngine;
 
 namespace DS
 {
-    /// <summary>
-    /// A weapon lying in the world. Put it on an object with a Collider on the player's interaction layer
-    /// (and whatever model you want to show). Interacting:
-    /// - weapon not owned: adds it to the interactor's HandWeaponHolder (and equips it);
-    /// - weapon already owned: refills its ammo and is consumed, unless there was nothing to refill.
-    /// Does nothing if the holder is full.
-    /// </summary>
     public class WeaponPickup : MonoBehaviour, IInteractable
     {
         [SerializeField] private WeaponObject weapon;

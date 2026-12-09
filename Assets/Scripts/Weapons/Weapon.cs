@@ -3,12 +3,6 @@ using UnityEngine;
 
 namespace DS
 {
-    /// <summary>
-    /// Base weapon. Reads its stats from a <see cref="WeaponObject"/> and defines the attack lifecycle:
-    /// <c>BeginAttack</c> (attack starts) -> <c>ActivateAttack</c> (hit / shot / special goes off) -> <c>DeactivateAttack</c>.
-    /// The lifecycle is driven by <see cref="CharacterCombatManager"/> or by animation events through <see cref="HandWeaponHolder"/>.
-    /// Subclasses override <see cref="OnActivate"/> to define what "going off" means.
-    /// </summary>
     public class Weapon : MonoBehaviour
     {
         [SerializeField] protected WeaponObject weaponObject;
@@ -53,7 +47,8 @@ namespace DS
         protected virtual void OnActivate() { }
         protected virtual void OnDeactivate() { }
 
-        public float GetDamage() => weaponObject.damage * damageMultiplier;
+        /// <summary>This attack's damage: the owner's base damage and element stats with this weapon's damage and element.</summary>
+        public DamageOutput GetDamage() => DamageOutput.Calculate(owner, weaponObject.damage, weaponObject.element) * damageMultiplier;
 
         /// <summary>Applies damage to whatever character owns <paramref name="other"/>, ignoring the weapon's own owner.</summary>
         protected bool TryDamage(Collider other, ISet<CharacterManager> alreadyHit = null)

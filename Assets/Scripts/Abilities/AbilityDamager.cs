@@ -5,7 +5,8 @@ using UnityEngine;
 public class AbilityDamager : MonoBehaviour
 {
     public CharacterManager character;
-    public float damageAmount = 10f;
+    [Tooltip("Set by the ability that spawns this (Ability.GetDamage).")]
+    public DamageOutput damage;
     public float damageTimer = 0.5f;
     bool canDamage = true;
     protected virtual IEnumerator WaitForDamage()
@@ -22,7 +23,7 @@ public class AbilityDamager : MonoBehaviour
             if (canDamage)
             {
                 canDamage = false;
-                target.TakeDamage(this.damageAmount);
+                target.TakeDamage(this.damage);
                 StartCoroutine(WaitForDamage());
             }
         }
