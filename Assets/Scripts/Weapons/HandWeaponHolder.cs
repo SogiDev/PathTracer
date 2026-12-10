@@ -83,6 +83,31 @@ namespace DS
             return CurrentWeapon;
         }
 
+        /// <summary>
+        /// Removes an owned weapon and destroys it (no pickup is dropped; see DropCurrent for that).
+        /// Fails if it isn't owned, or if it's the active weapon and the owner is mid-attack.
+        /// </summary>
+        public bool RemoveWeapon(WeaponObject data)
+        {
+            var index = IndexOf(data);
+            if (index < 0) return false;
+
+            var weapon = weapons[index];
+            var removingActive = index == activeIndex;
+
+            if (removingActive)
+            {
+                if (!Select(-1)) return false; // mid-attack
+            }
+
+            // Indices after the removed one shift down.
+            weapons.RemoveAt(index);
+            if (!removingActive && activeIndex > index) activeIndex--;
+
+            Destroy(weapon.gameObject);
+            return true;
+        }
+
         public bool Owns(WeaponObject data) => IndexOf(data) >= 0;
 
         public Weapon GetWeapon(WeaponObject data)

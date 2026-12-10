@@ -22,6 +22,10 @@ namespace DS
         [SerializeField] protected HandWeaponHolder weaponHolder;
         public HandWeaponHolder WeaponHolder => weaponHolder;
 
+        [Tooltip("Runtime only: mirrors the weapon currently held by the holder. Don't assign it.")]
+        [SerializeField] protected Weapon currentWeapon;
+        public Weapon CurrentWeapon => currentWeapon;
+
         [Header("Status")]
         [SerializeField] protected float searchRadius = 5.0f;
 
@@ -47,8 +51,38 @@ namespace DS
             soundManager = GetComponent<CharacterSoundManager>();
             animationManager = GetComponent<CharacterAnimationManager>();
 
+            // Required (checked here instead of RequireComponent, since the holder may live on a child hand bone).
             if (weaponHolder == null) weaponHolder = GetComponentInChildren<HandWeaponHolder>();
+            if (weaponHolder == null)
+            {
+                Debug.LogError($"{name}: CharacterCombatManager requires a HandWeaponHolder on itself or a child.", this);
+                return;
+            }
+
+            currentWeapon = weaponHolder.CurrentWeapon;
+            weaponHolder.WeaponChanged += OnWeaponChanged;
         }
+
+        protected virtual void OnDestroy()
+        {
+            if (weaponHolder != null) weaponHolder.WeaponChanged -= OnWeaponChanged;
+        }
+
+        private void OnWeaponChanged(Weapon weapon) => currentWeapon = weapon;
+
+        #region Weapons
+        /// <summary>Adds a weapon to the holder (equipping it by default). False if the holder refused it.</summary>
+        public bool AddWeapon(WeaponObject data, bool equip = true)
+        {
+            return weaponHolder != null && weaponHolder.AddWeapon(data, equip);
+        }
+
+        /// <summary>Removes a weapon from the holder and destroys it. False if it isn't owned or the owner is mid-attack.</summary>
+        public bool RemoveWeapon(WeaponObject data)
+        {
+            return weaponHolder != null && weaponHolder.RemoveWeapon(data);
+        }
+        #endregion
 
         protected virtual void Start()
         {

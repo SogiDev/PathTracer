@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 8356059860377673981}
   - component: {fileID: 5164299104068723193}
   - component: {fileID: 3266221639697735641}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -402,7 +402,7 @@ GameObject:
   - component: {fileID: 4031388567782634155}
   - component: {fileID: 5862702005596495548}
   - component: {fileID: 2787603102603945044}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -475,7 +475,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2994875223336100036}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -575,7 +575,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6697385428695934941}
   - component: {fileID: 8994391914611409070}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -664,7 +664,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1251876980521018074}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1144,6 +1144,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3716717549987429643}
+  - component: {fileID: 2555630905225129268}
   m_Layer: 0
   m_Name: Armature
   m_TagString: Untagged
@@ -1167,6 +1168,28 @@ Transform:
   - {fileID: 211364194118648430}
   m_Father: {fileID: 21316058787896593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &2555630905225129268
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3411080013575667485}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2675634661614555112, guid: 1ba0ef5d20879434686c40f0160c0546, type: 3}
 --- !u!1 &3668316559156817409
 GameObject:
   m_ObjectHideFlags: 0
@@ -1536,7 +1559,7 @@ GameObject:
   - component: {fileID: 6284618293902539844}
   - component: {fileID: 1701958578754095754}
   - component: {fileID: 3590086890925903395}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2013,6 +2036,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36240ee238596d94f941259cd47e118b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DS.EnemyAnimationManager
+  flightLayerName: Flight Layer
+  flightBlendTime: 0.1
 --- !u!114 &3189664692136612918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2026,8 +2051,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DS.EnemyCombatManager
   weaponHolder: {fileID: 0}
+  currentWeapon: {fileID: 0}
   searchRadius: 5
-  baseDamage: 5
   attackType: 0
   attackSpeed: 5
   attackTimer: 1
@@ -2090,6 +2115,17 @@ MonoBehaviour:
     regenPerSecond: 5
     regenDelay: 2
     current: 100
+  baseDamage: 5
+  elementStats:
+    fire: 0
+    water: 0
+    earth: 0
+    air: 0
+    lightning: 0
+    ice: 0
+    light: 0
+    dark: 0
+  multiplierPerPoint: 0.05
   InAirTimer: 0
   canAttack: 1
   canMove: 1
@@ -2200,7 +2236,7 @@ GameObject:
   - component: {fileID: 2923446955267176786}
   - component: {fileID: 4892176653814698742}
   - component: {fileID: 1468827533081888300}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2527,7 +2563,7 @@ MonoBehaviour:
   sphereCollider: {fileID: 0}
   dropDistance: 1
   dropHeight: 1
-  damageOutput: 1
+  punchDamage: 1
 --- !u!1 &6375390072312599481
 GameObject:
   m_ObjectHideFlags: 0

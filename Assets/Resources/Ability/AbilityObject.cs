@@ -3,20 +3,6 @@ using UnityEngine;
 
 namespace DS
 {
-    public enum AbilityType
-    {
-        None,
-        Dash,
-        Flight,
-        Projectile,
-        Stationary,
-        Healing,
-        HealingWave,
-        Shield,
-        Teleportation,
-        Invisibility,
-        SummonCreature
-    }
 
     public enum AbilityRarity
     {
@@ -97,7 +83,6 @@ namespace DS
         [Header("Ability Details")]
         [Tooltip("The ability's own damage, added to the character's Base Damage and multiplied by its points in the Ability Element.")]
         public int baseDamage = 1;
-        public AbilityType abilityType = AbilityType.None;
         public AbilityRarity abilityRarity = AbilityRarity.Common;
         public AbilityTarget abilityTarget = AbilityTarget.Self;
         public AbilityCostType abilityCostType = AbilityCostType.Stamina;

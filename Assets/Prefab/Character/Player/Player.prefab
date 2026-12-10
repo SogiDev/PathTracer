@@ -1033,6 +1033,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6523567562245511902}
+  - component: {fileID: 8847451813278500060}
   m_Layer: 0
   m_Name: Armature
   m_TagString: Untagged
@@ -1056,6 +1057,28 @@ Transform:
   - {fileID: 1162706724815307036}
   m_Father: {fileID: 1235670959625664768}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+--- !u!64 &8847451813278500060
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4618323155248795796}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2675634661614555112, guid: 1ba0ef5d20879434686c40f0160c0546, type: 3}
 --- !u!1 &4724293943738357290
 GameObject:
   m_ObjectHideFlags: 0
@@ -1543,13 +1566,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d202f09e3e556d04d86256a6306f6598, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  startingWeapon: {fileID: 11400000, guid: fc9df23b9257da54b9e702fcd6bc4e88, type: 2}
+  startingWeapon: {fileID: 0}
   currentWeapon: {fileID: 0}
   maxWeapons: 4
   sphereCollider: {fileID: 4347712748967032671}
   dropDistance: 1
   dropHeight: 1
-  damageOutput: 1
+  punchDamage: 1
 --- !u!135 &4347712748967032671
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2138,7 +2161,6 @@ GameObject:
   - component: {fileID: 7220365493804805014}
   - component: {fileID: 1725829766037981439}
   - component: {fileID: 877500366754884278}
-  - component: {fileID: 2928844008065948166}
   - component: {fileID: 4269434696855616627}
   - component: {fileID: 2604955489086163432}
   m_Layer: 0
@@ -2196,6 +2218,17 @@ MonoBehaviour:
     regenPerSecond: 5
     regenDelay: 2
     current: 100
+  baseDamage: 5
+  elementStats:
+    fire: 0
+    water: 0
+    earth: 0
+    air: 0
+    lightning: 0
+    ice: 0
+    light: 0
+    dark: 0
+  multiplierPerPoint: 0.05
   InAirTimer: 0
   canAttack: 1
   canMove: 1
@@ -2293,7 +2326,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombatManager
   weaponHolder: {fileID: 4474855599934940864}
   searchRadius: 5
-  baseDamage: 5
   attackType: 0
   attackSpeed: 5
   attackTimer: 1
@@ -2305,11 +2337,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   targetTag: Entity
-  combo:
-  - {fileID: 11400000, guid: bdfa7d37df62faf4e9c3a67f117eb760, type: 2}
-  - {fileID: 11400000, guid: 8751256b0d195b745bb10d35e707bde7, type: 2}
-  - {fileID: 11400000, guid: bcdd9c1129b0af8489ab1ac2d27a36b1, type: 2}
-  - {fileID: 11400000, guid: cda617dc9b095b54b9e717486c0d8dbf, type: 2}
+  combo: []
   timeBetweenAttack: 0.2
   timeBetweenCombo: 0.5
   comboWindow: 1.2
@@ -2379,7 +2407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: da055b3d6c9629c46a59dd4f9e0b9fe8, type: 3}
+  m_Actions: {fileID: 0}
   m_NotificationBehavior: 0
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
@@ -2419,29 +2447,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!136 &2928844008065948166
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7838354583553653272}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!82 &4269434696855616627
 AudioSource:
   m_ObjectHideFlags: 0
