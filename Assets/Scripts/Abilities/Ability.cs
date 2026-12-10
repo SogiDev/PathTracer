@@ -75,7 +75,7 @@ namespace DS
 
             if (!character.MeetsRequirements(ability.elementRequirements))
             {
-                Debug.Log($"{character.name} can't activate {ability.abilityName}: it needs {ability.elementRequirements}, {character.name} has {character.ElementStats}.", gameObject);
+                Debug.Log($"{character.name} can't activate {ability.itemName}: it needs {ability.elementRequirements}, {character.name} has {character.ElementStats}.", gameObject);
                 return false;
             }
 
@@ -93,7 +93,7 @@ namespace DS
         }
 
         /// <summary>The ability's damage: the character's base damage and element stats with the ability's damage and element.</summary>
-        protected DamageOutput GetDamage() => DamageOutput.Calculate(character, ability.baseDamage, ability.abilityElement);
+        protected DamageOutput GetDamage() => DamageOutput.Calculate(character, ability.baseDamage, ability.element);
 
         protected void ActivateCooldown()
         {

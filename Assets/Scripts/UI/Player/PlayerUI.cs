@@ -1,11 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using Unity.Scripting.LifecycleManagement;
 
 namespace DS
 {
-    public class PlayerUI : MonoBehaviour
+    public partial class PlayerUI : MonoBehaviour
     {
+        [AutoStaticsCleanup]
         public static PlayerUI Instance { get; private set; }
         [SerializeField] private PlayerInputManager inputManager;
         [SerializeField] private PlayerManager player;
@@ -15,7 +17,7 @@ namespace DS
         [Header("Menu Screens")]
         [SerializeField] internal GameObject loadingScreen;
         [SerializeField] internal GameObject worldUI, screenUI;
-        [SerializeField] private Vector3 worldScreenPosition, worldScreenOffset;
+        [SerializeField] private Vector3 worldScreenOffset, worldScreenRotation;
         [SerializeField] internal GameObject winScreen, loseScreen;
         [SerializeField] internal GameObject audioPanel;
         [SerializeField] internal SettingsUI settingsUI;
@@ -63,22 +65,23 @@ namespace DS
         {
             if (worldPause)
             {
-                UpdateCameraPosition(camera.cameraObject.transform, cameraOffset);
+                UpdateUIPosition();
             }
         }
-        private void UpdateCameraPosition(Transform cameraTransform, Vector3 offset)
+        private void UpdateUIPosition()
         {
             if (player == null) { Debug.LogWarning("No Player Detected", gameObject); return; }
 
-            worldScreenPosition = player.transform.position + worldScreenOffset;
+            worldUI.transform.position = player.transform.position + worldScreenOffset;
 
-            worldUI.transform.position = worldScreenPosition;
+            worldUI.transform.rotation = Quaternion.Euler(worldScreenRotation);
 
-            cameraTransform.position = player.transform.forward + offset;
+            //camera.cameraObject.transform.position = player.transform.forward + cameraOffset;
+            camera.cameraObject.transform.position = worldUI.transform.position + (worldUI.transform.forward * 2);
 
-            camera.cameraObject.transform.LookAt(worldScreenPosition);
-
+            camera.cameraObject.transform.LookAt(worldUI.transform.position);
         }
+
         private void OnDestroy()
         {
             // Matches the subscription in Start. Without it a destroyed duplicate
@@ -150,8 +153,6 @@ namespace DS
 
         private void OnDrawGizmosSelected()
         {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(worldScreenPosition, 0.1f);
 
             Gizmos.color = Color.blue;
             Gizmos.DrawWireSphere(worldUI.transform.position, 0.1f);

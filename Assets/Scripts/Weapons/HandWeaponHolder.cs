@@ -56,7 +56,7 @@ namespace DS
 
             if (owner != null && !owner.MeetsRequirements(data.elementRequirements))
             {
-                Debug.Log($"{owner.name} can't equip {data.weaponName}: it needs {data.elementRequirements}, {owner.name} has {owner.ElementStats}.", data);
+                Debug.Log($"{owner.name} can't equip {data.itemName}: it needs {data.elementRequirements}, {owner.name} has {owner.ElementStats}.", data);
                 return false;
             }
 
@@ -138,7 +138,7 @@ namespace DS
             var data = weapon.Data;
             if (data.pickupPrefab == null)
             {
-                Debug.LogWarning($"{data.weaponName} has no pickup prefab, so it can't be dropped.", data);
+                Debug.LogWarning($"{data.itemName} has no pickup prefab, so it can't be dropped.", data);
                 return false;
             }
 

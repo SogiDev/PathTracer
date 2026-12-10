@@ -12,11 +12,10 @@ namespace DS
     }
 
     [CreateAssetMenu(fileName = "WeaponObject", menuName = "Scriptable Objects/WeaponObject")]
-    public class WeaponObject : ScriptableObject
+    public class WeaponObject : Item
     {
-        [Header("Details")]
-        public string weaponName = "New Weapon";
-        [TextArea(2, 4)] public string description;
+        // Name, description, icon, element, rarity and cost are on Item
+        [Header("Weapon")]
         public WeaponType weaponType = WeaponType.Light;
 
         [Tooltip("Spawned under the HandWeaponHolder when equipped. If it has no Weapon component, one matching the type is added.")]
@@ -32,8 +31,6 @@ namespace DS
         [Header("Stats")]
         [Tooltip("The weapon's own damage, added to the owner's Base Damage and multiplied by the owner's points in the element below.")]
         public float damage = 10f;
-        [Tooltip("The element(s) the damage is done in. None: physical damage. With several, the damage is split evenly between them.")]
-        public AbilityElement element = AbilityElement.None;
         [Tooltip("Impulse applied to the target on hit (reserved for when characters support knockback).")]
         public float knockback = 2f;
         [Tooltip("Minimum time between the start of one attack and the start of the next.")]
@@ -71,6 +68,9 @@ namespace DS
         [Header("Special")]
         public float specialRadius = 3f;
         public LayerMask specialLayers = ~0;
+
+        public override ItemType ItemType => ItemType.Weapon;
+        public override int MaxStack => 1;
 
         public bool IsMelee => weaponType == WeaponType.Light || weaponType == WeaponType.Heavy;
     }

@@ -12,18 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08a5136435bee9e4cbb0bee04f35fd6e, type: 3}
   m_Name: Ability_Lightning_Tornado
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
-  abilityName: Lightning Tornado
+  id: 45f22733beaa27d48a22adbc1df59bbd
+  itemName: Lightning Tornado
   description: Cast Lightning Tornado, a lightning attack on the enemy.
+  icon: {fileID: 0}
+  itemType: 0
+  rarity: 2
+  element: 16
+  cost: 0
+  weight: 0
+  maxStack: 1
   abilityFunction: 
   prefab: {fileID: 3256968268829050527, guid: 513a171cf5a52ed4a8ea91b31db367ff, type: 3}
   effects: []
   baseDamage: 25
-  abilityType: 4
-  abilityRarity: 2
   abilityTarget: 1
   abilityCostType: 3
   abilityEffect: 0
-  abilityElement: 16
   abilityDurationType: 0
   abilityLevel: 1
   abilityMaxLevel: 5
@@ -33,3 +38,12 @@ MonoBehaviour:
   abilityCost: 15
   abilityCooldown: 8
   abilityDuration: 0
+  elementRequirements:
+    fire: 0
+    water: 0
+    earth: 0
+    air: 0
+    lightning: 0
+    ice: 0
+    light: 0
+    dark: 0

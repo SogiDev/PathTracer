@@ -12,19 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08a5136435bee9e4cbb0bee04f35fd6e, type: 3}
   m_Name: Ability_Orbital_Strike
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
-  abilityName: Orbital Strike
+  id: 2919f388a7aaf9e4cbdc4692e7ef30c9
+  itemName: Orbital Strike
   description: Cast Orbital Strike, a attack on the enemy.
+  icon: {fileID: 0}
+  itemType: 0
+  rarity: 3
+  element: 0
+  cost: 0
+  weight: 0
+  maxStack: 1
   abilityFunction: 
   prefab: {fileID: 6584243705728900752, guid: a762a5f89618ce24d9193fe9a13cab77, type: 3}
   effects:
   - {fileID: 8098658187726565525, guid: b744a3721083c254eb7cef9b9f835947, type: 3}
   baseDamage: 40
-  abilityType: 4
-  abilityRarity: 3
   abilityTarget: 1
   abilityCostType: 3
   abilityEffect: 0
-  abilityElement: 0
   abilityDurationType: 0
   abilityLevel: 1
   abilityMaxLevel: 5
@@ -34,3 +39,12 @@ MonoBehaviour:
   abilityCost: 25
   abilityCooldown: 12
   abilityDuration: 0
+  elementRequirements:
+    fire: 0
+    water: 0
+    earth: 0
+    air: 0
+    lightning: 0
+    ice: 0
+    light: 0
+    dark: 0

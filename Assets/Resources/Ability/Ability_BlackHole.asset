@@ -12,18 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08a5136435bee9e4cbb0bee04f35fd6e, type: 3}
   m_Name: Ability_BlackHole
   m_EditorClassIdentifier: Assembly-CSharp::DS.AbilityObject
-  abilityName: BlackHold
+  id: ecce8970200b0fa4c85cd37b8aba5a09
+  itemName: BlackHold
   description: Cast a Blackhole.
+  icon: {fileID: 0}
+  itemType: 0
+  rarity: 3
+  element: 128
+  cost: 0
+  weight: 0
+  maxStack: 1
   abilityFunction: 
   prefab: {fileID: 1180268408184453300, guid: 80cf365a0d4411a4099f07a0bec382d7, type: 3}
   effects: []
   baseDamage: 1
-  abilityType: 4
-  abilityRarity: 3
   abilityTarget: 1
   abilityCostType: 3
   abilityEffect: 0
-  abilityElement: 128
   abilityDurationType: 0
   abilityLevel: 1
   abilityMaxLevel: 5
@@ -33,3 +38,12 @@ MonoBehaviour:
   abilityCost: 5
   abilityCooldown: 10
   abilityDuration: 10
+  elementRequirements:
+    fire: 0
+    water: 0
+    earth: 0
+    air: 0
+    lightning: 0
+    ice: 0
+    light: 0
+    dark: 0

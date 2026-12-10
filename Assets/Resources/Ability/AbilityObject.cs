@@ -4,15 +4,6 @@ using UnityEngine;
 namespace DS
 {
 
-    public enum AbilityRarity
-    {
-        Common,
-        Uncommon,
-        Rare,
-        Epic,
-        Legendary
-    }
-
     public enum AbilityTarget
     {
         Self,
@@ -69,12 +60,9 @@ namespace DS
 
     [CreateAssetMenu(fileName = "AbilityObject", menuName = "Scriptable Objects/AbilityObject")]
 
-    public class AbilityObject : ScriptableObject
+    public class AbilityObject : Item
     {
-        public string abilityName = "New Ability";
-
-        [TextArea(3, 5)]
-        public string description = "Ability Description";
+        // Name, description, icon, element (abilityElement before), rarity (abilityRarity before) and cost are on Item
         [Tooltip("The Ability script that runs this ability: drag it here. Leave it empty to use the script named like this asset.")]
         [AbilityScript] public string abilityFunction = "";
         public GameObject prefab = null;
@@ -83,12 +71,9 @@ namespace DS
         [Header("Ability Details")]
         [Tooltip("The ability's own damage, added to the character's Base Damage and multiplied by its points in the Ability Element.")]
         public int baseDamage = 1;
-        public AbilityRarity abilityRarity = AbilityRarity.Common;
         public AbilityTarget abilityTarget = AbilityTarget.Self;
         public AbilityCostType abilityCostType = AbilityCostType.Stamina;
         public AbilityEffect abilityEffect = AbilityEffect.Damage;
-        [Tooltip("The element(s) the damage is done in. None: physical damage. With several, the damage is split evenly between them.")]
-        public AbilityElement abilityElement = AbilityElement.Fire;
         public AbilityDurationType abilityDurationType = AbilityDurationType.Instant;
 
         [Header("Ability Stats")]
@@ -105,5 +90,7 @@ namespace DS
         [Tooltip("Element points a character needs to activate this ability.")]
         public ElementStats elementRequirements = new();
 
+        public override ItemType ItemType => ItemType.Ability;
+        public override int MaxStack => 1;
     }
 }

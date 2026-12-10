@@ -12,8 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98e1c20bc5c4e0b4883f47dbbe4e4f70, type: 3}
   m_Name: GreatSword
   m_EditorClassIdentifier: Assembly-CSharp::DS.WeaponObject
-  weaponName: Great Sword
+  id: fc9df23b9257da54b9e702fcd6bc4e88
+  itemName: Great Sword
   description: 
+  icon: {fileID: 0}
+  itemType: 0
+  rarity: 0
+  element: 0
+  cost: 0
+  weight: 0
+  maxStack: 1
   weaponType: 0
   prefab: {fileID: 2556708048158812594, guid: 7ecbcdd09fb017142aaeda501298e768, type: 3}
   pickupPrefab: {fileID: 0}
@@ -22,7 +30,15 @@ MonoBehaviour:
   damage: 10
   knockback: 2
   attackCooldown: 0.5
-  attackAnimation: Attack
+  elementRequirements:
+    fire: 0
+    water: 0
+    earth: 0
+    air: 0
+    lightning: 0
+    ice: 0
+    light: 0
+    dark: 0
   combo:
   - {fileID: 11400000, guid: bdfa7d37df62faf4e9c3a67f117eb760, type: 2}
   - {fileID: 11400000, guid: 8751256b0d195b745bb10d35e707bde7, type: 2}
