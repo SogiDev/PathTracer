@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace DS
 {
@@ -19,7 +20,7 @@ namespace DS
     /// Shows an inventory as a grid of ItemSlots and keeps them in step with it. The inventory data lives on an
     /// InventoryHolder (the player, a chest), so two windows (player and storage) can show and swap items at once.
     /// </summary>
-    public class InventoryUI : MonoBehaviour
+    public partial class InventoryUI : MonoBehaviour
     {
         [SerializeField] private InventoryUIRole role = InventoryUIRole.Player;
 
@@ -41,15 +42,21 @@ namespace DS
         [Header("Behaviour")]
         [Tooltip("Open: frees the cursor and stops player input and camera movement, as the Screen UI does.")]
         [SerializeField] private bool pauseGameplayWhileOpen = true;
-        [SerializeField] private bool startOpen;
+        [SerializeField] private bool startOpen = true;
 
+        [AutoStaticsCleanup]
         private static InventoryUI player, storage;
+        [AutoStaticsCleanup]
         private static readonly List<InventoryUI> openWindows = new();
+        [AutoStaticsCleanup]
         private static int gameplayPauses;
+        [AutoStaticsCleanup]
         private static CursorLockMode cursorLockBeforePause;
+        [AutoStaticsCleanup]
         private static bool cursorVisibleBeforePause;
+        [AutoStaticsCleanup]
 
-        private readonly List<ItemSlot> slots = new();
+        [SerializeField] private readonly List<ItemSlot> slots = new();
         private Inventory inventory;
         private bool initialized;
         private bool pausedGameplay;

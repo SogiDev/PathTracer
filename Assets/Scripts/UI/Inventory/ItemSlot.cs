@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Unity.Scripting.LifecycleManagement;
 
 namespace DS
 {
@@ -11,7 +12,7 @@ namespace DS
     /// or another one (player and storage), to move, stack or swap the items.
     /// Left-drag moves the whole stack, right-drag half of it. Shift-click sends the stack to the other open window.
     /// </summary>
-    public class ItemSlot : MonoBehaviour,
+    public partial class ItemSlot : MonoBehaviour,
         IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler,
         IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
     {
@@ -28,9 +29,13 @@ namespace DS
         [SerializeField] private Color draggingIconColor = new(1f, 1f, 1f, 0.35f);
         [SerializeField] private Vector2 dragIconSize = new(64f, 64f);
 
+        [AutoStaticsCleanup]
         private static ItemSlot dragSource;
+        [AutoStaticsCleanup]
         private static int dragAmount;
+        [AutoStaticsCleanup]
         private static RectTransform dragIcon;
+
 
         public InventoryUI Owner { get; private set; }
         public int Index { get; private set; }

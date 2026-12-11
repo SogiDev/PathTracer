@@ -1,6 +1,10 @@
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
-public class AreaManager : MonoBehaviour
+public partial class AreaManager : MonoBehaviour
 {
-    [SerializeField] private bool isTriggered = false; // One Time Activation
+    [AutoStaticsCleanup]
+    public static AreaManager Instance { get; private set; }
+
+    //[SerializeField] private bool isTriggered = false; // One Time Activation
 }

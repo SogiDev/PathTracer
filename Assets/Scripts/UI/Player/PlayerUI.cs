@@ -17,6 +17,8 @@ namespace DS
         [Header("Menu Screens")]
         [SerializeField] internal GameObject loadingScreen;
         [SerializeField] internal GameObject worldUI, screenUI;
+
+        // Add To Settings
         [SerializeField] private Vector3 worldScreenOffset, worldScreenRotation;
         [SerializeField] internal GameObject winScreen, loseScreen;
         [SerializeField] internal GameObject audioPanel;
@@ -72,13 +74,31 @@ namespace DS
         {
             if (player == null) { Debug.LogWarning("No Player Detected", gameObject); return; }
 
-            worldUI.transform.position = player.transform.position + worldScreenOffset;
+            // Get Player Directions
+            Vector3 playerForward = player.transform.position + player.transform.forward;
+            Vector3 playerRight = player.transform.position + player.transform.right;
 
-            worldUI.transform.rotation = Quaternion.Euler(worldScreenRotation);
 
-            //camera.cameraObject.transform.position = player.transform.forward + cameraOffset;
-            camera.cameraObject.transform.position = worldUI.transform.position + (worldUI.transform.forward * 2);
+            // Position UI Based On Offset
+            worldUI.transform.SetPositionAndRotation(playerRight + worldScreenOffset, Quaternion.Euler(worldScreenRotation));
 
+            // Posisiton camera based on WorldUI
+
+            var pos = worldUI.transform.position;
+            var forward = (worldUI.transform.forward * 2);
+            Vector3 cameraToWorldOffet = new Vector3(
+                forward.x + cameraOffset.x,
+                forward.y + cameraOffset.y,
+                forward.z + cameraOffset.z
+            );
+
+            camera.cameraObject.transform.position = pos + forward;
+/*
+            camera.cameraObject.transform.position = 
+                cameraOffset + 
+                worldUI.transform.position - 
+                (worldUI.transform.forward * 2);
+*/
             camera.cameraObject.transform.LookAt(worldUI.transform.position);
         }
 
